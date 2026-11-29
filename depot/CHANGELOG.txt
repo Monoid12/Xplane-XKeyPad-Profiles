@@ -1,6 +1,18 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.10.1 – 29.11.2026
+  - Felis 747-200 und 747-200F – Stream Deck+: ALT mit zwei Schrittweiten; Tippen aufs Display schaltet zwischen
+    100 ft und 1000 ft um (Titel ALT 1000). Ein BARO-Regler stellt Kapitän, Kopilot, Standby, den Höhenmesser des
+    Flugingenieurs und den Baro-Wähler der Druckkabine gemeinsam ein (Tippen: inHg/hPa, Drücken: STD 29,92 / 1013).
+  - Felis 747-200 und 747-200F – Stream Deck+: COM wie in den anderen Profilen – links COM 1, rechts COM 2, je eine
+    Anzeige, Drücken tauscht die Frequenz. V/S zeigt den gewählten Wert.
+  - Felis 747-200 und 747-200F – Stream Deck+, FE-Seite: ALT SEL zeigt die Höhe im Fenster (vorher die Knopfstellung),
+    neu CAB BARO (hPa) statt CAB ALT und FE BARO.
+  - Felis 747-200F: NOSE DOOR und SIDE CARGO öffnen (kurz) und schließen (lang) die Tür in etwa 10 s statt über 30 s.
+  - Neue FlyWithLua-Skripte P_B742_Plus.lua (747-200 und -200F) und P_B742F_SLM_Tueren.lua (747-200F), beide nötig.
+    Der Installer belegt beim Update jetzt auch die Skripte vor, die bereits installierte Profile brauchen.
+
 Version 3.10 – 29.11.2026
   - Felis 747-200 und 747-200F: neuer Ordner FLT ENG auf der Startseite (links neben CAMERA) mit den Bedienteilen des
     Flugingenieurs, zehn Seiten in der Lage der Original-Panels: PRESS (Druckkabine), TEMP (Zonentemperatur AUTO und

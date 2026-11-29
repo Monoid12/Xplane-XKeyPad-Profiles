@@ -409,8 +409,9 @@ $Zeilen = @(foreach ($p in $Profile) {
 })
 $LuaZeilen = @(foreach ($l in $Lua) {
     $fuer = @(for ($i = 0; $i -lt $Profile.Count; $i++) { if ($l.Fuer -contains $Profile[$i].Kurz) { $i } })
-    # vorbelegt: für vorbelegte Profile nötig (Update-Modus: für neu gewählte) und – im Update-Modus – bereits installiert
-    $an = ($Aktualisieren -and (Test-Path (Join-Path $Skripte $l.Datei))) -or [bool]@($fuer | Where-Object { $Zeilen[$_].An -and -not ($Aktualisieren -and $Zeilen[$_].Art -eq 'installiert') }).Count
+    # vorbelegt: für vorbelegte Profile nötig (auch für bereits installierte, damit ein neu nötiges Skript beim Update
+    # mitkommt) und – im Update-Modus – bereits installiert
+    $an = ($Aktualisieren -and (Test-Path (Join-Path $Skripte $l.Datei))) -or [bool]@($fuer | Where-Object { $Zeilen[$_].An }).Count
     [pscustomobject]@{ Text = ($l.Datei + ' – ' + $l.Text); An = $an; Fuer = $fuer }
 })
 $nInst = @($Zeilen | Where-Object { $_.Art -eq 'installiert' }).Count

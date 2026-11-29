@@ -17599,82 +17599,6 @@
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
-            "Expression": "if(x+100>50000,50000,if(x+100<0,0,x+100))",
-            "Name": "B4 ALT rechts",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "B742/AP_panel/altitude_set",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "B742/AP_panel/altitude_set",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "464": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
-            "Expression": "if(x-100>50000,50000,if(x-100<0,0,x-100))",
-            "Name": "B4 ALT links",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "B742/AP_panel/altitude_set",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "B742/AP_panel/altitude_set",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "465": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
             "Expression": "x+1",
             "Name": "B4 CRS 1 rechts",
             "Result Dataref": {
@@ -17709,7 +17633,7 @@
                 }
             }
         },
-        "466": {
+        "464": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17747,7 +17671,7 @@
                 }
             }
         },
-        "467": {
+        "465": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17785,7 +17709,7 @@
                 }
             }
         },
-        "468": {
+        "466": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17823,7 +17747,7 @@
                 }
             }
         },
-        "469": {
+        "467": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17861,7 +17785,7 @@
                 }
             }
         },
-        "470": {
+        "468": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17899,7 +17823,7 @@
                 }
             }
         },
-        "471": {
+        "469": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17937,7 +17861,7 @@
                 }
             }
         },
-        "472": {
+        "470": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -17975,7 +17899,7 @@
                 }
             }
         },
-        "473": {
+        "471": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18013,7 +17937,7 @@
                 }
             }
         },
-        "474": {
+        "472": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18051,159 +17975,83 @@
                 }
             }
         },
+        "473": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x+0.1>24,24,if(x+0.1<0,0,x+0.1))",
+            "Name": "B4 FE CAB BARO rechts",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "B742/AIR_COND/baro_set_rotary",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "B742/AIR_COND/baro_set_rotary",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "474": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x-0.1>24,24,if(x-0.1<0,0,x-0.1))",
+            "Name": "B4 FE CAB BARO links",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "B742/AIR_COND/baro_set_rotary",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "B742/AIR_COND/baro_set_rotary",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
         "475": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
-            "Expression": "if(x+1>30,30,if(x+1<-20,-20,x+1))",
-            "Name": "B4 FE CAB ALT rechts",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "B742/AIR_COND/cabin_alt_press_set",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "B742/AIR_COND/cabin_alt_press_set",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "476": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
-            "Expression": "if(x-1>30,30,if(x-1<-20,-20,x-1))",
-            "Name": "B4 FE CAB ALT links",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "B742/AIR_COND/cabin_alt_press_set",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "B742/AIR_COND/cabin_alt_press_set",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "477": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
-            "Expression": "if(x+0.05>24,24,if(x+0.05<0,0,x+0.05))",
-            "Name": "B4 FE BARO rechts",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "B742/AIR_COND/baro_set_rotary",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "B742/AIR_COND/baro_set_rotary",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "478": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
-            "Expression": "if(x-0.05>24,24,if(x-0.05<0,0,x-0.05))",
-            "Name": "B4 FE BARO links",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "B742/AIR_COND/baro_set_rotary",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "B742/AIR_COND/baro_set_rotary",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "479": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18241,7 +18089,7 @@
                 }
             }
         },
-        "480": {
+        "476": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18279,7 +18127,7 @@
                 }
             }
         },
-        "481": {
+        "477": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18317,7 +18165,7 @@
                 }
             }
         },
-        "482": {
+        "478": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18355,7 +18203,7 @@
                 }
             }
         },
-        "483": {
+        "479": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18393,7 +18241,7 @@
                 }
             }
         },
-        "484": {
+        "480": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18431,7 +18279,7 @@
                 }
             }
         },
-        "485": {
+        "481": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18469,7 +18317,7 @@
                 }
             }
         },
-        "486": {
+        "482": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18507,7 +18355,7 @@
                 }
             }
         },
-        "487": {
+        "483": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -18545,7 +18393,7 @@
                 }
             }
         },
-        "488": {
+        "484": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -82618,13 +82466,13 @@
                 "SingleEncoders": {
                     "0": {
                         "Clockwise Command": {
-                            "Mode": "Expressive",
-                            "Name": "B4 ALT rechts"
+                            "Mode": "Continuous",
+                            "Name": "P_B4/alt_hoch"
                         },
                         "Comments": "",
                         "Counterclockwise Command": {
-                            "Mode": "Expressive",
-                            "Name": "B4 ALT links"
+                            "Mode": "Continuous",
+                            "Name": "P_B4/alt_runter"
                         },
                         "Dial Press Commands": null,
                         "Encoder Dataref": {
@@ -82644,7 +82492,7 @@
                         "Encoder Logic Dataref": {
                             "Dataref": {
                                 "Dataref Index": 0,
-                                "Dataref Name": "",
+                                "Dataref Name": "P_B4/alt/schritt",
                                 "Drag Factor": 0.0,
                                 "Formula ID": "",
                                 "Increment Amount": "",
@@ -82663,7 +82511,31 @@
                         "Tap Touch": {
                             "Comments": "",
                             "Conditional Backgrounds": null,
-                            "Conditional Commands": null,
+                            "Conditional Commands": {
+                                "0": {
+                                    "Command Set": {
+                                        "Commands": {
+                                            "0": {
+                                                "Mode": "Single",
+                                                "Name": "P_B4/alt_schritt"
+                                            }
+                                        },
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    },
+                                    "Long Press Command Set": {
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    }
+                                }
+                            },
                             "Conditional Lines": {
                                 "0": {
                                     "Lines": {
@@ -82833,7 +82705,7 @@
                                                             "Expression": "x",
                                                             "Format": "",
                                                             "Global": false,
-                                                            "ID": "fcb590774772afcb530a0291ff527b95",
+                                                            "ID": "f776aaeee2edcf75ce6f940d37265dce",
                                                             "Locked": false,
                                                             "Name": "",
                                                             "Use As Integer": true,
@@ -82872,8 +82744,221 @@
                                     },
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "ALT 1000",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "x",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "1c23c266f26374f01ba2b03b1985f41a",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "B742/AP_panel/altitude_set",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -82894,7 +82979,7 @@
                             "Logic Dataref": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "",
+                                    "Dataref Name": "P_B4/alt/schritt",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",
@@ -83157,7 +83242,35 @@
                                                             "Radio Value": 0.0,
                                                             "Scale Factor": 1
                                                         },
-                                                        "Use Expression": false
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "round(x*100)*10",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "31d75215c659ae9239f738884a3935b3",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "B742/AP_panel/VS_rotary",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
                                                     },
                                                     "Force Color": false,
                                                     "Format": "",
@@ -83165,7 +83278,7 @@
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
                                                     "Text": "",
-                                                    "Type": "Text",
+                                                    "Type": "Numeric Data",
                                                     "Use As Integer": true
                                                 }
                                             },
@@ -84914,7 +85027,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "COM 1 MHZ",
+                                                    "Text": "COM 1",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -85470,7 +85583,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "COM 1 KHZ",
+                                                    "Text": "",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -85579,178 +85692,6 @@
                                                             "Radio Value": 0.0,
                                                             "Scale Factor": 1
                                                         },
-                                                        "Use Expression": true,
-                                                        "Formula": {
-                                                            "Comments": "",
-                                                            "Expression": "x/1000",
-                                                            "Format": "",
-                                                            "Global": false,
-                                                            "ID": "3a40346326a2b1b70f055fb3d9d045bc",
-                                                            "Locked": false,
-                                                            "Name": "",
-                                                            "Use As Integer": false,
-                                                            "Variables": {
-                                                                "0": {
-                                                                    "Dataref": {
-                                                                        "Dataref Index": 0,
-                                                                        "Dataref Name": "sim/cockpit2/radios/actuators/com1_frequency_hz_833",
-                                                                        "Drag Factor": 0.0,
-                                                                        "Formula ID": "",
-                                                                        "Increment Amount": "",
-                                                                        "Increment Mode": "None",
-                                                                        "Max": "",
-                                                                        "Min": "",
-                                                                        "Multiply By": "",
-                                                                        "Radio Value": 0.0,
-                                                                        "Scale Factor": 1
-                                                                    },
-                                                                    "Name": "x"
-                                                                }
-                                                            }
-                                                        }
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": ".3",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "",
-                                                    "Type": "Numeric Data",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "3": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
-                                                            "Drag Factor": 0.0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0.0,
-                                                            "Scale Factor": 1
-                                                        },
-                                                        "Use Expression": true,
-                                                        "Formula": {
-                                                            "Comments": "",
-                                                            "Expression": "x/1000",
-                                                            "Format": "",
-                                                            "Global": false,
-                                                            "ID": "1cad1b2f103410f428e4ebbbfdde211a",
-                                                            "Locked": false,
-                                                            "Name": "",
-                                                            "Use As Integer": false,
-                                                            "Variables": {
-                                                                "0": {
-                                                                    "Dataref": {
-                                                                        "Dataref Index": 0,
-                                                                        "Dataref Name": "sim/cockpit2/radios/actuators/com1_standby_frequency_hz_833",
-                                                                        "Drag Factor": 0.0,
-                                                                        "Formula ID": "",
-                                                                        "Increment Amount": "",
-                                                                        "Increment Mode": "None",
-                                                                        "Max": "",
-                                                                        "Min": "",
-                                                                        "Multiply By": "",
-                                                                        "Radio Value": 0.0,
-                                                                        "Scale Factor": 1
-                                                                    },
-                                                                    "Name": "x"
-                                                                }
-                                                            }
-                                                        }
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": ".3",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "",
-                                                    "Type": "Numeric Data",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "4": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
-                                                            "Drag Factor": 0.0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0.0,
-                                                            "Scale Factor": 1
-                                                        },
                                                         "Use Expression": false
                                                     },
                                                     "Force Color": false,
@@ -85758,67 +85699,9 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "ACTIVE",
+                                                    "Text": "",
                                                     "Type": "Text",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "5": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
-                                                            "Drag Factor": 0.0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0.0,
-                                                            "Scale Factor": 1
-                                                        },
-                                                        "Use Expression": false
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": "",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "STANDBY",
-                                                    "Type": "Text",
-                                                    "Use As Integer": false
+                                                    "Use As Integer": true
                                                 }
                                             },
                                             "Use Bargraph": false
@@ -85835,7 +85718,7 @@
                             },
                             "Layouts": {
                                 "0": {
-                                    "BASE64": "ewogICJpZCI6ICJwLmI3NzcubGF5b3V0LmNvbSIsCiAgIml0ZW1zIjogWwogICAgewogICAgICAia2V5IjogImxpbmUwIiwKICAgICAgInR5cGUiOiAidGV4dCIsCiAgICAgICJyZWN0IjogWwogICAgICAgIDAsCiAgICAgICAgNiwKICAgICAgICAyMDAsCiAgICAgICAgMjYKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiAyNCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRUJFRUYyIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJsaW5lNCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDM2LAogICAgICAgIDEwMCwKICAgICAgICAxOAogICAgICBdLAogICAgICAiZm9udCI6IHsKICAgICAgICAic2l6ZSI6IDE1LAogICAgICAgICJ3ZWlnaHQiOiA2MDAKICAgICAgfSwKICAgICAgImNvbG9yIjogIiNBN0FGQjgiLAogICAgICAiYWxpZ25tZW50IjogImNlbnRlciIsCiAgICAgICJ6T3JkZXIiOiAzCiAgICB9LAogICAgewogICAgICAia2V5IjogImxpbmU1IiwKICAgICAgInR5cGUiOiAidGV4dCIsCiAgICAgICJyZWN0IjogWwogICAgICAgIDEwMCwKICAgICAgICAzNiwKICAgICAgICAxMDAsCiAgICAgICAgMTgKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiAxNSwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjQTdBRkI4IiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJsaW5lMiIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDU2LAogICAgICAgIDEwMCwKICAgICAgICAzOAogICAgICBdLAogICAgICAiZm9udCI6IHsKICAgICAgICAic2l6ZSI6IDIzLAogICAgICAgICJ3ZWlnaHQiOiA2MDAKICAgICAgfSwKICAgICAgImNvbG9yIjogIiNFQkVFRjIiLAogICAgICAiYWxpZ25tZW50IjogImNlbnRlciIsCiAgICAgICJ6T3JkZXIiOiAzCiAgICB9LAogICAgewogICAgICAia2V5IjogImxpbmUzIiwKICAgICAgInR5cGUiOiAidGV4dCIsCiAgICAgICJyZWN0IjogWwogICAgICAgIDEwMCwKICAgICAgICA1NiwKICAgICAgICAxMDAsCiAgICAgICAgMzgKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiAyMywKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjQTdBRkI4IiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
+                                    "BASE64": "ewogICJpZCI6ICJwLmI3NzcubGF5b3V0LndlcnQiLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRUJFRUYyIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
                                     "Logic Test": {
                                         "Comment": "",
                                         "Compare Value": "",
@@ -86026,7 +85909,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "COM 2 MHZ",
+                                                    "Text": "COM 2",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -86582,7 +86465,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "COM 2 KHZ",
+                                                    "Text": "",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -86691,178 +86574,6 @@
                                                             "Radio Value": 0.0,
                                                             "Scale Factor": 1
                                                         },
-                                                        "Use Expression": true,
-                                                        "Formula": {
-                                                            "Comments": "",
-                                                            "Expression": "x/1000",
-                                                            "Format": "",
-                                                            "Global": false,
-                                                            "ID": "0fc788b3b93eb352d3922456dedf6b62",
-                                                            "Locked": false,
-                                                            "Name": "",
-                                                            "Use As Integer": false,
-                                                            "Variables": {
-                                                                "0": {
-                                                                    "Dataref": {
-                                                                        "Dataref Index": 0,
-                                                                        "Dataref Name": "sim/cockpit2/radios/actuators/com2_frequency_hz_833",
-                                                                        "Drag Factor": 0.0,
-                                                                        "Formula ID": "",
-                                                                        "Increment Amount": "",
-                                                                        "Increment Mode": "None",
-                                                                        "Max": "",
-                                                                        "Min": "",
-                                                                        "Multiply By": "",
-                                                                        "Radio Value": 0.0,
-                                                                        "Scale Factor": 1
-                                                                    },
-                                                                    "Name": "x"
-                                                                }
-                                                            }
-                                                        }
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": ".3",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "",
-                                                    "Type": "Numeric Data",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "3": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
-                                                            "Drag Factor": 0.0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0.0,
-                                                            "Scale Factor": 1
-                                                        },
-                                                        "Use Expression": true,
-                                                        "Formula": {
-                                                            "Comments": "",
-                                                            "Expression": "x/1000",
-                                                            "Format": "",
-                                                            "Global": false,
-                                                            "ID": "36c5f236fb8bb9b8063dc84c7b509728",
-                                                            "Locked": false,
-                                                            "Name": "",
-                                                            "Use As Integer": false,
-                                                            "Variables": {
-                                                                "0": {
-                                                                    "Dataref": {
-                                                                        "Dataref Index": 0,
-                                                                        "Dataref Name": "sim/cockpit2/radios/actuators/com2_standby_frequency_hz_833",
-                                                                        "Drag Factor": 0.0,
-                                                                        "Formula ID": "",
-                                                                        "Increment Amount": "",
-                                                                        "Increment Mode": "None",
-                                                                        "Max": "",
-                                                                        "Min": "",
-                                                                        "Multiply By": "",
-                                                                        "Radio Value": 0.0,
-                                                                        "Scale Factor": 1
-                                                                    },
-                                                                    "Name": "x"
-                                                                }
-                                                            }
-                                                        }
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": ".3",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "",
-                                                    "Type": "Numeric Data",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "4": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
-                                                            "Drag Factor": 0.0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0.0,
-                                                            "Scale Factor": 1
-                                                        },
                                                         "Use Expression": false
                                                     },
                                                     "Force Color": false,
@@ -86870,67 +86581,9 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "ACTIVE",
+                                                    "Text": "",
                                                     "Type": "Text",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "5": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
-                                                            "Drag Factor": 0.0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0.0,
-                                                            "Scale Factor": 1
-                                                        },
-                                                        "Use Expression": false
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": "",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "STANDBY",
-                                                    "Type": "Text",
-                                                    "Use As Integer": false
+                                                    "Use As Integer": true
                                                 }
                                             },
                                             "Use Bargraph": false
@@ -86947,7 +86600,7 @@
                             },
                             "Layouts": {
                                 "0": {
-                                    "BASE64": "ewogICJpZCI6ICJwLmI3NzcubGF5b3V0LmNvbSIsCiAgIml0ZW1zIjogWwogICAgewogICAgICAia2V5IjogImxpbmUwIiwKICAgICAgInR5cGUiOiAidGV4dCIsCiAgICAgICJyZWN0IjogWwogICAgICAgIDAsCiAgICAgICAgNiwKICAgICAgICAyMDAsCiAgICAgICAgMjYKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiAyNCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRUJFRUYyIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJsaW5lNCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDM2LAogICAgICAgIDEwMCwKICAgICAgICAxOAogICAgICBdLAogICAgICAiZm9udCI6IHsKICAgICAgICAic2l6ZSI6IDE1LAogICAgICAgICJ3ZWlnaHQiOiA2MDAKICAgICAgfSwKICAgICAgImNvbG9yIjogIiNBN0FGQjgiLAogICAgICAiYWxpZ25tZW50IjogImNlbnRlciIsCiAgICAgICJ6T3JkZXIiOiAzCiAgICB9LAogICAgewogICAgICAia2V5IjogImxpbmU1IiwKICAgICAgInR5cGUiOiAidGV4dCIsCiAgICAgICJyZWN0IjogWwogICAgICAgIDEwMCwKICAgICAgICAzNiwKICAgICAgICAxMDAsCiAgICAgICAgMTgKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiAxNSwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjQTdBRkI4IiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJsaW5lMiIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDU2LAogICAgICAgIDEwMCwKICAgICAgICAzOAogICAgICBdLAogICAgICAiZm9udCI6IHsKICAgICAgICAic2l6ZSI6IDIzLAogICAgICAgICJ3ZWlnaHQiOiA2MDAKICAgICAgfSwKICAgICAgImNvbG9yIjogIiNFQkVFRjIiLAogICAgICAiYWxpZ25tZW50IjogImNlbnRlciIsCiAgICAgICJ6T3JkZXIiOiAzCiAgICB9LAogICAgewogICAgICAia2V5IjogImxpbmUzIiwKICAgICAgInR5cGUiOiAidGV4dCIsCiAgICAgICJyZWN0IjogWwogICAgICAgIDEwMCwKICAgICAgICA1NiwKICAgICAgICAxMDAsCiAgICAgICAgMzgKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiAyMywKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjQTdBRkI4IiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
+                                    "BASE64": "ewogICJpZCI6ICJwLmI3NzcubGF5b3V0LndlcnQiLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRUJFRUYyIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
                                     "Logic Test": {
                                         "Comment": "",
                                         "Compare Value": "",
@@ -87226,18 +86879,18 @@
                                                         "Use Expression": true,
                                                         "Formula": {
                                                             "Comments": "",
-                                                            "Expression": "x",
+                                                            "Expression": "x*1000",
                                                             "Format": "",
                                                             "Global": false,
                                                             "ID": "dc4d3ecf5bd9c07ef8137d99dd1a49b7",
                                                             "Locked": false,
                                                             "Name": "",
-                                                            "Use As Integer": false,
+                                                            "Use As Integer": true,
                                                             "Variables": {
                                                                 "0": {
                                                                     "Dataref": {
                                                                         "Dataref Index": 0,
-                                                                        "Dataref Name": "B742/AIR_COND/altitude_rotary",
+                                                                        "Dataref Name": "B742/AIR_COND/altitude_gauge",
                                                                         "Drag Factor": 0.0,
                                                                         "Formula ID": "",
                                                                         "Increment Amount": "",
@@ -87254,13 +86907,13 @@
                                                         }
                                                     },
                                                     "Force Color": false,
-                                                    "Format": ".1",
+                                                    "Format": "",
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
                                                     "Text": "",
                                                     "Type": "Numeric Data",
-                                                    "Use As Integer": false
+                                                    "Use As Integer": true
                                                 }
                                             },
                                             "Use Bargraph": false
@@ -87338,19 +86991,19 @@
         "13": {
             "Encoder": {
                 "Comments": "P_B742 Plus-Regler",
-                "Name": "B4 FE CAB ALT",
+                "Name": "B4 FE CAB BARO",
                 "Prefix": "",
                 "Reset Time": 0,
                 "SingleEncoders": {
                     "0": {
                         "Clockwise Command": {
                             "Mode": "Expressive",
-                            "Name": "B4 FE CAB ALT rechts"
+                            "Name": "B4 FE CAB BARO rechts"
                         },
                         "Comments": "",
                         "Counterclockwise Command": {
                             "Mode": "Expressive",
-                            "Name": "B4 FE CAB ALT links"
+                            "Name": "B4 FE CAB BARO links"
                         },
                         "Dial Press Commands": null,
                         "Encoder Dataref": {
@@ -87444,7 +87097,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "CAB ALT",
+                                                    "Text": "CAB BARO",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -87559,7 +87212,7 @@
                                                             "Expression": "x",
                                                             "Format": "",
                                                             "Global": false,
-                                                            "ID": "8d05cd3d7ebf0631f332ae948a1772af",
+                                                            "ID": "cd140ea2af9227a3b050f6cd22493b74",
                                                             "Locked": false,
                                                             "Name": "",
                                                             "Use As Integer": true,
@@ -87567,7 +87220,7 @@
                                                                 "0": {
                                                                     "Dataref": {
                                                                         "Dataref Index": 0,
-                                                                        "Dataref Name": "B742/AIR_COND/cabin_alt_press_set",
+                                                                        "Dataref Name": "B742/AIR_COND/baro_set_gauge",
                                                                         "Drag Factor": 0.0,
                                                                         "Formula ID": "",
                                                                         "Increment Amount": "",
@@ -87668,21 +87321,45 @@
         "14": {
             "Encoder": {
                 "Comments": "P_B742 Plus-Regler",
-                "Name": "B4 FE BARO",
+                "Name": "B4 BARO",
                 "Prefix": "",
                 "Reset Time": 0,
                 "SingleEncoders": {
                     "0": {
                         "Clockwise Command": {
-                            "Mode": "Expressive",
-                            "Name": "B4 FE BARO rechts"
+                            "Mode": "Continuous",
+                            "Name": "P_B4/baro_hoch"
                         },
                         "Comments": "",
                         "Counterclockwise Command": {
-                            "Mode": "Expressive",
-                            "Name": "B4 FE BARO links"
+                            "Mode": "Continuous",
+                            "Name": "P_B4/baro_runter"
                         },
-                        "Dial Press Commands": null,
+                        "Dial Press Commands": {
+                            "0": {
+                                "Command Set": {
+                                    "Commands": {
+                                        "0": {
+                                            "Mode": "Single",
+                                            "Name": "P_B4/baro_std"
+                                        }
+                                    },
+                                    "Speech Set": null,
+                                    "Static Speech": ""
+                                },
+                                "Logic Test": {
+                                    "Comment": "",
+                                    "Compare Value": "",
+                                    "Logic Test Type": "Always True",
+                                    "Negate": false,
+                                    "Override Data Source": false
+                                },
+                                "Long Press Command Set": {
+                                    "Speech Set": null,
+                                    "Static Speech": ""
+                                }
+                            }
+                        },
                         "Encoder Dataref": {
                             "Dataref Index": 0,
                             "Dataref Name": "",
@@ -87700,7 +87377,7 @@
                         "Encoder Logic Dataref": {
                             "Dataref": {
                                 "Dataref Index": 0,
-                                "Dataref Name": "",
+                                "Dataref Name": "P_B4/baro/einheit",
                                 "Drag Factor": 0.0,
                                 "Formula ID": "",
                                 "Increment Amount": "",
@@ -87719,7 +87396,31 @@
                         "Tap Touch": {
                             "Comments": "",
                             "Conditional Backgrounds": null,
-                            "Conditional Commands": null,
+                            "Conditional Commands": {
+                                "0": {
+                                    "Command Set": {
+                                        "Commands": {
+                                            "0": {
+                                                "Mode": "Single",
+                                                "Name": "P_B4/baro_einheit"
+                                            }
+                                        },
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    },
+                                    "Long Press Command Set": {
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    }
+                                }
+                            },
                             "Conditional Lines": {
                                 "0": {
                                     "Lines": {
@@ -87774,7 +87475,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "BARO",
+                                                    "Text": "BARO IN",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -87889,7 +87590,7 @@
                                                             "Expression": "x",
                                                             "Format": "",
                                                             "Global": false,
-                                                            "ID": "5d55a86b71af5e9c3735e7422831e121",
+                                                            "ID": "3294823f467633fa9f731d3dad6420a3",
                                                             "Locked": false,
                                                             "Name": "",
                                                             "Use As Integer": false,
@@ -87897,7 +87598,7 @@
                                                                 "0": {
                                                                     "Dataref": {
                                                                         "Dataref Index": 0,
-                                                                        "Dataref Name": "B742/AIR_COND/baro_set_rotary",
+                                                                        "Dataref Name": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
                                                                         "Drag Factor": 0.0,
                                                                         "Formula ID": "",
                                                                         "Increment Amount": "",
@@ -87928,8 +87629,221 @@
                                     },
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "BARO HPA",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "round(x*33.8639)",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "6518d1cf6a9e016c3e50bb343b7d24c3",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -87950,7 +87864,7 @@
                             "Logic Dataref": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "",
+                                    "Dataref Name": "P_B4/baro/einheit",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",

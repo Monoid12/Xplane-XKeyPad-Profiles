@@ -1,3 +1,10 @@
+3.10.1
+- Felis 747-200 and 747-200F – Stream Deck+: ALT with two step sizes; tapping the display switches between 100 ft and 1000 ft (title ALT 1000). One BARO dial sets captain, first officer, standby, the flight engineer's altimeter and the baro selector of the cabin pressure control together (tap: inHg/hPa, press: STD 29.92 / 1013).
+- Felis 747-200 and 747-200F – Stream Deck+: COM as in the other profiles – COM 1 left, COM 2 right, one display each, press swaps the frequency. V/S shows the selected value.
+- Felis 747-200 and 747-200F – Stream Deck+, FE page: ALT SEL shows the altitude in the window (was the knob position), new CAB BARO (hPa) instead of CAB ALT and FE BARO.
+- Felis 747-200F: NOSE DOOR and SIDE CARGO open (short) and close (long) the door in about 10 s instead of more than 30 s.
+- New FlyWithLua scripts P_B742_Plus.lua (747-200 and -200F) and P_B742F_SLM_Tueren.lua (747-200F), both required. For an update, the installer now also preselects the scripts that installed profiles need.
+
 3.10
 - Felis 747-200 and 747-200F: new folder FLT ENG on the home page (left of CAMERA) with the flight engineer's controls, ten pages laid out like the original panels: PRESS (cabin pressure), TEMP (zone temperature AUTO and MANUAL, packs, recirculation), FUEL (fuel heat, fuel temp select), JETTISON, CARGO/COOL (equipment cooling, aft cargo heat, lower cargo fire protection), OXY/GALLEY, ELEC (DC bus isolation, CSD disconnect, split system breaker), METERS (AC/DC meter select), GEAR/BRAKES (brake temperature, brake source, body gear steering, landing gear PRIM/ALT) and FIRE/LIGHTS (fire detection, wing LE overheat, FE lighting). Stream Deck+: new pages for the cabin pressure knobs and for FE lighting and weight setting. Not yet confirmed live.
 - Felis 747-200 and 747-200F: four new camera views at the flight engineer station (X-Camera 16–19: FE LIGHT, FE LOWER, FE MID, FE UPPER) on the CAMERA page.

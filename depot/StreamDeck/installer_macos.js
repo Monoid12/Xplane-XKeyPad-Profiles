@@ -526,8 +526,9 @@ function run(argv) {
   const luaDa = (l) => existiert(SKRIPTE + '/' + l.datei);
   const zeilenL = lua.map((l) => {
     const fuer = profile.map((p, i) => (l.fuer.includes(p.kurz) ? i : -1)).filter((i) => i >= 0);
-    // vorbelegt: für vorbelegte Profile nötig (Update-Modus: für neu gewählte) und – im Update-Modus – bereits installiert
-    const an = (UPDATE && luaDa(l)) || fuer.some((i) => zeilenP[i].an && !(UPDATE && zeilenP[i].art === 'installiert'));
+    // vorbelegt: für vorbelegte Profile nötig (auch für bereits installierte, damit ein neu nötiges Skript beim Update
+    // mitkommt) und – im Update-Modus – bereits installiert
+    const an = (UPDATE && luaDa(l)) || fuer.some((i) => zeilenP[i].an);
     return { text: l.datei + ' – ' + l.text, an, fuer };
   });
   const nInst = zeilenP.filter((z) => z.art === 'installiert').length, nNeu = zeilenP.filter((z) => z.art === 'da').length;
