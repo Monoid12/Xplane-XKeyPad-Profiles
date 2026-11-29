@@ -13,7 +13,7 @@
 //      Profile nach.
 //   3. FlyWithLua-Skripte (optional, vorbelegt: die für die gewählten Flugzeuge nötigen; Update-Modus:
 //      zusätzlich die bereits installierten).
-//   4. AeroACARS-Kacheln (Startseite XL, Reihe 4, 7 Tasten) anzeigen oder ausblenden (vorbelegt: bisherige Wahl);
+//   4. AeroACARS-Kacheln (Startseite XL, Reihe 4, 6 Tasten) anzeigen oder ausblenden (vorbelegt: bisherige Wahl);
 //      ebenso die Discord-Tasten STUMM/TAUB (Startseite XL 6,0 und 7,0; vorbelegt: bisherige Wahl, bei der ersten
 //      Installation: Discord-Plugin der Stream-Deck-Software vorhanden).
 //   5. Automatische Updates: Update-Helfer einrichten oder entfernen (vorbelegt: ja).

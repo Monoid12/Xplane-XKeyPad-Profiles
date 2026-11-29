@@ -11,7 +11,7 @@
 #      Aircraft-Ordner gefunden wird (Update-Modus: nur die installierten). Ein erneuter Aufruf installiert weitere nach.
 #   3. FlyWithLua-Skripte (optional, vorbelegt: die für die gewählten Flugzeuge nötigen; Update-Modus: zusätzlich die
 #      bereits installierten; neu angehakte Profile haken ihre nötigen Skripte mit an).
-#   4. AeroACARS-Kacheln (Startseite XL, Reihe 4, 7 Tasten) anzeigen oder ausblenden (vorbelegt: bisherige Wahl); ebenso
+#   4. AeroACARS-Kacheln (Startseite XL, Reihe 4, 6 Tasten) anzeigen oder ausblenden (vorbelegt: bisherige Wahl); ebenso
 #      die Discord-Tasten STUMM/TAUB (vorbelegt: bisherige Wahl, sonst Discord-Plugin der Stream-Deck-Software vorhanden).
 #   5. Automatische Updates: Update-Helfer (geplante Aufgabe „P_Profile Update“) einrichten oder entfernen.
 #   Plugins: Better Pushback, SimLoad, X-Camera, AviTab, xPilot je ein Häkchen (vorbelegt: Ordner in Resources\plugins

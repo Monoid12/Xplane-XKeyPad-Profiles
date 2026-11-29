@@ -1,6 +1,22 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.10 – 29.11.2026
+  - Felis 747-200 und 747-200F: neuer Ordner FLT ENG auf der Startseite (links neben CAMERA) mit den Bedienteilen des
+    Flugingenieurs, zehn Seiten in der Lage der Original-Panels: PRESS (Druckkabine), TEMP (Zonentemperatur AUTO und
+    MANUAL, Packs, Umluft), FUEL (Fuel Heat, Fuel Temp Sel), JETTISON, CARGO/COOL (Equipment Cooling, Aft Cargo Heat,
+    Lower Cargo Fire Protection), OXY/GALLEY, ELEC (DC Bus Isolation, CSD Disconnect, Split System Breaker), METERS
+    (AC/DC-Messwahl), GEAR/BRAKES (Bremstemperatur, Brake Source, Body Gear Steering, Landing Gear PRIM/ALT) und
+    FIRE/LIGHTS (Feuermelder, Wing LE Overheat, FE-Licht). Stream Deck+: neue Seiten für die Druckkabinen-Knöpfe sowie
+    FE-Licht und Gewichtseinstellung. Noch nicht live bestätigt.
+  - Felis 747-200 und 747-200F: vier neue Kamerasichten am Flugingenieursplatz (X-Camera 16–19: FE LIGHT, FE LOWER,
+    FE MID, FE UPPER) auf der CAMERA-Seite.
+  - Felis 747-200 und 747-200F: ENG PUMP zeigt NORMAL/DEPR/SUPPLY OFF (Mitte vorher OFF); APU-Seite mit FIRE DET
+    A/BOTH/B, FIRE/FAULT TEST A und B, SQUIB TEST; Hydraulik mit den Hebeln an den Pumpenschaltern.
+  - Felis 747-200F: Ram Air, Deck-Rauchtest, Bugtür-Test/-Reset, Takeoff-Autobrake und Leiter der Frachtluke.
+  - Alle Profile, Startseite: Die AeroACARS-Kachel „Flug“ entfällt, die übrigen sechs rücken nach links. Der Platz links
+    neben CAMERA ist für flugzeugeigene Ordner reserviert (747-200: FLT ENG, sonst frei).
+
 Version 3.9 – 28.11.2026
   - FlightFactor 757 und 767 (757-200, 757-300, 757 C-32, 757-RF, 767-200ER, 767-300ER, 767-F, 767-SF und 767-400ER): Die Autopilot-Tasten zeigen jetzt ihre Lampe
     wie am MCP – LNAV, VNAV, FL CH, HDG HOLD, V/S, ALT HOLD, LOC, APP, THR, SPD und A/P L/C/R leuchten grün, wenn

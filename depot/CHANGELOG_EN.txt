@@ -1,6 +1,22 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 3.10 – 29 November 2026
+  - Felis 747-200 and 747-200F: new folder FLT ENG on the home page (left of CAMERA) with the flight engineer's
+    controls, ten pages laid out like the original panels: PRESS (cabin pressure), TEMP (zone temperature AUTO and
+    MANUAL, packs, recirculation), FUEL (fuel heat, fuel temp select), JETTISON, CARGO/COOL (equipment cooling, aft
+    cargo heat, lower cargo fire protection), OXY/GALLEY, ELEC (DC bus isolation, CSD disconnect, split system
+    breaker), METERS (AC/DC meter select), GEAR/BRAKES (brake temperature, brake source, body gear steering, landing
+    gear PRIM/ALT) and FIRE/LIGHTS (fire detection, wing LE overheat, FE lighting). Stream Deck+: new pages for the
+    cabin pressure knobs and for FE lighting and weight setting. Not yet confirmed live.
+  - Felis 747-200 and 747-200F: four new camera views at the flight engineer station (X-Camera 16–19: FE LIGHT,
+    FE LOWER, FE MID, FE UPPER) on the CAMERA page.
+  - Felis 747-200 and 747-200F: ENG PUMP shows NORMAL/DEPR/SUPPLY OFF (centre was OFF); APU page with FIRE DET
+    A/BOTH/B, FIRE/FAULT TEST A and B, SQUIB TEST; hydraulics with the levers at the pump switches.
+  - Felis 747-200F: ram air, deck smoke test, nose door test/reset, takeoff autobrake and cargo hatch ladder.
+  - All profiles, home page: the AeroACARS tile "Flug" (flight) has been removed, the other six moved left. The key
+    left of CAMERA is reserved for aircraft-specific folders (747-200: FLT ENG, otherwise empty).
+
 Version 3.9 – 28 November 2026
   - FlightFactor 757 and 767 (757-200, 757-300, 757 C-32, 757-RF, 767-200ER, 767-300ER, 767-F, 767-SF and 767-400ER): the autopilot keys now show their lamp like on
     the MCP – LNAV, VNAV, FL CH, HDG HOLD, V/S, ALT HOLD, LOC, APP, THR, SPD and A/P L/C/R light up green when the
