@@ -3496,6 +3496,196 @@
                     "Name": "x"
                 }
             }
+        },
+        "92": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x+0.1>1,1,if(x+0.1<0,0,x+0.1))",
+            "Name": "P COM1 VOL COM1 VOL +",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "93": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x-0.1>1,1,if(x-0.1<0,0,x-0.1))",
+            "Name": "P COM1 VOL COM1 VOL -",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "94": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x+0.05>1,1,if(x+0.05<0,0,x+0.05))",
+            "Name": "P COM1 VOL rechts",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "95": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x-0.05>1,1,if(x-0.05<0,0,x-0.05))",
+            "Name": "P COM1 VOL links",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "96": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x<0.5,1,0)",
+            "Name": "P COM1 VOL druck",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "sim/cockpit2/radios/actuators/audio_selection_com1",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_selection_com1",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
         }
     },
     "Images": {
@@ -7042,6 +7232,22 @@
             "Path": "",
             "Svg": "",
             "UUID": "STD_XPILOT_MSG.png_1c3b57cdc1e7963f3d77d9b47a7b8ec6"
+        },
+        "443": {
+            "Base64": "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",
+            "Dynamic Lookup": false,
+            "Name": "P_COM1_VOL_PLUS.png",
+            "Path": "",
+            "Svg": "",
+            "UUID": "P_COM1_VOL_PLUS.png_8720c2555a9f6e9a2c02a758e251d1ea"
+        },
+        "444": {
+            "Base64": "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",
+            "Dynamic Lookup": false,
+            "Name": "P_COM1_VOL_MINUS.png",
+            "Path": "",
+            "Svg": "",
+            "UUID": "P_COM1_VOL_MINUS.png_d1a07f98f8bd4c046c720b31b46975da"
         }
     },
     "Json Version": 2,
@@ -40628,6 +40834,186 @@
                 "Tag": ""
             },
             "Key Index": 263
+        },
+        "264": {
+            "Key": {
+                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "P_COM1_VOL_PLUS.png",
+                            "Path": "",
+                            "UUID": "P_COM1_VOL_PLUS.png_8720c2555a9f6e9a2c02a758e251d1ea"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Expressive",
+                                    "Name": "P COM1 VOL COM1 VOL +"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": null,
+                "Name": "P COM1 VOL+",
+                "Prefix": "",
+                "Tag": "",
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                }
+            },
+            "Key Index": 264
+        },
+        "265": {
+            "Key": {
+                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "P_COM1_VOL_MINUS.png",
+                            "Path": "",
+                            "UUID": "P_COM1_VOL_MINUS.png_d1a07f98f8bd4c046c720b31b46975da"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Expressive",
+                                    "Name": "P COM1 VOL COM1 VOL -"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": null,
+                "Name": "P COM1 VOL-",
+                "Prefix": "",
+                "Tag": "",
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                }
+            },
+            "Key Index": 265
         }
     },
     "Last Saved Date": "",
@@ -48229,6 +48615,573 @@
                 "Use Primary Encoder Logic": true
             },
             "Encoder Index": 17
+        },
+        "18": {
+            "Encoder": {
+                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Name": "P COM1 VOL",
+                "Prefix": "",
+                "Reset Time": 0,
+                "SingleEncoders": {
+                    "0": {
+                        "Clockwise Command": {
+                            "Mode": "Expressive",
+                            "Name": "P COM1 VOL rechts"
+                        },
+                        "Comments": "",
+                        "Counterclockwise Command": {
+                            "Mode": "Expressive",
+                            "Name": "P COM1 VOL links"
+                        },
+                        "Dial Press Commands": {
+                            "0": {
+                                "Command Set": {
+                                    "Commands": {
+                                        "0": {
+                                            "Mode": "Expressive",
+                                            "Name": "P COM1 VOL druck"
+                                        }
+                                    },
+                                    "Speech Set": null,
+                                    "Static Speech": ""
+                                },
+                                "Logic Test": {
+                                    "Comment": "",
+                                    "Compare Value": "",
+                                    "Logic Test Type": "Always True",
+                                    "Negate": false,
+                                    "Override Data Source": false
+                                },
+                                "Long Press Command Set": {
+                                    "Speech Set": null,
+                                    "Static Speech": ""
+                                }
+                            }
+                        },
+                        "Encoder Dataref": {
+                            "Dataref Index": 0,
+                            "Dataref Name": "",
+                            "Drag Factor": 0.0,
+                            "Formula ID": "",
+                            "Increment Amount": "",
+                            "Increment Mode": "None",
+                            "Max": "",
+                            "Min": "",
+                            "Multiply By": "",
+                            "Radio Value": 0.0,
+                            "Scale Factor": 1
+                        },
+                        "Encoder Dataref Reverse": false,
+                        "Encoder Logic Dataref": {
+                            "Dataref": {
+                                "Dataref Index": 0,
+                                "Dataref Name": "sim/cockpit2/radios/actuators/audio_selection_com1",
+                                "Drag Factor": 0.0,
+                                "Formula ID": "",
+                                "Increment Amount": "",
+                                "Increment Mode": "None",
+                                "Max": "",
+                                "Min": "",
+                                "Multiply By": "",
+                                "Radio Value": 0.0,
+                                "Scale Factor": 1
+                            },
+                            "Use Expression": false
+                        },
+                        "Encoder Mode": 0,
+                        "Function Name": "",
+                        "OnDial Function": "",
+                        "Tap Touch": {
+                            "Comments": "",
+                            "Conditional Backgrounds": null,
+                            "Conditional Commands": null,
+                            "Conditional Lines": {
+                                "0": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "COM 1 OFF",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "round(x*100)",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "e56a6ead82458fc99cc659e104f779d5",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "COM 1 VOL",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "round(x*100)",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "d05894eb91dc4b9ec6830ef4bc649a94",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "sim/cockpit2/radios/actuators/audio_volume_com1",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                }
+                            },
+                            "Layouts": {
+                                "0": {
+                                    "BASE64": "ewogICJpZCI6ICJwLmI3NzcubGF5b3V0LndlcnQiLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRUJFRUYyIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                }
+                            },
+                            "Logic Dataref": {
+                                "Dataref": {
+                                    "Dataref Index": 0,
+                                    "Dataref Name": "sim/cockpit2/radios/actuators/audio_selection_com1",
+                                    "Drag Factor": 0.0,
+                                    "Formula ID": "",
+                                    "Increment Amount": "",
+                                    "Increment Mode": "None",
+                                    "Max": "",
+                                    "Min": "",
+                                    "Multiply By": "",
+                                    "Radio Value": 0.0,
+                                    "Scale Factor": 1
+                                },
+                                "Use Expression": false
+                            },
+                            "Name": "",
+                            "Numeric Dataref": {
+                                "Dataref Index": 0,
+                                "Dataref Name": "",
+                                "Drag Factor": 0.0,
+                                "Formula ID": "",
+                                "Increment Amount": "",
+                                "Increment Mode": "None",
+                                "Max": "",
+                                "Min": "",
+                                "Multiply By": "",
+                                "Radio Value": 0.0,
+                                "Scale Factor": 1,
+                                "Speech Set": null
+                            },
+                            "Prefix": "",
+                            "Tag": "",
+                            "Tap Touch Keyed Backgrounds": {
+                                "0": {
+                                    "Conditional Backgrounds": null,
+                                    "Key": "icon"
+                                }
+                            }
+                        }
+                    }
+                },
+                "Tag": "",
+                "Use Long Press For Encoder Selection": false,
+                "Use Primary Encoder Logic": true
+            },
+            "Encoder Index": 18
         }
     },
     "Prefix": "",

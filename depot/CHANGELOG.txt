@@ -1,6 +1,17 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.13 – 06.12.2026
+  - Alle Profile – COM 1 Lautstärke: neue Stream-Deck+-Seite AUDIO (letzte Seite) mit dem Regler COM1 VOL – Drehen ±5
+    %, Drücken schaltet COM 1 hören aus/ein; am XL auf der RADIO-Seite die Tasten COM1 VOL + und COM1 VOL − (±10 %).
+    Gestellt wird die X-Plane-Funklautstärke COM 1.
+  - FPS E175, E190 und E195 – Stream Deck+: BARO in hPa zeigt jetzt dieselbe Zahl wie das PFD (vorher eine Ziffer zu
+    hoch).
+  - FPS E175, E190 und E195 – Umkehrschub: Kommt der Umkehrschubhebel (Joystick-Achse) zurück, steht der Schub jetzt
+    im Leerlauf; vorher blieb ein Rest-Vorwärtsschub von bis zu 12 % stehen.
+  - FPS E175, E190 und E195 – Joystick: neue Kommandos P_EJ/toga_schub (TOGA drücken und Schubhebel ganz nach vorn)
+    und P_EJ/ap_trennen (AP-Trennknopf am Steuerhorn) zum Belegen eigener Joystick-Tasten.
+
 Version 3.12 – 06.12.2026
   - FPS E175, E190 und E195 – Stream Deck+: ALT mit zwei Schrittweiten; Tippen aufs Display schaltet zwischen 100 ft
     und 1000 ft um (Titel ALT 1000).

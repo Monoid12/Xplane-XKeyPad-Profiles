@@ -1,6 +1,17 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 3.13 – 6 December 2026
+  - All profiles – COM 1 volume: new Stream Deck+ page AUDIO (last page) with the dial COM1 VOL – turn ±5 %, push
+    toggles COM 1 audio off/on; on the XL the RADIO page has the keys COM1 VOL + and COM1 VOL − (±10 %). It sets the
+    X-Plane COM 1 radio volume.
+  - FPS E175, E190 and E195 – Stream Deck+: BARO in hPa now shows the same number as the PFD (previously one digit too
+    high).
+  - FPS E175, E190 and E195 – thrust reverser: when the reverser lever (joystick axis) comes back, thrust is now at
+    idle; previously up to 12 % forward thrust remained.
+  - FPS E175, E190 and E195 – joystick: new commands P_EJ/toga_schub (press TOGA and push the thrust levers fully
+    forward) and P_EJ/ap_trennen (AP disconnect button on the yoke) for your own joystick buttons.
+
 Version 3.12 – 6 December 2026
   - FPS E175, E190 and E195 – Stream Deck+: ALT with two step sizes; tapping the display switches between 100 ft and
     1000 ft (title ALT 1000).
