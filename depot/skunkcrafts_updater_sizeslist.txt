@@ -1,7 +1,7 @@
-CHANGELOG.txt|18341
-CHANGELOG_EN.txt|15371
-Handbook_P_Profiles_v3.11_EN.pdf|80358546
-Handbuch_P_Profile_v3.11.pdf|80539607
+CHANGELOG.txt|19615
+CHANGELOG_EN.txt|16602
+Handbook_P_Profiles_v3.12_EN.pdf|80368121
+Handbuch_P_Profile_v3.12.pdf|80548356
 Installieren_Windows.bat|346
 Installieren_Windows.ps1|50422
 Installieren_macOS.command|554
@@ -17,13 +17,13 @@ StreamDeck/profile.txt|5771
 StreamDeck/update_helfer.ps1|3715
 StreamDeck/update_helfer.sh|3466
 StreamDeck/Einzelimport/P_A319_Plus.streamDeckProfile|10547
-StreamDeck/Einzelimport/P_A319_XL.streamDeckProfile|250904
+StreamDeck/Einzelimport/P_A319_XL.streamDeckProfile|250896
 StreamDeck/Einzelimport/P_A320_Plus.streamDeckProfile|11028
-StreamDeck/Einzelimport/P_A320_XL.streamDeckProfile|251045
+StreamDeck/Einzelimport/P_A320_XL.streamDeckProfile|251037
 StreamDeck/Einzelimport/P_A321_Plus.streamDeckProfile|10544
-StreamDeck/Einzelimport/P_A321_XL.streamDeckProfile|250864
+StreamDeck/Einzelimport/P_A321_XL.streamDeckProfile|250856
 StreamDeck/Einzelimport/P_A333L_Plus.streamDeckProfile|4264
-StreamDeck/Einzelimport/P_A333L_XL.streamDeckProfile|201970
+StreamDeck/Einzelimport/P_A333L_XL.streamDeckProfile|201962
 StreamDeck/Einzelimport/P_A339_Plus.streamDeckProfile|10547
 StreamDeck/Einzelimport/P_A339_XL.streamDeckProfile|226078
 StreamDeck/Einzelimport/P_A346_Plus.streamDeckProfile|10545
@@ -119,7 +119,7 @@ StreamDeck/Einzelimport/P_FA8X_XL.streamDeckProfile|203420
 StreamDeck/Einzelimport/P_G36_Plus.streamDeckProfile|7793
 StreamDeck/Einzelimport/P_G36_XL.streamDeckProfile|215800
 StreamDeck/Einzelimport/P_GLF550_Plus.streamDeckProfile|4288
-StreamDeck/Einzelimport/P_GLF550_XL.streamDeckProfile|201974
+StreamDeck/Einzelimport/P_GLF550_XL.streamDeckProfile|201971
 StreamDeck/Einzelimport/P_GLF650_Plus.streamDeckProfile|4300
 StreamDeck/Einzelimport/P_GLF650_XL.streamDeckProfile|202023
 StreamDeck/Einzelimport/P_KA350_Plus.streamDeckProfile|8650
@@ -4775,28 +4775,28 @@ StreamDeck/Profile/FA800000-5F00-4C0D-9E00-0000000B1FA8.sdProfile/Profiles/A8F5B
 StreamDeck/Profile/FA800000-5F00-4C0D-9E00-0000000B1FA8.sdProfile/Profiles/B50A0AB9-AB23-444B-93AD-1E1EA0F3443A/manifest.json|2967
 StreamDeck/Profile/FA800000-5F00-4C0D-9E00-0000000B1FA8.sdProfile/Profiles/E2E9F8FB-8843-46C6-8ED7-590BA71CC105/manifest.json|8577
 StreamDeck/Profile/FA800000-5F00-4C0D-9E00-0000000B1FA8.sdProfile/Profiles/F2B4FC7A-4C43-4A62-8895-B4426555070E/manifest.json|8630
-StreamDeck/Sprache/de/d_deaf.png|4555
-StreamDeck/Sprache/de/d_deaf_an.png|4556
-StreamDeck/Sprache/de/d_mute.png|4661
-StreamDeck/Sprache/de/d_mute_an.png|4660
-StreamDeck/Sprache/de/vor.png|2469
-StreamDeck/Sprache/de/zurueck.png|2767
-StreamDeck/Sprache/en/en_back.png|2667
-StreamDeck/Sprache/en/en_deaf.png|4366
-StreamDeck/Sprache/en/en_deaf_an.png|4366
-StreamDeck/Sprache/en/en_mute.png|4139
-StreamDeck/Sprache/en/en_mute_an.png|4137
-StreamDeck/Sprache/en/en_next.png|2021
-StreamDeck/Sprache/en/en_prev.png|2134
+StreamDeck/Sprache/de/d_deaf.png|4394
+StreamDeck/Sprache/de/d_deaf_an.png|4394
+StreamDeck/Sprache/de/d_mute.png|4461
+StreamDeck/Sprache/de/d_mute_an.png|4463
+StreamDeck/Sprache/de/vor.png|2323
+StreamDeck/Sprache/de/zurueck.png|2630
+StreamDeck/Sprache/en/en_back.png|2545
+StreamDeck/Sprache/en/en_deaf.png|4208
+StreamDeck/Sprache/en/en_deaf_an.png|4209
+StreamDeck/Sprache/en/en_mute.png|3950
+StreamDeck/Sprache/en/en_mute_an.png|3950
+StreamDeck/Sprache/en/en_next.png|1880
+StreamDeck/Sprache/en/en_prev.png|2014
 X-Plane/plugin_tasten.txt|60459
 X-Plane/plugins.txt|271
 X-Plane/zuordnung.txt|8262
 X-Plane/Aircraft/737NG Series_V2.S1/X-Camera_737_60NG.csv|8336
 X-Plane/Aircraft/737NG Series_V2.S1/X-Camera_737_70NG.csv|8334
 X-Plane/Aircraft/737NG Series_V2.S1/X-Camera_737_80NG.csv|8327
-X-Plane/Aircraft/737NG Series_V2.S1/X-KeyPad-SD_737_60NG.json|2985999
-X-Plane/Aircraft/737NG Series_V2.S1/X-KeyPad-SD_737_70NG.json|2985999
-X-Plane/Aircraft/737NG Series_V2.S1/X-KeyPad-SD_737_80NG.json|3017623
+X-Plane/Aircraft/737NG Series_V2.S1/X-KeyPad-SD_737_60NG.json|3002032
+X-Plane/Aircraft/737NG Series_V2.S1/X-KeyPad-SD_737_70NG.json|3002032
+X-Plane/Aircraft/737NG Series_V2.S1/X-KeyPad-SD_737_80NG.json|3033656
 X-Plane/Aircraft/747 Felis 1.2.7/X-Camera_B742_PW_Felis_XP12.csv|10046
 X-Plane/Aircraft/747 Felis 1.2.7/X-KeyPad-SD_B742_PW_Felis_XP12.json|7014616
 X-Plane/Aircraft/747-400/X-Camera_747-400.csv|8296
@@ -4813,8 +4813,8 @@ X-Plane/Aircraft/Airfoillabs/King Air 350 XP12/X-KeyPad-SD_KA350.json|3768127
 X-Plane/Aircraft/Airfoillabs/King Air 350 XP12/X-KeyPad-SD_KA350_GPS.json|3768131
 X-Plane/Aircraft/B737-800X/X-Camera_b738.csv|8282
 X-Plane/Aircraft/B737-800X/X-Camera_b738_4k.csv|8282
-X-Plane/Aircraft/B737-800X/X-KeyPad-SD_b738.json|3017625
-X-Plane/Aircraft/B737-800X/X-KeyPad-SD_b738_4k.json|3017625
+X-Plane/Aircraft/B737-800X/X-KeyPad-SD_b738.json|3033658
+X-Plane/Aircraft/B737-800X/X-KeyPad-SD_b738_4k.json|3033658
 X-Plane/Aircraft/Boeing757-Full/X-Camera_757-200_xp12.csv|8396
 X-Plane/Aircraft/Boeing757-Full/X-Camera_757-300_xp12.csv|8398
 X-Plane/Aircraft/Boeing757-Full/X-Camera_757-RF_xp12.csv|8366
@@ -4862,14 +4862,14 @@ X-Plane/Aircraft/Embraer ERJ Family/X-KeyPad-SD_E145.json|2564884
 X-Plane/Aircraft/Embraer ERJ Family/X-KeyPad-SD_E145XR.json|2564886
 X-Plane/Aircraft/Embraer ERJ Family/X-KeyPad-SD_Legacy.json|2564887
 X-Plane/Aircraft/FPSE-175_V1.3/X-Camera_FPSE-175.csv|8307
-X-Plane/Aircraft/FPSE-175_V1.3/X-KeyPad-SD_FPSE-175.json|3243410
+X-Plane/Aircraft/FPSE-175_V1.3/X-KeyPad-SD_FPSE-175.json|3279128
 X-Plane/Aircraft/FPSE-190_V1.2/X-Camera_FPSE-190.csv|8307
-X-Plane/Aircraft/FPSE-190_V1.2/X-KeyPad-SD_FPSE-190.json|3243410
+X-Plane/Aircraft/FPSE-190_V1.2/X-KeyPad-SD_FPSE-190.json|3279128
 X-Plane/Aircraft/FPSE-195/X-Camera_FPSE-195.csv|8307
-X-Plane/Aircraft/FPSE-195/X-KeyPad-SD_FPSE-195.json|3243410
+X-Plane/Aircraft/FPSE-195/X-KeyPad-SD_FPSE-195.json|3279128
 X-Plane/Aircraft/FPS_B748_XP12_Beta_2/X-Camera_FPS_B748-I.csv|8362
 X-Plane/Aircraft/FPS_B748_XP12_Beta_2/X-KeyPad-SD_FPS_B748-I.json|3709255
-X-Plane/Aircraft/Falcon 8X/X-Camera_Falcon8X.csv|9779
+X-Plane/Aircraft/Falcon 8X/X-Camera_Falcon8X.csv|9783
 X-Plane/Aircraft/Falcon 8X/X-KeyPad-SD_Falcon8X.json|4308525
 X-Plane/Aircraft/FlightFactor777_200ER/X-Camera_777-200ER_xp12.csv|8428
 X-Plane/Aircraft/FlightFactor777_200ER/X-Camera_777-200LR_xp12.csv|8443
@@ -4943,12 +4943,14 @@ X-Plane/Aircraft/X-Aviation/RSG DA40NG/X-Camera_DA40NG.csv|8284
 X-Plane/Aircraft/X-Aviation/RSG DA40NG/X-KeyPad-SD_DA40NG.json|2628158
 X-Plane/Aircraft/X-Aviation/TorqueSim CitationJet 525/X-Camera_CJ525.csv|7933
 X-Plane/Aircraft/X-Aviation/TorqueSim CitationJet 525/X-KeyPad-SD_CJ525.json|3491264
-X-Plane/FlyWithLua/lua.txt|1213
+X-Plane/FlyWithLua/lua.txt|1610
 X-Plane/FlyWithLua/Scripts/P_A333L_Baro.lua|4591
 X-Plane/FlyWithLua/Scripts/P_ATR_Hebel.lua|3851
+X-Plane/FlyWithLua/Scripts/P_B738_Plus.lua|3719
 X-Plane/FlyWithLua/Scripts/P_B742F_SLM_Tueren.lua|3724
 X-Plane/FlyWithLua/Scripts/P_B742_Plus.lua|7075
 X-Plane/FlyWithLua/Scripts/P_B777_XKeyPad.lua|5452
 X-Plane/FlyWithLua/Scripts/P_CL650_Werte.lua|3893
+X-Plane/FlyWithLua/Scripts/P_EJET_Plus.lua|5838
 X-Plane/FlyWithLua/Scripts/P_ToLiss_Schub.lua|3059
-skunkcrafts_changelog.txt|14076
+skunkcrafts_changelog.txt|15218

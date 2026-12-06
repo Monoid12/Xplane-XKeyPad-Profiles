@@ -30989,12 +30989,12 @@
                     "0": {
                         "Clockwise Command": {
                             "Mode": "Continuous",
-                            "Name": "laminar/B738/autopilot/altitude_up"
+                            "Name": "P_B3/alt_hoch"
                         },
                         "Comments": "",
                         "Counterclockwise Command": {
                             "Mode": "Continuous",
-                            "Name": "laminar/B738/autopilot/altitude_dn"
+                            "Name": "P_B3/alt_runter"
                         },
                         "Dial Press Commands": {
                             "0": {
@@ -31038,7 +31038,7 @@
                         "Encoder Logic Dataref": {
                             "Dataref": {
                                 "Dataref Index": 0,
-                                "Dataref Name": "",
+                                "Dataref Name": "P_B3/alt/schritt",
                                 "Drag Factor": 0.0,
                                 "Formula ID": "",
                                 "Increment Amount": "",
@@ -31057,7 +31057,31 @@
                         "Tap Touch": {
                             "Comments": "",
                             "Conditional Backgrounds": null,
-                            "Conditional Commands": null,
+                            "Conditional Commands": {
+                                "0": {
+                                    "Command Set": {
+                                        "Commands": {
+                                            "0": {
+                                                "Mode": "Single",
+                                                "Name": "P_B3/alt_schritt"
+                                            }
+                                        },
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    },
+                                    "Long Press Command Set": {
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    }
+                                }
+                            },
                             "Conditional Lines": {
                                 "0": {
                                     "Lines": {
@@ -31227,7 +31251,7 @@
                                                             "Expression": "x",
                                                             "Format": "",
                                                             "Global": false,
-                                                            "ID": "aa8e3e67395ac2c8ef3bcd49cc8fc52b",
+                                                            "ID": "546a88a54c2043385f6a3865a22247bf",
                                                             "Locked": false,
                                                             "Name": "",
                                                             "Use As Integer": true,
@@ -31266,8 +31290,221 @@
                                     },
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "ALT 1000",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "x",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "40b6714ab5e4635ee4462f13803b085c",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "laminar/B738/autopilot/mcp_alt_dial",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -31288,7 +31525,7 @@
                             "Logic Dataref": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "",
+                                    "Dataref Name": "P_B3/alt/schritt",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",

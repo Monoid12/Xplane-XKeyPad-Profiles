@@ -1,6 +1,23 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 3.12 – 6 December 2026
+  - FPS E175, E190 and E195 – Stream Deck+: ALT with two step sizes; tapping the display switches between 100 ft and
+    1000 ft (title ALT 1000).
+  - FPS E175, E190 and E195 – Stream Deck+: BARO: tapping toggles the IN/HPA switch in the cockpit and the display
+    follows it (BARO IN / BARO HPA); 0.01 inHg or 1 hPa per detent.
+  - FPS E175, E190 and E195 – Stream Deck+: MINS shows the set minimums in ft (previously the knob position); tapping
+    toggles RA/BARO, BARO in 10 ft steps.
+  - FPS E175, E190 and E195 – Stream Deck+: SPEED: push toggles the speed source FMS/MAN (title SPD FMS / SPD MAN),
+    long push IAS/MACH, tap FLCH.
+  - FPS E175, E190 and E195 – Stream Deck+: COM as in the other profiles – one display per radio (COM 1 left, COM 2
+    right), push swaps the frequency.
+  - FPS E175, E190 and E195: AP and YD now show whether the autopilot or yaw damper is engaged.
+  - Zibo 737-800 and LevelUp 737 – Stream Deck+: ALT with two step sizes; tapping the display switches between 100 ft
+    and 1000 ft (title ALT 1000).
+  - New FlyWithLua scripts: P_EJET_Plus.lua (FPS E175/E190/E195) and P_B738_Plus.lua (Zibo/LevelUp 737), both
+    required.
+
 Version 3.11 – 5 December 2026
   - Aerobask Falcon 8X – Stream Deck+: ALT with two step sizes; tapping the display switches between 100 ft and
     1000 ft (title ALT 1000).
