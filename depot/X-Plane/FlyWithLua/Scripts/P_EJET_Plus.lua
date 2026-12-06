@@ -20,8 +20,10 @@
 --   P_EJ/mins_hoch, P_EJ/mins_runter  eine Stufe am gewählten Knopf
 --   Dataref (Float) P_EJ/mins/wert    eingestellte Minimums des gewählten Knopfs in ft (Anzeige am Regler)
 --
--- TOGA mit Schub: P_EJ/toga_schub drückt den TOGA-Knopf der E-Jets (SSG/EJET/MCP/Toga) wie ein Mausklick 0,3 s lang
---   und schiebt die Schubhebel ganz nach vorn (sim/engines/throttle_full) – für einen Joystick-Knopf.
+-- TOGA mit Schub: P_EJ/toga_schub schaltet die Autothrottle ein, falls sie aus ist (Knopf SSG/MCP/at_sw, Lampe
+--   ssg/B748/MCP/mcp_at_arm_act), und drückt 0,5 s danach den TOGA-Knopf (SSG/EJET/MCP/Toga) wie ein Mausklick 0,3 s
+--   lang; den Startschub fährt dann die Autothrottle – für einen Joystick-Knopf. Die Hebel selbst ganz nach vorn zu
+--   schieben geht bei der FPS nicht: ohne Autothrottle setzt sie den Hebel bei etwa 88 % N1 auf 14 % zurück (gemessen).
 --
 -- AP trennen: P_EJ/ap_trennen drückt den AP-Trennknopf am Steuerhorn (ssg/EJET/MCP/yoke_p_ap_sw) 0,3 s lang – für
 --   einen Joystick-Knopf.
@@ -136,13 +138,33 @@ if string.find(AIRCRAFT_FILENAME, "FPSE-1", 1, true) == 1 then
     end
     do_every_frame("p_ej_halten()")
 
-    function p_ej_toga_schub()
+    local toga_um = nil                                   -- Zeitpunkt für TOGA nach dem Einschalten der Autothrottle
+
+    local function toga_druecken()
         kurz_halten(function() command_begin("SSG/EJET/MCP/Toga") end,
                     function() command_end("SSG/EJET/MCP/Toga") end)
-        command_once("sim/engines/throttle_full")
     end
 
-    create_command("P_EJ/toga_schub", "FPS E-Jet: TOGA und Schubhebel ganz nach vorn", "p_ej_toga_schub()", "", "")
+    function p_ej_toga_schub()
+        local at = ref("ssg/B748/MCP/mcp_at_arm_act")
+        local knopf = ref("SSG/MCP/at_sw")
+        if at ~= nil and knopf ~= nil and at[0] < 0.5 then
+            kurz_halten(function() knopf[0] = 1 end, function() knopf[0] = 0 end)
+            toga_um = uhr[0] + 0.5
+        else
+            toga_druecken()
+        end
+    end
+
+    function p_ej_toga_warten()
+        if toga_um ~= nil and uhr[0] >= toga_um then
+            toga_um = nil
+            toga_druecken()
+        end
+    end
+    do_every_frame("p_ej_toga_warten()")
+
+    create_command("P_EJ/toga_schub", "FPS E-Jet: Autothrottle ein und TOGA (Startschub)", "p_ej_toga_schub()", "", "")
 
     -- AP trennen -----------------------------------------------------------------------------------------------
     function p_ej_ap_trennen()

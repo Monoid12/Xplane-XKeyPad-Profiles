@@ -1,3 +1,8 @@
+3.14
+- FPS E175, E190 and E195 – Stream Deck+: new dial RANGE (map range on the PFD) on the page AUDIO next to COM1 VOL; for now the display shows the step 0–7.
+- FPS E175, E190 and E195: the SPD FMS / SPD MAN display on the SPEED dial and the XL key SPD MODE was swapped – fixed.
+- FPS E175, E190 and E195 – joystick: P_EJ/toga_schub now engages the autothrottle (if off) and then presses TOGA; the autothrottle sets takeoff thrust. Pushing the levers fully forward (3.13) did not work: without autothrottle the FPS pulls thrust back at about 88 % N1.
+
 3.13
 - All profiles – COM 1 volume: new Stream Deck+ page AUDIO (last page) with the dial COM1 VOL – turn ±5 %, push toggles COM 1 audio off/on; on the XL the RADIO page has the keys COM1 VOL + and COM1 VOL − (±10 %). It sets the X-Plane COM 1 radio volume.
 - FPS E175, E190 and E195 – Stream Deck+: BARO in hPa now shows the same number as the PFD (previously one digit too high).

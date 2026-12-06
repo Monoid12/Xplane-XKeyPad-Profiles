@@ -1,6 +1,15 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.14 – 06.12.2026
+  - FPS E175, E190 und E195 – Stream Deck+: neuer Regler RANGE (Kartenreichweite im PFD) auf der Seite AUDIO neben
+    COM1 VOL; die Anzeige zeigt vorerst die Stufe 0–7.
+  - FPS E175, E190 und E195: Anzeige SPD FMS / SPD MAN am Regler SPEED und an der XL-Taste SPD MODE war vertauscht –
+    korrigiert.
+  - FPS E175, E190 und E195 – Joystick: P_EJ/toga_schub schaltet jetzt die Autothrottle ein (falls aus) und drückt
+    danach TOGA; den Startschub fährt die Autothrottle. Die Hebel selbst ganz nach vorn zu schieben (3.13) ging nicht:
+    ohne Autothrottle nimmt die FPS den Schub bei etwa 88 % N1 zurück.
+
 Version 3.13 – 06.12.2026
   - Alle Profile – COM 1 Lautstärke: neue Stream-Deck+-Seite AUDIO (letzte Seite) mit dem Regler COM1 VOL – Drehen ±5
     %, Drücken schaltet COM 1 hören aus/ein; am XL auf der RADIO-Seite die Tasten COM1 VOL + und COM1 VOL − (±10 %).

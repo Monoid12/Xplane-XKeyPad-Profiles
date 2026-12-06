@@ -1,7 +1,7 @@
-CHANGELOG.txt|20492
-CHANGELOG_EN.txt|17440
-Handbook_P_Profiles_v3.13_EN.pdf|80766776
-Handbuch_P_Profile_v3.13.pdf|80950256
+CHANGELOG.txt|21149
+CHANGELOG_EN.txt|18061
+Handbook_P_Profiles_v3.14_EN.pdf|80806068
+Handbuch_P_Profile_v3.14.pdf|80989450
 Installieren_Windows.bat|346
 Installieren_Windows.ps1|50422
 Installieren_macOS.command|554
@@ -98,15 +98,15 @@ StreamDeck/Einzelimport/P_DH8D_Plus.streamDeckProfile|4970
 StreamDeck/Einzelimport/P_DH8D_XL.streamDeckProfile|201049
 StreamDeck/Einzelimport/P_E170X_Plus.streamDeckProfile|4960
 StreamDeck/Einzelimport/P_E170X_XL.streamDeckProfile|201906
-StreamDeck/Einzelimport/P_E175F_Plus.streamDeckProfile|4962
+StreamDeck/Einzelimport/P_E175F_Plus.streamDeckProfile|5010
 StreamDeck/Einzelimport/P_E175F_XL.streamDeckProfile|201059
 StreamDeck/Einzelimport/P_E175X_Plus.streamDeckProfile|4952
 StreamDeck/Einzelimport/P_E175X_XL.streamDeckProfile|201921
-StreamDeck/Einzelimport/P_E190F_Plus.streamDeckProfile|4965
+StreamDeck/Einzelimport/P_E190F_Plus.streamDeckProfile|5015
 StreamDeck/Einzelimport/P_E190F_XL.streamDeckProfile|201331
 StreamDeck/Einzelimport/P_E190X_Plus.streamDeckProfile|4952
 StreamDeck/Einzelimport/P_E190X_XL.streamDeckProfile|202080
-StreamDeck/Einzelimport/P_E195F_Plus.streamDeckProfile|4959
+StreamDeck/Einzelimport/P_E195F_Plus.streamDeckProfile|5005
 StreamDeck/Einzelimport/P_E195F_XL.streamDeckProfile|201295
 StreamDeck/Einzelimport/P_E195X_Plus.streamDeckProfile|4956
 StreamDeck/Einzelimport/P_E195X_XL.streamDeckProfile|202091
@@ -4308,7 +4308,7 @@ StreamDeck/Profile/E1750000-5F00-4C0D-9E00-000000000E75.sdProfile/Profiles/DA62D
 StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/manifest.json|377
 StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/Profiles/3804FDDD-1682-446F-ABBA-8F36875D9488/manifest.json|96
 StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/Profiles/3CD19191-A9C3-43A6-B8E3-BD9BF47EDAB0/manifest.json|8569
-StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/Profiles/B0F7885B-3154-40CA-9BEF-63AEA4139F15/manifest.json|590
+StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/Profiles/B0F7885B-3154-40CA-9BEF-63AEA4139F15/manifest.json|1074
 StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/Profiles/DF757E6A-A030-42EE-8673-12F2C23A22A0/manifest.json|2967
 StreamDeck/Profile/E1750000-5F00-4C0D-9E00-0000000B1E75.sdProfile/Profiles/F48F8F07-3955-4B0C-ABFD-E5F7045301C6/manifest.json|8597
 StreamDeck/Profile/E175A000-5F00-4C0D-9E00-000000000E7A.sdProfile/manifest.json|260
@@ -4456,7 +4456,7 @@ StreamDeck/Profile/E1900000-5F00-4C0D-9E00-0000000B1E90.sdProfile/Profiles/40547
 StreamDeck/Profile/E1900000-5F00-4C0D-9E00-0000000B1E90.sdProfile/Profiles/ADCCB902-6994-4984-A264-B00AB588DE70/manifest.json|8569
 StreamDeck/Profile/E1900000-5F00-4C0D-9E00-0000000B1E90.sdProfile/Profiles/B0D77CA8-0E1A-4A82-AF06-599BC16E888E/manifest.json|96
 StreamDeck/Profile/E1900000-5F00-4C0D-9E00-0000000B1E90.sdProfile/Profiles/B17E71ED-FFDC-4915-8D0C-76EC194350F8/manifest.json|2967
-StreamDeck/Profile/E1900000-5F00-4C0D-9E00-0000000B1E90.sdProfile/Profiles/C4C7B031-1407-4904-922E-8DB64B4E299F/manifest.json|590
+StreamDeck/Profile/E1900000-5F00-4C0D-9E00-0000000B1E90.sdProfile/Profiles/C4C7B031-1407-4904-922E-8DB64B4E299F/manifest.json|1074
 StreamDeck/Profile/E190A000-5F00-4C0D-9E00-000000000E9A.sdProfile/manifest.json|260
 StreamDeck/Profile/E190A000-5F00-4C0D-9E00-000000000E9A.sdProfile/Profiles/10B9F57C-1739-43BF-9CD1-634C8E0F1917/manifest.json|8858
 StreamDeck/Profile/E190A000-5F00-4C0D-9E00-000000000E9A.sdProfile/Profiles/10B9F57C-1739-43BF-9CD1-634C8E0F1917/Images/start.png|3631
@@ -4599,7 +4599,7 @@ StreamDeck/Profile/E1950000-5F00-4C0D-9E00-000000000E95.sdProfile/Profiles/F6A0E
 StreamDeck/Profile/E1950000-5F00-4C0D-9E00-000000000E95.sdProfile/Profiles/F6A0EFFF-8C02-460D-8E5C-3AAC956CA975/Images/start.png|3631
 StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/manifest.json|377
 StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/Profiles/0388505D-68B9-43AA-B23A-C775D042FF8C/manifest.json|8597
-StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/Profiles/0CAB6155-44DF-49EB-83D6-1C4E939D6E7D/manifest.json|590
+StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/Profiles/0CAB6155-44DF-49EB-83D6-1C4E939D6E7D/manifest.json|1074
 StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/Profiles/2DDEF552-65CC-4D4C-89DA-71AF1E24D990/manifest.json|96
 StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/Profiles/49729440-FD61-4560-8AC3-9232BC8B0ADA/manifest.json|2967
 StreamDeck/Profile/E1950000-5F00-4C0D-9E00-0000000B1E95.sdProfile/Profiles/74E27BBB-AB8C-4525-BFDD-C11289F5B2DC/manifest.json|8569
@@ -4922,11 +4922,11 @@ X-Plane/Aircraft/Embraer ERJ Family/X-KeyPad-SD_E145.json|2626648
 X-Plane/Aircraft/Embraer ERJ Family/X-KeyPad-SD_E145XR.json|2626650
 X-Plane/Aircraft/Embraer ERJ Family/X-KeyPad-SD_Legacy.json|2626651
 X-Plane/Aircraft/FPSE-175_V1.3/X-Camera_FPSE-175.csv|8307
-X-Plane/Aircraft/FPSE-175_V1.3/X-KeyPad-SD_FPSE-175.json|3340904
+X-Plane/Aircraft/FPSE-175_V1.3/X-KeyPad-SD_FPSE-175.json|3364734
 X-Plane/Aircraft/FPSE-190_V1.2/X-Camera_FPSE-190.csv|8307
-X-Plane/Aircraft/FPSE-190_V1.2/X-KeyPad-SD_FPSE-190.json|3340904
+X-Plane/Aircraft/FPSE-190_V1.2/X-KeyPad-SD_FPSE-190.json|3364734
 X-Plane/Aircraft/FPSE-195/X-Camera_FPSE-195.csv|8307
-X-Plane/Aircraft/FPSE-195/X-KeyPad-SD_FPSE-195.json|3340904
+X-Plane/Aircraft/FPSE-195/X-KeyPad-SD_FPSE-195.json|3364734
 X-Plane/Aircraft/FPS_B748_XP12_Beta_2/X-Camera_FPS_B748-I.csv|8362
 X-Plane/Aircraft/FPS_B748_XP12_Beta_2/X-KeyPad-SD_FPS_B748-I.json|3771029
 X-Plane/Aircraft/Falcon 8X/X-Camera_Falcon8X.csv|9783
@@ -5003,7 +5003,7 @@ X-Plane/Aircraft/X-Aviation/RSG DA40NG/X-Camera_DA40NG.csv|8284
 X-Plane/Aircraft/X-Aviation/RSG DA40NG/X-KeyPad-SD_DA40NG.json|2689922
 X-Plane/Aircraft/X-Aviation/TorqueSim CitationJet 525/X-Camera_CJ525.csv|7933
 X-Plane/Aircraft/X-Aviation/TorqueSim CitationJet 525/X-KeyPad-SD_CJ525.json|3553032
-X-Plane/FlyWithLua/lua.txt|1738
+X-Plane/FlyWithLua/lua.txt|1745
 X-Plane/FlyWithLua/Scripts/P_A333L_Baro.lua|4591
 X-Plane/FlyWithLua/Scripts/P_ATR_Hebel.lua|3851
 X-Plane/FlyWithLua/Scripts/P_B738_Plus.lua|3719
@@ -5011,6 +5011,6 @@ X-Plane/FlyWithLua/Scripts/P_B742F_SLM_Tueren.lua|3724
 X-Plane/FlyWithLua/Scripts/P_B742_Plus.lua|7075
 X-Plane/FlyWithLua/Scripts/P_B777_XKeyPad.lua|5452
 X-Plane/FlyWithLua/Scripts/P_CL650_Werte.lua|3893
-X-Plane/FlyWithLua/Scripts/P_EJET_Plus.lua|8911
+X-Plane/FlyWithLua/Scripts/P_EJET_Plus.lua|9806
 X-Plane/FlyWithLua/Scripts/P_ToLiss_Schub.lua|3059
-skunkcrafts_changelog.txt|15989
+skunkcrafts_changelog.txt|16551
