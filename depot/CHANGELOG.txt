@@ -1,6 +1,13 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.15 – 11.12.2026
+  - Stream Deck XL – Installer: das erste Stream Deck XL (Modell 20GAT9901) wurde nicht erkannt, die XL-Profile
+    wurden übersprungen. Jetzt erkennt der Installer beide XL-Stände (20GAT9901 und 20GAT9902).
+  - Zibo 737-800 und LevelUp 737 – Stream Deck+: ALT blieb leer und der Regler wirkte nicht, wenn der Flugzeugordner
+    umbenannt war. P_B738_Plus.lua erkennt das Flugzeug jetzt am .acf-Namen. Weiterhin nötig: FlyWithLua und das
+    Skript P_B738_Plus.lua.
+
 Version 3.14 – 06.12.2026
   - FPS E175, E190 und E195 – Stream Deck+: neuer Regler RANGE (Kartenreichweite im PFD) auf der Seite AUDIO neben
     COM1 VOL; die Anzeige zeigt vorerst die Stufe 0–7.

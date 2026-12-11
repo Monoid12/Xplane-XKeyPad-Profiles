@@ -1,3 +1,7 @@
+3.15
+- Stream Deck XL – installer: the original Stream Deck XL (model 20GAT9901) was not detected and the XL profiles were skipped. The installer now detects both XL versions (20GAT9901 and 20GAT9902).
+- Zibo 737-800 and LevelUp 737 – Stream Deck+: ALT stayed empty and the dial did nothing when the aircraft folder had been renamed. P_B738_Plus.lua now detects the aircraft by its .acf name. Still required: FlyWithLua and the script P_B738_Plus.lua.
+
 3.14
 - FPS E175, E190 and E195 – Stream Deck+: new dial RANGE (map range on the PFD) on the page AUDIO next to COM1 VOL; for now the display shows the step 0–7.
 - FPS E175, E190 and E195: the SPD FMS / SPD MAN display on the SPEED dial and the XL key SPD MODE was swapped – fixed.

@@ -10,9 +10,14 @@
 -- Den Zielwert für 1000 ft rechnet das Skript aus der MCP-Anzeige laminar/B738/autopilot/mcp_alt_dial.
 -- Die nötigen altitude_up/_dn werden gesammelt und einzeln je Frame gesendet.
 -- X-KeyPad wird nach dem Anlegen einmal neu geladen, damit die Konfiguration die eigenen Kommandos findet.
--- In anderen Flugzeugen ist das Skript untätig.
+-- Erkannt wird das Flugzeug am .acf-Namen (wie im Installer) oder am Ordnernamen, damit ein umbenannter
+-- Flugzeugordner nicht stört. In anderen Flugzeugen ist das Skript untätig.
 
-if string.find(AIRCRAFT_PATH, "B737-800X", 1, true) or string.find(AIRCRAFT_PATH, "737NG Series", 1, true) then
+local P_B3_ACF = { ["b738.acf"] = true, ["b738_4k.acf"] = true,
+                   ["737_60ng.acf"] = true, ["737_70ng.acf"] = true, ["737_80ng.acf"] = true }
+
+if P_B3_ACF[string.lower(AIRCRAFT_FILENAME)]
+    or string.find(AIRCRAFT_PATH, "B737-800X", 1, true) or string.find(AIRCRAFT_PATH, "737NG Series", 1, true) then
     define_shared_DataRef("P_B3/alt/schritt", "Float")
     local schritt = dataref_table("P_B3/alt/schritt")
     local alt_wert = nil                                  -- MCP-Anzeige, erst nach dem Anlegen durch ZiboMod da

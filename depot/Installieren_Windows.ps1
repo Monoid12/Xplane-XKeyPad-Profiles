@@ -51,7 +51,8 @@ $Sicherung = $(if ($Aktualisieren) { Join-Path $Zustand "Sicherungen\$Stempel" }
 $SdProfile = Join-Path $env:APPDATA 'Elgato\StreamDeck\ProfilesV3'
 $PlatzXL = '@(1)[4057/143/P0PROFILXL000]'
 $PlatzPlus = '@(1)[4057/132/P0PROFILPLUS0]'
-$ModellXL = '20GAT9902'
+# Stream Deck XL gibt es in zwei Hardware-Ständen: 20GAT9901 (erstes XL) und 20GAT9902 (XL Rev. 2) – beide gelten als XL.
+$ModelleXL = @('20GAT9902', '20GAT9901')
 $ModellPlus = '20GBD9901'
 $AeroAcars = 'eu.german-sky-group.aeroacars'
 $Discord = 'com.elgato.discord'
@@ -503,6 +504,9 @@ foreach ($d in Get-ChildItem $SdProfile -Directory -Filter '*.sdProfile') {
         if ($m.Device.Model -and $m.Device.UUID -and -not $m.Device.UUID.Contains('P0PROFIL') -and -not $geraet.ContainsKey($m.Device.Model)) { $geraet[$m.Device.Model] = $m.Device.UUID }
     } catch {}
 }
+# XL-Modell des Empfängers: der erste der bekannten XL-Stände, für den ein Profil vorhanden ist
+$ModellXL = $ModelleXL[0]
+foreach ($mx in $ModelleXL) { if ($geraet[$mx]) { $ModellXL = $mx; break } }
 if ($geraet[$ModellXL]) { Write-Host (T 'Stream Deck XL erkannt.' 'Stream Deck XL found.') } else { Write-Host (T 'Kein Stream Deck XL – XL-Profile übersprungen.' 'No Stream Deck XL – XL profiles skipped.') }
 if ($geraet[$ModellPlus]) { Write-Host (T 'Stream Deck + erkannt.' 'Stream Deck + found.') } else { Write-Host (T 'Kein Stream Deck + – Plus-Profile übersprungen.' 'No Stream Deck + – Plus profiles skipped.') }
 

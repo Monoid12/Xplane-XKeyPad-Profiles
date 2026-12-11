@@ -75,7 +75,8 @@ const schreiben = (p, s) => $(s).writeToFileAtomicallyEncodingError(p, true, $.N
 const zeilen = (p) => lesen(p).split(/\r?\n/).filter((z) => z.trim() && !z.startsWith('#')).map((z) => z.split('|'));
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const MODELL_XL = '20GAT9902', MODELL_PLUS = '20GBD9901';
+// Stream Deck XL gibt es in zwei Hardware-Ständen: 20GAT9901 (erstes XL) und 20GAT9902 (XL Rev. 2) – beide gelten als XL.
+const MODELLE_XL = ['20GAT9902', '20GAT9901'], MODELL_PLUS = '20GBD9901';
 const PLATZ_XL = '@(1)[4057/143/P0PROFILXL000]', PLATZ_PLUS = '@(1)[4057/132/P0PROFILPLUS0]';
 const AEROACARS = 'eu.german-sky-group.aeroacars';
 const AGENT = 'com.p-profile.update';            // LaunchAgent des Update-Helfers
@@ -641,6 +642,8 @@ function run(argv) {
       if (g.Model && g.UUID && !g.UUID.includes('P0PROFIL') && !(g.Model in geraet)) geraet[g.Model] = g.UUID;
     } catch (e) {}
   }
+  // XL-Modell des Empfängers: der erste der bekannten XL-Stände, für den ein Profil vorhanden ist
+  const MODELL_XL = MODELLE_XL.find((m) => geraet[m]) || MODELLE_XL[0];
   log(geraet[MODELL_XL] ? T('Stream Deck XL erkannt.', 'Stream Deck XL found.') : T('Kein Stream Deck XL – XL-Profile übersprungen.', 'No Stream Deck XL – XL profiles skipped.'));
   log(geraet[MODELL_PLUS] ? T('Stream Deck + erkannt.', 'Stream Deck + found.') : T('Kein Stream Deck + – Plus-Profile übersprungen.', 'No Stream Deck + – Plus profiles skipped.'));
 
