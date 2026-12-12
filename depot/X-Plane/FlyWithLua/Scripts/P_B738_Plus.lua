@@ -1,6 +1,11 @@
 -- P_B738_Plus.lua
--- ALT-Regler am Stream Deck Plus mit 100- oder 1000-ft-Schritten für den Zibo 737-800 (Ordner B737-800X)
--- und die LevelUp 737NG (Ordner „737NG Series…“, gleiche ZiboMod-Kommandos).
+-- ALT-Regler am Stream Deck Plus mit 100- oder 1000-ft-Schritten und NAV-Regler mit MHz-/kHz-Umschaltung
+-- für den Zibo 737-800 (Ordner B737-800X) und die LevelUp 737NG (Ordner „737NG Series…“, gleiche
+-- ZiboMod-Kommandos).
+--
+-- NAV: P_B3/nav1_hoch|_runter, P_B3/nav2_hoch|_runter stellen die Standby-Frequenz eine Raste,
+-- P_B3/nav1_schritt, P_B3/nav2_schritt schalten zwischen MHz und kHz um (Tippen aufs Regler-Display).
+-- Eigene Datarefs (Float): P_B3/nav1/schritt, P_B3/nav2/schritt   0 = MHz, 1 = kHz
 --
 -- Das MCP kennt nur laminar/B738/autopilot/altitude_up und altitude_dn (je 100 ft).
 -- Eigene Kommandos:
@@ -72,6 +77,41 @@ if P_B3_ACF[string.lower(AIRCRAFT_FILENAME)]
             command_once("laminar/B738/autopilot/altitude_dn")
             offen = offen + 1
         end
+    end
+
+    -- NAV 1/2: ein Regler je Gerät stellt die Standby-Frequenz, wahlweise in MHz oder in kHz-Schritten
+    -- (X-Plane-Kommandos stby_navN_coarse/fine; das Zibo-Funkgerät folgt den X-Plane-Funkwerten)
+    define_shared_DataRef("P_B3/nav1/schritt", "Float")
+    define_shared_DataRef("P_B3/nav2/schritt", "Float")
+    local nav_schritt = { dataref_table("P_B3/nav1/schritt"), dataref_table("P_B3/nav2/schritt") }
+
+    function p_b3_nav_drehen(nr, richtung)
+        local art = "coarse"
+        if nav_schritt[nr][0] >= 0.5 then
+            art = "fine"
+        end
+        local wohin = "up"
+        if richtung < 0 then
+            wohin = "down"
+        end
+        command_once("sim/radios/stby_nav" .. nr .. "_" .. art .. "_" .. wohin)
+    end
+
+    function p_b3_nav_schritt(nr)
+        if nav_schritt[nr][0] < 0.5 then
+            nav_schritt[nr][0] = 1
+        else
+            nav_schritt[nr][0] = 0
+        end
+    end
+
+    for nr = 1, 2 do
+        create_command("P_B3/nav" .. nr .. "_hoch", "737 Zibo/LevelUp: NAV " .. nr .. " Standby eine Raste hoch (MHz/kHz)",
+                       "p_b3_nav_drehen(" .. nr .. ", 1)", "", "")
+        create_command("P_B3/nav" .. nr .. "_runter", "737 Zibo/LevelUp: NAV " .. nr .. " Standby eine Raste runter (MHz/kHz)",
+                       "p_b3_nav_drehen(" .. nr .. ", -1)", "", "")
+        create_command("P_B3/nav" .. nr .. "_schritt", "737 Zibo/LevelUp: NAV " .. nr .. " zwischen MHz und kHz umschalten",
+                       "p_b3_nav_schritt(" .. nr .. ")", "", "")
     end
 
     create_command("P_B3/alt_hoch", "737 Zibo/LevelUp: MCP ALT eine Raste hoch (100/1000 ft)", "p_b3_alt_drehen(1)", "", "")

@@ -18,7 +18,8 @@
 -- Einheiten live bestimmt am 2026-11-09 (IAS 119,6 m/s bei Mach 0,585 ↔ TAS 183,6 m/s, ALT_SEL 11887,2 m = 39000 ft,
 -- QNH 101325 Pa, MAP_RANGE 370400 m = 200 NM).
 
-if string.find(AIRCRAFT_PATH, "CL650", 1, true) and string.find(AIRCRAFT_FILENAME, "CL650", 1, true) then
+-- Erkannt wird das Flugzeug am .acf-Namen (wie im Installer), unabhängig vom Ordnernamen.
+if string.lower(AIRCRAFT_FILENAME) == "cl650.acf" then
     local A = "abus/CL650/ARINC429/"
     -- eigener Dataref → (Quelle, Umrechnungsfaktor)
     local WERTE = {

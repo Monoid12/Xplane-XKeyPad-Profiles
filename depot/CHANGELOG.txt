@@ -1,6 +1,20 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.16 – 12.12.2026
+  - Zibo 737-800 und LevelUp 737 – Stream Deck+: Funk-Seite wie bei 747, Falcon und E-Jets: je Funkgerät eine
+    Anzeige über dem MHz-Regler (links aktiv, rechts Standby), der kHz-Regler daneben hat keine eigene Anzeige;
+    Drücken auf beide tauscht die Frequenzen.
+  - Zibo 737-800 und LevelUp 737 – Stream Deck+: neue Seite NAV hinter der Funk-Seite mit CRS 1 · NAV 1 · NAV 2 ·
+    CRS 2. NAV: Drehen stellt die Standby-Frequenz in MHz, Tippen aufs Display schaltet auf kHz um, Drücken tauscht
+    aktiv und Standby. Nötig: das aktualisierte Skript P_B738_Plus.lua.
+  - FlightFactor 757/767/777 und Challenger 650: P_B777_XKeyPad.lua und P_CL650_Werte.lua erkennen das Flugzeug
+    jetzt auch am .acf-Namen – ein umbenannter Flugzeugordner stört nicht mehr.
+  - FPS E175, E190 und E195: P_EJET_Plus.lua enthält nur noch die Funktionen der Stream-Deck-Regler (ALT, BARO,
+    MINS). Entfernt sind die Joystick-Kommandos P_EJ/toga_schub und P_EJ/ap_trennen sowie die Automatik „Leerlauf
+    nach Umkehrschub“: Sie waren auf eine bestimmte Joystick-Hardware zugeschnitten und griffen unabhängig von der
+    eigenen Hardware in die Schubhebel ein.
+
 Version 3.15 – 11.12.2026
   - Stream Deck XL – Installer: das erste Stream Deck XL (Modell 20GAT9901) wurde nicht erkannt, die XL-Profile
     wurden übersprungen. Jetzt erkennt der Installer beide XL-Stände (20GAT9901 und 20GAT9902).

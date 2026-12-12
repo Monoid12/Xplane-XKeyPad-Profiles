@@ -20,14 +20,25 @@
 -- Eigener Dataref (Float): P_B6/alt/schritt   0 = 100 ft, 1 = 1000 ft
 -- Die nötigen altUP/altDN werden gesammelt und einzeln je Frame gesendet (ein Kommando je Frame wertet das MCP sicher aus).
 
+-- Erkannt wird das Flugzeug am .acf-Namen (wie im Installer) oder am Ordnernamen, damit ein umbenannter
+-- Flugzeugordner nicht stört.
+local P_ACF = string.lower(AIRCRAFT_FILENAME)
+local P_ACF_777 = { ["777-200er_xp12.acf"] = true, ["777-200lr_xp12.acf"] = true,
+                    ["777-300er_xp12.acf"] = true, ["777-f_xp12.acf"] = true }
+local P_ACF_76 = { ["767-200er_xp12.acf"] = true, ["767-300er_xp12.acf"] = true, ["767-f_xp12.acf"] = true,
+                   ["767-sf_xp12.acf"] = true, ["767-400er_xp12.acf"] = true,
+                   ["757-200_xp12.acf"] = true, ["757-300_xp12.acf"] = true, ["757-c32_xp12.acf"] = true,
+                   ["757-rf_xp12.acf"] = true }
+
 local KOMMANDOS, DATAREF, FF76 = nil, nil, false
-if string.find(AIRCRAFT_PATH, "FlightFactor777", 1, true) then
+if P_ACF_777[P_ACF] or string.find(AIRCRAFT_PATH, "FlightFactor777", 1, true) then
     KOMMANDOS = {"1-sim/command/beaconLightSwitch_button"}
     if string.find(AIRCRAFT_FILENAME, "300ER", 1, true) or string.find(AIRCRAFT_FILENAME, "777-F", 1, true) then
         table.insert(KOMMANDOS, "1-sim/command/mfdPageCamButtom_button")
     end
     DATAREF = "1-sim/ckpt/beaconLightSwitch/anim"          -- falls XPLMFindCommand fehlt
-elseif (string.find(AIRCRAFT_PATH, "Boeing767-Full", 1, true) and string.find(AIRCRAFT_FILENAME, "767", 1, true))
+elseif P_ACF_76[P_ACF]
+    or (string.find(AIRCRAFT_PATH, "Boeing767-Full", 1, true) and string.find(AIRCRAFT_FILENAME, "767", 1, true))
     or string.find(AIRCRAFT_PATH, "Boeing757-Full", 1, true) then
     KOMMANDOS = {"1-sim/command/AP/lnavButton_button", "1-sim/comm/AP/spdUP"}
     DATAREF = "1-sim/AP/lnavButton"
