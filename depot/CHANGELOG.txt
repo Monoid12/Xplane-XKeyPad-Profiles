@@ -1,6 +1,24 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.17 – 13.12.2026
+  - Rotate MD-11 und MD-11F – Türen: Die Türen reagierten nicht: kurz drücken öffnet die Tür jetzt ganz, lang drücken
+    schließt sie. CARGO AFT schaltete eine Tür, die es im Modell nicht gibt – jetzt die hintere Frachttür links.
+    MD-11F: neu DOOR L4 und DOOR R4 (hintere Türen). Die Seite DOORS ist neu geordnet wie der Rumpf von oben: Nase
+    oben, links die linke, rechts die rechte Rumpfseite, die Unterflur-Frachttüren außen.
+  - Rotate MD-11 und MD-11F – Lichter: Landescheinwerfer, NOSE (Taxi/Startlicht), SEAT BELTS, NO SMOKING und EMER LTS:
+    kurz drücken schaltet eine Stellung weiter, lang drücken eine zurück (vorher ging es nur lang). Seite LIGHTS neu
+    geordnet wie im Overhead und ergänzt um EMER TEST, CABIN, CARGO, OVHD PANEL, INSTR PANEL, FGS PANEL, MAP L, MAP R
+    und STBY COMP.
+  - Rotate MD-11 und MD-11F – Stream Deck+: zwei neue Seiten LICHT 1 (OVHD PNL · OVHD FLD · INSTR PNL · INSTR FLD) und
+    LICHT 2 (FGS PNL · FGS FLD · AVNCS PNL): Drehen stellt die Helligkeit, Drücken schaltet aus bzw. voll.
+  - Rotate MD-11 und MD-11F – Lautstärke: COM1 VOL ließ sich nicht drehen, weil die MD-11 die Lautstärke über ihr
+    eigenes Audio-Panel stellt. Regler und XL-Tasten stellen jetzt dort VHF 1, Drücken schaltet VHF 1 hören ein/aus;
+    neu daneben der Regler COM2 VOL für VHF 2.
+  - Windows – automatische Updates: Die regelmäßige Update-Prüfung ließ jedes Mal kurz ein PowerShell-Fenster
+    aufblitzen. Sie läuft jetzt ganz ohne Fenster; eine bestehende Einrichtung wird beim Update automatisch
+    umgestellt.
+
 Version 3.16 – 12.12.2026
   - Zibo 737-800 und LevelUp 737 – Stream Deck+: Funk-Seite wie bei 747, Falcon und E-Jets: je Funkgerät eine
     Anzeige über dem MHz-Regler (links aktiv, rechts Standby), der kHz-Regler daneben hat keine eigene Anzeige;

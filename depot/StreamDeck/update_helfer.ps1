@@ -1,7 +1,8 @@
 ﻿# P_-Profile für X-Plane 12 – Update-Helfer (Windows)
 #
 # Vom Installer als geplante Aufgabe „P_Profile Update“ eingerichtet (bei der Anmeldung und alle 30 Minuten) und nach
-# %LOCALAPPDATA%\P_Profile\update_helfer.ps1 kopiert.
+# %LOCALAPPDATA%\P_Profile\update_helfer.ps1 kopiert. Die Aufgabe startet ihn über update_helfer_start.vbs (wscript.exe)
+# ohne Fenster.
 #
 # Er startet den Installer im Update-Modus (Fenster mit den Profilen), wenn
 #   - im Ordner P_Profile (<X-Plane>\Resources\plugins\P_Profile, bei älteren Installationen <X-Plane>\P_Profile)
@@ -11,7 +12,7 @@
 #   - nicht schon ein Lauf aktiv ist (Mutex).
 # Wartet X-Plane noch, übernimmt das der Installer. Protokoll: helfer.log im selben Ordner.
 #
-# Aufruf: powershell -File update_helfer.ps1 "<X-Plane-Ordner>"
+# Aufruf: powershell -File update_helfer.ps1 "<X-Plane-Ordner>" (sonst über update_helfer_start.vbs)
 # Abschalten: Installer erneut starten und „Automatische Updates“ mit Nein beantworten.
 param([string]$XP)
 

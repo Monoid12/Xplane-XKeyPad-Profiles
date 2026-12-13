@@ -1,3 +1,10 @@
+3.17
+- Rotate MD-11 and MD-11F – doors: The doors did not react: a short press now opens the door fully, a long press closes it. CARGO AFT switched a door that does not exist in the model – it now operates the aft cargo door on the left. MD-11F: new DOOR L4 and DOOR R4 (aft doors). The DOORS page is rearranged like the fuselage seen from above: nose at the top, left side on the left, right side on the right, lower-deck cargo doors on the outside.
+- Rotate MD-11 and MD-11F – lights: Landing lights, NOSE (taxi/takeoff light), SEAT BELTS, NO SMOKING and EMER LTS: a short press moves the switch one position on, a long press one position back (previously only a long press worked). LIGHTS page rearranged as on the overhead panel and extended with EMER TEST, CABIN, CARGO, OVHD PANEL, INSTR PANEL, FGS PANEL, MAP L, MAP R and STBY COMP.
+- Rotate MD-11 and MD-11F – Stream Deck+: two new pages LICHT 1 (OVHD PNL · OVHD FLD · INSTR PNL · INSTR FLD) and LICHT 2 (FGS PNL · FGS FLD · AVNCS PNL): turning sets the brightness, pushing switches off or full.
+- Rotate MD-11 and MD-11F – volume: COM1 VOL could not be turned because the MD-11 sets the volume on its own audio panel. The dial and the XL keys now set VHF 1 there, pushing toggles VHF 1 audio on/off; new next to it: the dial COM2 VOL for VHF 2.
+- Windows – automatic updates: The regular update check briefly flashed a PowerShell window every time. It now runs without any window; an existing setup is switched over automatically during the update.
+
 3.16
 - Zibo 737-800 and LevelUp 737 – Stream Deck+: radio page as on the 747, Falcon and E-Jets: one display per radio above the MHz dial (active on the left, standby on the right); the kHz dial next to it has no display of its own; pushing either swaps the frequencies.
 - Zibo 737-800 and LevelUp 737 – Stream Deck+: new page NAV after the radio page with CRS 1 · NAV 1 · NAV 2 · CRS 2. NAV: turning sets the standby frequency in MHz, tapping the display switches to kHz, pushing swaps active and standby. Required: the updated script P_B738_Plus.lua.

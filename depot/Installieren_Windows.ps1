@@ -13,7 +13,10 @@
 #      bereits installierten; neu angehakte Profile haken ihre nötigen Skripte mit an).
 #   4. AeroACARS-Kacheln (Startseite XL, Reihe 4, 6 Tasten) anzeigen oder ausblenden (vorbelegt: bisherige Wahl); ebenso
 #      die Discord-Tasten STUMM/TAUB (vorbelegt: bisherige Wahl, sonst Discord-Plugin der Stream-Deck-Software vorhanden).
-#   5. Automatische Updates: Update-Helfer (geplante Aufgabe „P_Profile Update“) einrichten oder entfernen.
+#   5. Automatische Updates: Update-Helfer (geplante Aufgabe „P_Profile Update“) einrichten oder entfernen. Die Aufgabe
+#      startet wscript.exe mit update_helfer_start.vbs, das update_helfer.ps1 ohne Fenster ausführt (powershell.exe
+#      direkt ließe bei jedem Lauf kurz ein Konsolenfenster aufblitzen). Im Update-Modus wird eine bestehende Aufgabe
+#      auf diesen Start umgestellt.
 #   Plugins: Better Pushback, SimLoad, X-Camera, AviTab, xPilot je ein Häkchen (vorbelegt: Ordner in Resources\plugins
 #      vorhanden; Update-Modus: bisherige Wahl). Ein abgewähltes Plugin gilt für die gewählten Profile: Kommandos des
 #      Plugins in der X-KeyPad-Konfiguration → sim/none/none, Datarefs → leer (reiner Textersatz, sonst verwirft X-KeyPad
@@ -339,7 +342,7 @@ if ($Wiederherstellen) {
             StreamDeckBeenden; Sichern $SdProfile
             foreach ($p in $Profile) { foreach ($id in @($p.XL, $p.Plus)) { Remove-Item -Recurse -Force -ErrorAction SilentlyContinue (Join-Path $SdProfile ($id.ToUpper() + '.sdProfile')) } }
             Unregister-ScheduledTask -TaskName $Aufgabe -Confirm:$false -ErrorAction SilentlyContinue
-            Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Zustand 'update_helfer.ps1'), (Join-Path $Zustand 'installiert.txt')
+            Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Zustand 'update_helfer.ps1'), (Join-Path $Zustand 'update_helfer_start.vbs'), (Join-Path $Zustand 'installiert.txt')
             Write-Host (T '  OK P_-Profile entfernt, automatische Updates aus.' '  OK P_ profiles removed, automatic updates off.')
             $sdNeu = $true
         }
@@ -658,19 +661,35 @@ if ($Plugins.Count) {
 }
 Remove-Item -Force -ErrorAction SilentlyContinue (Join-Path $Zustand 'abgelehnt.txt')
 $helferSkript = Join-Path $Zustand 'update_helfer.ps1'
-if ($Helfer -and (Test-Path (Join-Path $Hier 'StreamDeck\update_helfer.ps1'))) { Copy-Item -Force (Join-Path $Hier 'StreamDeck\update_helfer.ps1') $helferSkript }
+$helferStart = Join-Path $Zustand 'update_helfer_start.vbs'
+foreach ($d in @(@('update_helfer.ps1', $helferSkript), @('update_helfer_start.vbs', $helferStart))) {
+    if ($Helfer -and (Test-Path (Join-Path $Hier ('StreamDeck\' + $d[0])))) { Copy-Item -Force (Join-Path $Hier ('StreamDeck\' + $d[0])) $d[1] }
+}
+# Aufgabe startet den Helfer über wscript.exe + VBScript ohne Fenster (powershell.exe direkt blitzt kurz auf)
+function HelferAktion { New-ScheduledTaskAction -Execute 'wscript.exe' -Argument "//B //Nologo `"$helferStart`" `"$helferSkript`" `"$XP`"" }
+if ($Aktualisieren -and $Helfer -and (Test-Path $helferStart)) {
+    # bestehende Aufgabe auf den fensterlosen Start umstellen; Set statt neu anlegen, damit der laufende Helfer bleibt
+    try {
+        $alt = Get-ScheduledTask -TaskName $Aufgabe -ErrorAction SilentlyContinue
+        if ($alt -and $alt.Actions[0].Execute -ne 'wscript.exe') {
+            Set-ScheduledTask -TaskName $Aufgabe -Action (HelferAktion) | Out-Null
+            Write-Host (T '  OK Automatische Updates: Start ohne Fenster.' '  OK Automatic updates: start without window.')
+        }
+    } catch {
+        Write-Host ((T '  Automatische Updates konnten nicht umgestellt werden: ' '  Automatic updates could not be changed: ') + $_.Exception.Message)
+    }
+}
 if (-not $Aktualisieren) {
     try {
         Unregister-ScheduledTask -TaskName $Aufgabe -Confirm:$false -ErrorAction SilentlyContinue
         if ($Helfer) {
-            $aktion = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$helferSkript`" `"$XP`""
             $ausloeser = @((New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME),
                            (New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 30)))
             $einst = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero)
-            Register-ScheduledTask -TaskName $Aufgabe -Action $aktion -Trigger $ausloeser -Settings $einst -Force | Out-Null
+            Register-ScheduledTask -TaskName $Aufgabe -Action (HelferAktion) -Trigger $ausloeser -Settings $einst -Force | Out-Null
             Write-Host (T '  OK Automatische Updates eingerichtet.' '  OK Automatic updates set up.')
         } else {
-            Remove-Item -Force -ErrorAction SilentlyContinue $helferSkript
+            Remove-Item -Force -ErrorAction SilentlyContinue $helferSkript, $helferStart
             Write-Host (T '  – Automatische Updates: aus.' '  – Automatic updates: off.')
         }
     } catch {
@@ -705,5 +724,5 @@ $fertig = $(if ($Aktualisieren) { T "Update auf $Version installiert." "Update t
 # Update-Modus, automatische Updates abgewählt: geplante Aufgabe und Helfer entfernen (als letzte Aktion)
 if ($Aktualisieren -and -not $Helfer) {
     Unregister-ScheduledTask -TaskName $Aufgabe -Confirm:$false -ErrorAction SilentlyContinue
-    Remove-Item -Force -ErrorAction SilentlyContinue $helferSkript
+    Remove-Item -Force -ErrorAction SilentlyContinue $helferSkript, $helferStart
 }
