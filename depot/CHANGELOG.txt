@@ -1,6 +1,24 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.18 – 13.12.2026
+  - Rotate MD-11 und MD-11F – Autopilot (FCP): Die FCP-Taster reagierten nicht: AUTOFLIGHT, AP DISC, ATS DISC, NAV,
+    PROF, APPR/LAND, FMS SPD, TO/GA, IAS/MACH, HDG/TRK, V/S/FPA, FT/M und BANK LIMIT sowie Drücken und Ziehen von SPD,
+    HDG, ALT und V/S – am XL und am Stream Deck+. Die Tasten halten den Befehl jetzt, solange sie gedrückt sind, wie es
+    die MD-11 erwartet.
+  - Rotate MD-11 und MD-11F – Transponder: Der am XL eingetippte Squawk kam im Flugzeug nicht an, weil die MD-11 den
+    Code über ihr eigenes ATC-Panel führt. Das neue Skript P_MD11_XPDR.lua tippt den Code jetzt dort ein (CLR und vier
+    Ziffern, etwa 3 s). Nötig: FlyWithLua und das Skript P_MD11_XPDR.lua – ohne es lädt die Konfiguration der MD-11
+    nicht.
+  - Rotate MD-11 und MD-11F – Stream Deck+ MINS: Die Anzeige zeigte immer den BARO-Wert, auch wenn RA gewählt war –
+    Drehen schien deshalb nichts zu bewirken. Jetzt zeigt sie den gewählten Bezug (MINS RA oder MINS BARO) mit seinem
+    Wert; Tippen auf die Touch-Fläche wechselt RA/BARO. Drücken (MINS RST, BARO STD) und Tippen auf BARO (IN/HPA)
+    sowie die XL-Tasten BARO STD und IN/HPA halten den Befehl jetzt wie die FCP-Taster.
+  - Rotate MD-11F – SimLoad Manager: neues Skript P_MD11F_SLM_Tueren.lua mit den Befehlen P_MD11F/SLM/<Tür>_auf | _zu
+    für L1, Hauptdeck, Fracht_vorn, Fracht_mitte und Bulk: Die MD-11F-Türschalter haben drei Stellungen, ein einzelner
+    Rotate-Befehl öffnet oder schließt deshalb nicht sicher. Das SimLoad-Profil selbst wird wie bei der 747-200F nicht
+    mitgeliefert.
+
 Version 3.17 – 13.12.2026
   - Rotate MD-11 und MD-11F – Türen: Die Türen reagierten nicht: kurz drücken öffnet die Tür jetzt ganz, lang drücken
     schließt sie. CARGO AFT schaltete eine Tür, die es im Modell nicht gibt – jetzt die hintere Frachttür links.

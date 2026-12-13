@@ -614,6 +614,44 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x<0.5,1,0)",
+            "Name": "MD MINS tippen",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "Rotate/aircraft/controls/minim_ra_baro_l",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "Rotate/aircraft/controls/minim_ra_baro_l",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "17": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x<0.5,1,0)",
             "Name": "MD OVHD PNL druck",
             "Result Dataref": {
                 "Dataref Index": 0,
@@ -647,7 +685,7 @@
                 }
             }
         },
-        "17": {
+        "18": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -685,7 +723,7 @@
                 }
             }
         },
-        "18": {
+        "19": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -723,7 +761,7 @@
                 }
             }
         },
-        "19": {
+        "20": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -761,7 +799,7 @@
                 }
             }
         },
-        "20": {
+        "21": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -799,7 +837,7 @@
                 }
             }
         },
-        "21": {
+        "22": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -837,7 +875,7 @@
                 }
             }
         },
-        "22": {
+        "23": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -8714,7 +8752,7 @@
                 },
                 "Numeric Dataref": {
                     "Dataref Index": 0,
-                    "Dataref Name": "sim/cockpit/radios/transponder_code",
+                    "Dataref Name": "P_MD11/xpdr/eingabe",
                     "Drag Factor": 0.0,
                     "Formula ID": "",
                     "Increment Amount": "",
@@ -8852,7 +8890,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_autoflight"
                                 }
                             },
@@ -8942,7 +8980,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/ap_disc_l"
                                 }
                             },
@@ -9032,7 +9070,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_ias_mach"
                                 }
                             },
@@ -9122,7 +9160,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_spd_sel_mode_dn"
                                 }
                             },
@@ -9139,7 +9177,7 @@
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_spd_sel_mode_up"
                                 }
                             },
@@ -9737,7 +9775,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/ats_disc_l"
                                 }
                             },
@@ -9827,7 +9865,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_appr_land"
                                 }
                             },
@@ -9917,7 +9955,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_hdg_trk"
                                 }
                             },
@@ -10007,7 +10045,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_hdg_mode_sel_dn"
                                 }
                             },
@@ -10024,7 +10062,7 @@
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_hdg_mode_sel_up"
                                 }
                             },
@@ -10523,7 +10561,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_nav"
                                 }
                             },
@@ -10613,7 +10651,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_prof"
                                 }
                             },
@@ -10703,7 +10741,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_fms_spd"
                                 }
                             },
@@ -10934,7 +10972,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_vs_fpa"
                                 }
                             },
@@ -11024,7 +11062,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_ft_m"
                                 }
                             },
@@ -11114,7 +11152,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_bank_lim_sel_up"
                                 }
                             },
@@ -11131,7 +11169,7 @@
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_bank_lim_sel_dn"
                                 }
                             },
@@ -11210,7 +11248,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_alt_mode_sel_dn"
                                 }
                             },
@@ -11227,7 +11265,7 @@
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_alt_mode_sel_up"
                                 }
                             },
@@ -11975,7 +12013,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_pitch_sel_dn"
                                 }
                             },
@@ -11992,7 +12030,7 @@
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/fgs_pitch_sel_up"
                                 }
                             },
@@ -12257,7 +12295,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/to_ga"
                                 }
                             },
@@ -13787,7 +13825,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/baro_std_set_l"
                                 }
                             },
@@ -13877,7 +13915,7 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
                                     "Name": "Rotate/aircraft/controls_c/baro_units_l"
                                 }
                             },
@@ -37434,7 +37472,7 @@
                                 "Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_spd_sel_mode_dn"
                                         }
                                     },
@@ -37451,7 +37489,7 @@
                                 "Long Press Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_spd_sel_mode_up"
                                         }
                                     },
@@ -37501,7 +37539,7 @@
                                     "Command Set": {
                                         "Commands": {
                                             "0": {
-                                                "Mode": "Single",
+                                                "Mode": "Continuous",
                                                 "Name": "Rotate/aircraft/controls_c/fgs_ias_mach"
                                             }
                                         },
@@ -38095,7 +38133,7 @@
                                 "Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_hdg_mode_sel_dn"
                                         }
                                     },
@@ -38112,7 +38150,7 @@
                                 "Long Press Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_hdg_mode_sel_up"
                                         }
                                     },
@@ -38162,7 +38200,7 @@
                                     "Command Set": {
                                         "Commands": {
                                             "0": {
-                                                "Mode": "Single",
+                                                "Mode": "Continuous",
                                                 "Name": "Rotate/aircraft/controls_c/fgs_hdg_trk"
                                             }
                                         },
@@ -38685,7 +38723,7 @@
                                 "Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_alt_mode_sel_dn"
                                         }
                                     },
@@ -38702,7 +38740,7 @@
                                 "Long Press Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_alt_mode_sel_up"
                                         }
                                     },
@@ -39077,7 +39115,7 @@
                                 "Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/fgs_prof"
                                         }
                                     },
@@ -39138,7 +39176,7 @@
                                     "Command Set": {
                                         "Commands": {
                                             "0": {
-                                                "Mode": "Single",
+                                                "Mode": "Continuous",
                                                 "Name": "Rotate/aircraft/controls_c/fgs_vs_fpa"
                                             }
                                         },
@@ -39455,7 +39493,7 @@
                                 "Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/baro_std_set_l"
                                         }
                                     },
@@ -39516,7 +39554,7 @@
                                     "Command Set": {
                                         "Commands": {
                                             "0": {
-                                                "Mode": "Single",
+                                                "Mode": "Continuous",
                                                 "Name": "Rotate/aircraft/controls_c/baro_units_l"
                                             }
                                         },
@@ -40046,7 +40084,7 @@
                                 "Command Set": {
                                     "Commands": {
                                         "0": {
-                                            "Mode": "Single",
+                                            "Mode": "Continuous",
                                             "Name": "Rotate/aircraft/controls_c/minim_reset_l"
                                         }
                                     },
@@ -40083,7 +40121,7 @@
                         "Encoder Logic Dataref": {
                             "Dataref": {
                                 "Dataref Index": 0,
-                                "Dataref Name": "",
+                                "Dataref Name": "Rotate/aircraft/controls/minim_ra_baro_l",
                                 "Drag Factor": 0.0,
                                 "Formula ID": "",
                                 "Increment Amount": "",
@@ -40102,7 +40140,31 @@
                         "Tap Touch": {
                             "Comments": "",
                             "Conditional Backgrounds": null,
-                            "Conditional Commands": null,
+                            "Conditional Commands": {
+                                "0": {
+                                    "Command Set": {
+                                        "Commands": {
+                                            "0": {
+                                                "Mode": "Expressive",
+                                                "Name": "MD MINS tippen"
+                                            }
+                                        },
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    },
+                                    "Long Press Command Set": {
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    }
+                                }
+                            },
                             "Conditional Lines": {
                                 "0": {
                                     "Lines": {
@@ -40157,7 +40219,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "MINS",
+                                                    "Text": "MINS RA",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -40272,7 +40334,220 @@
                                                             "Expression": "x",
                                                             "Format": "",
                                                             "Global": false,
-                                                            "ID": "97ffa9fe8e2d16fb4e053553ffa1fbf3",
+                                                            "ID": "f377a8e3fe4693864381c7530be6b179",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "Rotate/aircraft/systems/gcp_minims_ra_ft",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "MINS BARO",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "x",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "26952af2347c784d949d7101cb78ac29",
                                                             "Locked": false,
                                                             "Name": "",
                                                             "Use As Integer": true,
@@ -40311,8 +40586,8 @@
                                     },
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -40333,7 +40608,7 @@
                             "Logic Dataref": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "",
+                                    "Dataref Name": "Rotate/aircraft/controls/minim_ra_baro_l",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",
