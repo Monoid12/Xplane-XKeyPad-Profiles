@@ -613,6 +613,158 @@
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
+            "Expression": "if(x<0+0.5,1,if(x<1+0.5,2,x))",
+            "Name": "MD ANTI-ICE WIPER L vor",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_l",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_l",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "17": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
+            "Name": "MD ANTI-ICE WIPER L zur\u00fcck",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_l",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_l",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "18": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x<0+0.5,1,if(x<1+0.5,2,x))",
+            "Name": "MD ANTI-ICE WIPER R vor",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_r",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_r",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "19": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
+            "Name": "MD ANTI-ICE WIPER R zur\u00fcck",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_r",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "Rotate/aircraft/controls/wshld_wipe_r",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
+        },
+        "20": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
             "Expression": "if(x<0.5,1,0)",
             "Name": "MD MINS tippen",
             "Result Dataref": {
@@ -647,7 +799,7 @@
                 }
             }
         },
-        "17": {
+        "21": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -685,7 +837,7 @@
                 }
             }
         },
-        "18": {
+        "22": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -723,7 +875,7 @@
                 }
             }
         },
-        "19": {
+        "23": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -761,7 +913,7 @@
                 }
             }
         },
-        "20": {
+        "24": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -799,7 +951,7 @@
                 }
             }
         },
-        "21": {
+        "25": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -837,7 +989,7 @@
                 }
             }
         },
-        "22": {
+        "26": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -875,7 +1027,7 @@
                 }
             }
         },
-        "23": {
+        "27": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -4052,20 +4204,20 @@
             "UUID": "STD_XPILOT_MSG.png_1c3b57cdc1e7963f3d77d9b47a7b8ec6"
         },
         "392": {
-            "Base64": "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",
+            "Base64": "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",
             "Dynamic Lookup": false,
             "Name": "P_COM1_VOL_PLUS.png",
             "Path": "",
             "Svg": "",
-            "UUID": "P_COM1_VOL_PLUS.png_8720c2555a9f6e9a2c02a758e251d1ea"
+            "UUID": "P_COM1_VOL_PLUS.png_47e25bf2313b194fac99080c808bc84d"
         },
         "393": {
-            "Base64": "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",
+            "Base64": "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",
             "Dynamic Lookup": false,
             "Name": "P_COM1_VOL_MINUS.png",
             "Path": "",
             "Svg": "",
-            "UUID": "P_COM1_VOL_MINUS.png_d1a07f98f8bd4c046c720b31b46975da"
+            "UUID": "P_COM1_VOL_MINUS.png_7b5691c96bd321883a7e6e0402ccc4a1"
         }
     },
     "Json Version": 2,
@@ -25013,7 +25165,7 @@
         },
         "161": {
             "Key": {
-                "Comments": "P_MD11F ANTI-ICE 0,3: nur Anzeige (Bestand)",
+                "Comments": "P_MD11F ANTI-ICE 0,3: kurz n\u00e4chste, lang vorige Stellung",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25085,7 +25237,37 @@
                         }
                     }
                 },
-                "Conditional Commands": null,
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Expressive",
+                                    "Name": "MD ANTI-ICE WIPER L vor"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Expressive",
+                                    "Name": "MD ANTI-ICE WIPER L zur\u00fcck"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
                 "Conditional Lines": null,
                 "Name": "MD ANTI-ICE WIPER L",
                 "Prefix": "",
@@ -25153,7 +25335,7 @@
         },
         "162": {
             "Key": {
-                "Comments": "P_MD11F ANTI-ICE 1,3",
+                "Comments": "P_MD11F ANTI-ICE 1,3: kurz n\u00e4chste, lang vorige Stellung",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25225,7 +25407,37 @@
                         }
                     }
                 },
-                "Conditional Commands": null,
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Expressive",
+                                    "Name": "MD ANTI-ICE WIPER R vor"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Expressive",
+                                    "Name": "MD ANTI-ICE WIPER R zur\u00fcck"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
                 "Conditional Lines": null,
                 "Name": "MD ANTI-ICE WIPER R",
                 "Prefix": "",
@@ -37284,7 +37496,7 @@
                             "Dynamic Lookup": false,
                             "Name": "P_COM1_VOL_PLUS.png",
                             "Path": "",
-                            "UUID": "P_COM1_VOL_PLUS.png_8720c2555a9f6e9a2c02a758e251d1ea"
+                            "UUID": "P_COM1_VOL_PLUS.png_47e25bf2313b194fac99080c808bc84d"
                         },
                         "Logic Test": {
                             "Comment": "",
@@ -37374,7 +37586,7 @@
                             "Dynamic Lookup": false,
                             "Name": "P_COM1_VOL_MINUS.png",
                             "Path": "",
-                            "UUID": "P_COM1_VOL_MINUS.png_d1a07f98f8bd4c046c720b31b46975da"
+                            "UUID": "P_COM1_VOL_MINUS.png_7b5691c96bd321883a7e6e0402ccc4a1"
                         },
                         "Logic Test": {
                             "Comment": "",
@@ -38711,12 +38923,12 @@
                     "0": {
                         "Clockwise Command": {
                             "Mode": "Continuous",
-                            "Name": "Rotate/aircraft/controls_c/fgs_alt_sel_up"
+                            "Name": "P_MD11/alt_hoch"
                         },
                         "Comments": "",
                         "Counterclockwise Command": {
                             "Mode": "Continuous",
-                            "Name": "Rotate/aircraft/controls_c/fgs_alt_sel_dn"
+                            "Name": "P_MD11/alt_runter"
                         },
                         "Dial Press Commands": {
                             "0": {
@@ -38766,7 +38978,7 @@
                         "Encoder Logic Dataref": {
                             "Dataref": {
                                 "Dataref Index": 0,
-                                "Dataref Name": "",
+                                "Dataref Name": "P_MD11/alt/schritt",
                                 "Drag Factor": 0.0,
                                 "Formula ID": "",
                                 "Increment Amount": "",
@@ -38785,7 +38997,31 @@
                         "Tap Touch": {
                             "Comments": "",
                             "Conditional Backgrounds": null,
-                            "Conditional Commands": null,
+                            "Conditional Commands": {
+                                "0": {
+                                    "Command Set": {
+                                        "Commands": {
+                                            "0": {
+                                                "Mode": "Single",
+                                                "Name": "P_MD11/alt_schritt"
+                                            }
+                                        },
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    },
+                                    "Long Press Command Set": {
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    }
+                                }
+                            },
                             "Conditional Lines": {
                                 "0": {
                                     "Lines": {
@@ -38955,7 +39191,7 @@
                                                             "Expression": "(if(p>0.5,v,a))",
                                                             "Format": "",
                                                             "Global": false,
-                                                            "ID": "e13191fc13e9a06d5ac9a9e346c2a710",
+                                                            "ID": "81c20e3111686768cabfb9ca51d804e4",
                                                             "Locked": false,
                                                             "Name": "",
                                                             "Use As Integer": true,
@@ -39026,8 +39262,253 @@
                                     },
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "ALT 1000",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "(if(p>0.5,v,a))",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "de9118931246e21e35e3d45bbc528b94",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "Rotate/aircraft/systems/gcp_alt_presel_ft",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "v"
+                                                                },
+                                                                "1": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "Rotate/aircraft/systems/gcp_alt_sel_ft",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "a"
+                                                                },
+                                                                "2": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "Rotate/aircraft/systems/gcp_alt_presel_set",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "p"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -39048,7 +39529,7 @@
                             "Logic Dataref": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "",
+                                    "Dataref Name": "P_MD11/alt/schritt",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",

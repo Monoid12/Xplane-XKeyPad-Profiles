@@ -18,6 +18,12 @@
 -- Einheiten live bestimmt am 2026-11-09 (IAS 119,6 m/s bei Mach 0,585 ↔ TAS 183,6 m/s, ALT_SEL 11887,2 m = 39000 ft,
 -- QNH 101325 Pa, MAP_RANGE 370400 m = 200 NM).
 
+-- Kommandos für die CDU-Helligkeit (Plus-Regler CL CDU1–3 BRT):
+--   P_CL650/cdu1|cdu2|cdu3/brt_hoch, …/brt_runter   je Raste 5 %
+-- Die BRT-Wippen der CDUs wirken nur, solange sie gehalten werden (rund 40 % je Sekunde); ein Befehl, der im selben
+-- Frame beginnt und endet, ändert nichts, und der Helligkeitswert selbst ist schreibgeschützt. Das Skript hält die
+-- Wippe deshalb, bis der Zielwert erreicht ist, und lässt los, wenn sich 0,5 s nichts ändert (Anschlag, kein Strom).
+
 -- Erkannt wird das Flugzeug am .acf-Namen (wie im Installer), unabhängig vom Ordnernamen.
 if string.lower(AIRCRAFT_FILENAME) == "cl650.acf" then
     local A = "abus/CL650/ARINC429/"
@@ -68,6 +74,68 @@ if string.lower(AIRCRAFT_FILENAME) == "cl650.acf" then
         end
     end
 
+    -- ---------- CDU-Helligkeit ----------
+    local CDU_SCHRITT = 0.05                            -- Helligkeit je Raste (0–1)
+    local CDU_STILL   = 0.5                             -- s ohne Änderung, dann Wippe loslassen
+    local zeit = dataref_table("sim/network/misc/network_time_sec")
+    local CDU = {}
+    for n = 1, 3 do
+        CDU[n] = {pfad = "CL650/CDU/" .. n .. "/"}
+    end
+
+    local function cdu_loslassen(c)
+        if c.gehalten ~= nil then command_end(c.gehalten) end
+        c.gehalten = nil
+        c.ziel = nil
+    end
+
+    -- eine Raste am Stream Deck: r = +1 heller, -1 dunkler
+    function p_cl650_cdu_drehen(n, r)
+        local c = CDU[n]
+        if c.wert == nil then
+            if XPLMFindDataRef(c.pfad .. "screen/brt") == nil then return end
+            c.wert = dataref_table(c.pfad .. "screen/brt")
+        end
+        local basis = c.wert[0]
+        if c.ziel ~= nil and r == c.richtung then
+            basis = c.ziel                              -- weitere Raste gleicher Richtung: ab dem Zielwert
+        elseif c.ziel ~= nil then
+            cdu_loslassen(c)                            -- Richtungswechsel: ab dem aktuellen Wert
+        end
+        local ziel = math.max(0, math.min(1, basis + r * CDU_SCHRITT))
+        if c.gehalten == nil then
+            if math.abs(ziel - c.wert[0]) < 0.005 then return end      -- schon am Anschlag
+            c.gehalten = c.pfad .. ((r > 0) and "brt_up" or "brt_down")
+            command_begin(c.gehalten)
+            c.zuletzt = c.wert[0]
+            c.ab = zeit[0]
+        end
+        c.ziel = ziel
+        c.richtung = r
+    end
+
+    -- jeder Frame: Wippe loslassen, sobald das Ziel erreicht ist oder sich nichts mehr ändert
+    function p_cl650_cdu()
+        for _, c in ipairs(CDU) do
+            if c.gehalten ~= nil then
+                local w = c.wert[0]
+                if w ~= c.zuletzt then
+                    c.zuletzt = w
+                    c.ab = zeit[0]
+                end
+                if (c.ziel - w) * c.richtung < 0.005 or zeit[0] - c.ab > CDU_STILL then cdu_loslassen(c) end
+            end
+        end
+    end
+
+    for n = 1, 3 do
+        create_command("P_CL650/cdu" .. n .. "/brt_hoch", "CL650: CDU " .. n .. " heller (5 %)",
+                       "p_cl650_cdu_drehen(" .. n .. ", 1)", "", "")
+        create_command("P_CL650/cdu" .. n .. "/brt_runter", "CL650: CDU " .. n .. " dunkler (5 %)",
+                       "p_cl650_cdu_drehen(" .. n .. ", -1)", "", "")
+    end
+
     do_often("p_cl650_suchen()")
     do_every_frame("p_cl650_werte()")
+    do_every_frame("p_cl650_cdu()")
 end

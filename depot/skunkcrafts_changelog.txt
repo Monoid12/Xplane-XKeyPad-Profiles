@@ -1,3 +1,10 @@
+3.19
+- Hot Start Challenger 650 – COM volume: COM1 VOL always jumped back when turned, because the aircraft sets the volume on its own audio panel. Dial and XL keys now turn the VHF 1 knob on the captain's audio panel (5 % per detent or press). New next to it on the Stream Deck+ page AUDIO: COM2 VOL for VHF 2; pushing toggles audio on/off.
+- Hot Start Challenger 650 – CDU brightness: The dials CDU 1 BRT, CDU 2 BRT and CDU 3 BRT on the Stream Deck+ had no effect, because the rockers only react while held. The script P_CL650_Werte.lua now holds them for the right time; each detent changes the brightness by about 5 %. The new script is required – with an older version the Challenger configuration does not load.
+- Hot Start Challenger 650 – Stream Deck+ COM: radio page as on the 747, Falcon and 737: one display per radio above the MHz dial (active on the left, standby on the right); the kHz dial next to it has no display of its own; pushing either swaps the frequencies.
+- Rotate MD-11 and MD-11F – Stream Deck+ ALT: two step sizes: tapping the touch strip switches between 100 ft and 1000 ft (title ALT 1000). The new script P_MD11_XPDR.lua is required – with an older version the MD-11 configuration does not load.
+- Rotate MD-11 and MD-11F – windshield wipers: WIPER L and WIPER R on the XL were display only. A short press now moves the switch one position on (OFF/LO/HI), a long press one position back.
+
 3.18
 - Rotate MD-11 and MD-11F – autopilot (FCP): The FCP buttons did not react: AUTOFLIGHT, AP DISC, ATS DISC, NAV, PROF, APPR/LAND, FMS SPD, TO/GA, IAS/MACH, HDG/TRK, V/S/FPA, FT/M and BANK LIMIT as well as pushing and pulling SPD, HDG, ALT and V/S – on the XL and on the Stream Deck+. The keys now hold the command as long as they are pressed, as the MD-11 expects.
 - Rotate MD-11 and MD-11F – transponder: A squawk typed on the XL did not reach the aircraft, because the MD-11 keeps the code on its own ATC panel. The new script P_MD11_XPDR.lua now types the code in there (CLR and four digits, about 3 s). Required: FlyWithLua and the script P_MD11_XPDR.lua – without it the MD-11 configuration does not load.

@@ -1,6 +1,24 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.19 – 15.12.2026
+  - Hot Start Challenger 650 – COM-Lautstärke: COM1 VOL sprang beim Drehen immer zurück, weil das Flugzeug die
+    Lautstärke über sein eigenes Audio-Panel stellt. Regler und XL-Tasten drehen jetzt den VHF-1-Knopf am Audio-Panel
+    des Kapitäns (5 % je Raste bzw. Druck). Neu daneben auf der Stream-Deck+-Seite AUDIO: COM2 VOL für VHF 2; Drücken
+    schaltet Hören ein/aus.
+  - Hot Start Challenger 650 – CDU-Helligkeit: Die Regler CDU 1 BRT, CDU 2 BRT und CDU 3 BRT am Stream Deck+ wirkten
+    nicht, weil die Wippen nur gehalten reagieren. Das Skript P_CL650_Werte.lua hält sie jetzt passend lange; jede
+    Raste ändert die Helligkeit um etwa 5 %. Das neue Skript ist nötig – mit einer älteren Fassung lädt die
+    Konfiguration der Challenger nicht.
+  - Hot Start Challenger 650 – Stream Deck+ COM: Funk-Seite wie bei 747, Falcon und 737: je Funkgerät eine Anzeige
+    über dem MHz-Regler (links aktiv, rechts Standby), der kHz-Regler daneben hat keine eigene Anzeige; Drücken auf
+    beide tauscht die Frequenzen.
+  - Rotate MD-11 und MD-11F – Stream Deck+ ALT: zwei Schrittweiten: Tippen auf die Touch-Fläche schaltet zwischen 100
+    ft und 1000 ft um (Titel ALT 1000). Nötig ist das neue Skript P_MD11_XPDR.lua – mit einer älteren Fassung lädt die
+    Konfiguration der MD-11 nicht.
+  - Rotate MD-11 und MD-11F – Scheibenwischer: WIPER L und WIPER R am XL waren nur Anzeigen. Kurz drücken schaltet
+    jetzt eine Stellung weiter (OFF/LO/HI), lang drücken eine zurück.
+
 Version 3.18 – 13.12.2026
   - Rotate MD-11 und MD-11F – Autopilot (FCP): Die FCP-Taster reagierten nicht: AUTOFLIGHT, AP DISC, ATS DISC, NAV,
     PROF, APPR/LAND, FMS SPD, TO/GA, IAS/MACH, HDG/TRK, V/S/FPA, FT/M und BANK LIMIT sowie Drücken und Ziehen von SPD,
