@@ -1,6 +1,28 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 3.20 – 17 December 2026
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ ALT: two step sizes: tapping the touch strip switches between 100 ft and
+    1000 ft (title ALT 1000). Pushing is now ALT SEL (previously tapping).
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ BARO: tapping the touch strip switches between inHg and hPa (title BARO
+    IN or BARO HPA); in hPa each detent changes the value by 1 hPa. Pushing is still STD.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ IAS BUG: The dial now shows the selected speed; before, the display had
+    no value.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ COM: radio page as on the 747, Falcon, 737 and Challenger: one display
+    per radio above the MHz dial (active on the left, standby on the right); the kHz dial next to it has no display of
+    its own; pushing either swaps the frequencies. New on the page AUDIO: COM2 VOL next to COM1 VOL; pushing toggles
+    audio on/off.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ brightness: three new pages LICHT 1 to LICHT 3 (lights) after the radio
+    page with twelve dials for PFD, MFD, ED, WX/TERR, glareshield, panels, overhead and centre console.
+  - FlyJSim Dash 8-400 (Q4XP) – autopilot: The keys AP, YD, HDG, NAV, APPR, VNAV, IAS, VS, ALT and ALT SEL now show on
+    the XL and the Stream Deck+ whether the mode is active (green ON); NAV, APPR and ALT SEL also show armed (white
+    ARM). VOR and armed LNAV and VNAV are not shown yet.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ RANGE and DH/MDA: RANGE shows the MFD range in NM. Tapping DH/MDA
+    switches between DH and MDA; the aircraft does not publish the selected value, it is only shown on the PFD.
+  - FlyJSim Dash 8-400 (Q4XP) – FLIGHT/TAXI: The key on the XL showed the two positions the wrong way round.
+  - New FlyWithLua script: P_Q4XP_Plus.lua (Dash 8-400), required for ALT, BARO, DH/MDA and the mode display – without
+    it the Dash 8 configuration does not load.
+
 Version 3.19 – 15 December 2026
   - Hot Start Challenger 650 – COM volume: COM1 VOL always jumped back when turned, because the aircraft sets the
     volume on its own audio panel. Dial and XL keys now turn the VHF 1 knob on the captain's audio panel (5 % per

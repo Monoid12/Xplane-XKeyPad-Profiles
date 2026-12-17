@@ -1,6 +1,28 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.20 – 17.12.2026
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ ALT: zwei Schrittweiten: Tippen auf die Touch-Fläche schaltet zwischen
+    100 ft und 1000 ft um (Titel ALT 1000). Drücken ist jetzt ALT SEL (vorher Tippen).
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ BARO: Tippen auf die Touch-Fläche schaltet zwischen inHg und hPa um
+    (Titel BARO IN bzw. BARO HPA); in hPa ändert jede Raste den Wert um 1 hPa. Drücken bleibt STD.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ IAS BUG: Der Regler zeigt jetzt die eingestellte Geschwindigkeit; vorher
+    blieb die Anzeige ohne Wert.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ COM: Funk-Seite wie bei 747, Falcon, 737 und Challenger: je Funkgerät
+    eine Anzeige über dem MHz-Regler (links aktiv, rechts Standby), der kHz-Regler daneben hat keine eigene Anzeige;
+    Drücken auf beide tauscht die Frequenzen. Neu auf der Seite AUDIO: COM2 VOL neben COM1 VOL; Drücken schaltet Hören
+    ein/aus.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ Helligkeit: drei neue Seiten LICHT 1 bis LICHT 3 hinter der Funk-Seite
+    mit zwölf Reglern für PFD, MFD, ED, WX/TERR, Glareshield, Panels, Overhead und Mittelkonsole.
+  - FlyJSim Dash 8-400 (Q4XP) – Autopilot: Die Tasten AP, YD, HDG, NAV, APPR, VNAV, IAS, VS, ALT und ALT SEL zeigen am
+    XL und am Stream Deck+, ob der Modus aktiv ist (grün ON); NAV, APPR und ALT SEL zeigen auch vorgewählt (weiß ARM).
+    VOR sowie vorgewähltes LNAV und VNAV werden noch nicht angezeigt.
+  - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ RANGE und DH/MDA: RANGE zeigt den MFD-Bereich in NM. Tippen auf DH/MDA
+    wechselt zwischen DH und MDA; den eingestellten Wert gibt das Flugzeug nicht heraus, er steht nur im PFD.
+  - FlyJSim Dash 8-400 (Q4XP) – FLIGHT/TAXI: Die Taste am XL zeigte die beiden Stellungen vertauscht.
+  - Neues FlyWithLua-Skript: P_Q4XP_Plus.lua (Dash 8-400), nötig für ALT, BARO, DH/MDA und die Modusanzeige – ohne es
+    lädt die Konfiguration der Dash 8 nicht.
+
 Version 3.19 – 15.12.2026
   - Hot Start Challenger 650 – COM-Lautstärke: COM1 VOL sprang beim Drehen immer zurück, weil das Flugzeug die
     Lautstärke über sein eigenes Audio-Panel stellt. Regler und XL-Tasten drehen jetzt den VHF-1-Knopf am Audio-Panel
