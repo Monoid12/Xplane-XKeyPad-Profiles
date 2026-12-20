@@ -1,3 +1,16 @@
+3.21
+- FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ ALT: two step sizes as in the cockpit: tapping the touch strip moves the AUTO/1000 switch on the MCP (title ALT or ALT 1000). Pushing is still ALT INTV.
+- FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ MINS: Switching between RADIO and BARO by tapping, and the display of the selected reference, failed when the cockpit ring was stuck between two positions. Both now work in that case too. The aircraft does not publish the selected value, it is only shown on the PFD.
+- FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ AUDIO: new dial COM2 VOL next to COM1 VOL: turn ±5 %, push toggles COM 2 audio off/on.
+- Aerobask Falcon 8X – Stream Deck+ SPEED: tapping the touch strip switches the speed target between MAN and FMS (previously CLB; CLB remains as a key). The title shows SPEED MAN or SPEED FMS. The selected Mach number is now displayed (before, it was rounded to whole numbers).
+- Aerobask Falcon 8X – Stream Deck+ AUDIO: new dial COM2 VOL next to COM1 VOL: turn ±5 %, push toggles COM 2 audio off/on.
+- Aerobask Falcon 8X – EMER LTS: The positions ON and ARM were labelled the wrong way round; the order is now OFF, ON, ARM as in the cockpit.
+- Aerobask Falcon 8X – lights: LIGHTS page rearranged as on the overhead panel: NAV to TAXI at the top, IND LTS to CABIN below, then STAIR, PYLON, AISLE.
+- Felis 747-200 and 747-200F – COM volume: COM1 VOL had no effect, because the aircraft sets the volume on its own audio panel. Dial (5 % per detent) and XL keys (10 %) now turn the VHF 1 knob on the left audio panel of the centre pedestal. New next to it on the Stream Deck+ page AUDIO: COM2 VOL for VHF 2. Pushing mutes, pushing again sets 100 %.
+- Felis 747-200 and 747-200F – autothrottle: four new XL keys in the AFCS folder: A/T EPR, A/T SPEED and A/T MACH select the autothrottle mode, EPRL MODE selects the thrust limit (TOD/CON/CLB/CRZ/GA; short press next, long press previous).
+- Felis 747-200 and 747-200F – Stream Deck+ V/S: The dial now sets full 100 ft/min steps; before, it produced odd values such as 781 ft/min.
+- Felis 747-200 and 747-200F – script: FlyWithLua could disable P_B742_Plus.lua with an error message while the aircraft was loading (quarantine). The script now waits until the aircraft is ready.
+
 3.20
 - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ ALT: two step sizes: tapping the touch strip switches between 100 ft and 1000 ft (title ALT 1000). Pushing is now ALT SEL (previously tapping).
 - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ BARO: tapping the touch strip switches between inHg and hPa (title BARO IN or BARO HPA); in hPa each detent changes the value by 1 hPa. Pushing is still STD.

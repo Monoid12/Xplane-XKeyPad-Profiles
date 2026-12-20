@@ -19,6 +19,9 @@
 --   P_B4/baro_einheit                  Anzeige am Regler inHg ↔ hPa (Tippen aufs Regler-Display)
 --   Dataref (Float) P_B4/baro/einheit  0 = inHg, 1 = hPa
 --
+-- Die Felis legt ihre Datarefs (B742/…) manchmal erst nach dem Start der Lua-Skripte an. Das Skript sucht sie deshalb
+-- jede Sekunde und verbindet sich, sobald alle vorhanden sind; bis dahin tun ALT und BARO nichts.
+--
 -- X-KeyPad wird nach dem Anlegen einmal neu geladen, damit die Konfiguration die eigenen Datarefs findet.
 
 if string.find(AIRCRAFT_FILENAME, "Felis", 1, true) and string.find(AIRCRAFT_FILENAME, "B742", 1, true) then
@@ -29,9 +32,11 @@ if string.find(AIRCRAFT_FILENAME, "Felis", 1, true) and string.find(AIRCRAFT_FIL
     -- ALT ------------------------------------------------------------------------------------------------------
     define_shared_DataRef("P_B4/alt/schritt", "Float")
     local alt_schritt = dataref_table("P_B4/alt/schritt")
-    local alt_wert = dataref_table("B742/AP_panel/altitude_set")
+    local alt_wert = nil                                  -- Datarefs der Felis, gesetzt in p_b4_verbinden
+    local bereit = false                                  -- true, sobald alle Felis-Datarefs verbunden sind
 
     function p_b4_alt_drehen(richtung)
+        if not bereit then return end
         local alt = alt_wert[0]
         local neu
         if alt_schritt[0] < 0.5 then
@@ -58,9 +63,22 @@ if string.find(AIRCRAFT_FILENAME, "Felis", 1, true) and string.find(AIRCRAFT_FIL
     local capt = dataref_table(G .. "pilot")
     local fo = dataref_table(G .. "copilot")
     local stby = dataref_table(G .. "stby")
-    local fe_knopf = dataref_table(C .. "cabin_alt_press_set")
-    local fe_ziffern = dataref_table(C .. "cabin_alt_gau_press_digits")
-    local kabine_knopf = dataref_table(C .. "baro_set_rotary")
+    local fe_knopf, fe_ziffern, kabine_knopf = nil, nil, nil   -- Datarefs der Felis, gesetzt in p_b4_verbinden
+
+    function p_b4_verbinden()
+        if bereit then return end
+        for _, name in ipairs({"B742/AP_panel/altitude_set", C .. "cabin_alt_press_set",
+                               C .. "cabin_alt_gau_press_digits", C .. "baro_set_rotary"}) do
+            if XPLMFindDataRef(name) == nil then return end
+        end
+        alt_wert = dataref_table("B742/AP_panel/altitude_set")
+        fe_knopf = dataref_table(C .. "cabin_alt_press_set")
+        fe_ziffern = dataref_table(C .. "cabin_alt_gau_press_digits")
+        kabine_knopf = dataref_table(C .. "baro_set_rotary")
+        bereit = true
+        logMsg("P_B742_Plus: mit der Felis 747 verbunden")
+    end
+    do_often("p_b4_verbinden()")
 
     local fe_ziel = nil                                   -- Sollwert des FE-Höhenmessers in Hundertstel inHg
     local fe_offen = 0                                    -- noch zu gebende Rasten (+ hoch, − runter)
@@ -83,6 +101,7 @@ if string.find(AIRCRAFT_FILENAME, "Felis", 1, true) and string.find(AIRCRAFT_FIL
     end
 
     function p_b4_baro_drehen(richtung)
+        if not bereit then return end
         local inhg = capt[0]
         if einheit[0] > 0.5 then
             inhg = (math.floor(inhg * HPA + 0.5) + richtung) / HPA
@@ -93,6 +112,7 @@ if string.find(AIRCRAFT_FILENAME, "Felis", 1, true) and string.find(AIRCRAFT_FIL
     end
 
     function p_b4_baro_std()
+        if not bereit then return end
         angleichen(29.92)
     end
 

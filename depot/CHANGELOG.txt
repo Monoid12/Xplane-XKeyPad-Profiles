@@ -1,6 +1,35 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 3.21 – 20.12.2026
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ ALT: zwei Schrittweiten wie im Cockpit: Tippen auf die
+    Touch-Fläche stellt den Schalter AUTO/1000 am MCP um (Titel ALT bzw. ALT 1000). Drücken bleibt ALT INTV.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ MINS: Das Umschalten zwischen RADIO und BARO per Tippen
+    und die Anzeige der gewählten Art fielen aus, wenn der Ring im Cockpit zwischen zwei Stellungen stand. Beides
+    funktioniert jetzt auch dann. Den eingestellten Wert gibt das Flugzeug nicht heraus, er steht nur im PFD.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ AUDIO: neuer Regler COM2 VOL neben COM1 VOL: Drehen ±5 %,
+    Drücken schaltet COM 2 hören aus/ein.
+  - Aerobask Falcon 8X – Stream Deck+ SPEED: Tippen auf die Touch-Fläche schaltet die Fahrtvorgabe zwischen MAN und
+    FMS um (vorher CLB; CLB bleibt als Taste). Der Titel zeigt SPEED MAN bzw. SPEED FMS. Die Mach-Vorwahl
+    wird jetzt angezeigt (vorher auf ganze Zahlen gerundet).
+  - Aerobask Falcon 8X – Stream Deck+ AUDIO: neuer Regler COM2 VOL neben COM1 VOL: Drehen ±5 %, Drücken schaltet
+    COM 2 hören aus/ein.
+  - Aerobask Falcon 8X – EMER LTS: Die Stellungen ON und ARM waren vertauscht beschriftet; die Reihenfolge ist jetzt
+    OFF, ON, ARM wie im Cockpit.
+  - Aerobask Falcon 8X – Lichter: Seite LIGHTS neu geordnet wie im Overhead: oben NAV bis TAXI, darunter IND LTS
+    bis CABIN, dann STAIR, PYLON, AISLE.
+  - Felis 747-200 und 747-200F – COM-Lautstärke: COM1 VOL wirkte nicht, weil das Flugzeug die Lautstärke über sein
+    eigenes Audio-Panel stellt. Regler (5 % je Raste) und XL-Tasten (10 %) drehen jetzt den VHF-1-Knopf am linken
+    Audio-Panel der Mittelkonsole. Neu daneben auf der Stream-Deck+-Seite AUDIO: COM2 VOL für VHF 2. Drücken schaltet
+    stumm, erneutes Drücken stellt auf 100 %.
+  - Felis 747-200 und 747-200F – Schubautomatik: vier neue XL-Tasten im Ordner AFCS: A/T EPR, A/T SPEED und A/T MACH
+    wählen die Betriebsart der Schubautomatik, EPRL MODE den Schubgrenzwert (TOD/CON/CLB/CRZ/GA; kurz weiter, lang
+    zurück).
+  - Felis 747-200 und 747-200F – Stream Deck+ V/S: Der Regler stellt jetzt volle 100 ft/min; vorher entstanden krumme
+    Werte wie 781 ft/min.
+  - Felis 747-200 und 747-200F – Skript: P_B742_Plus.lua konnte beim Laden des Flugzeugs mit einer Fehlermeldung von
+    FlyWithLua abgeschaltet werden (Quarantäne). Es wartet jetzt, bis das Flugzeug bereit ist.
+
 Version 3.20 – 17.12.2026
   - FlyJSim Dash 8-400 (Q4XP) – Stream Deck+ ALT: zwei Schrittweiten: Tippen auf die Touch-Fläche schaltet zwischen
     100 ft und 1000 ft um (Titel ALT 1000). Drücken ist jetzt ALT SEL (vorher Tippen).
