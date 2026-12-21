@@ -1,6 +1,19 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 4.1.1 – 21.12.2026
+  - Alle Profile – Stream Deck+ COM2 VOL: neuer Regler auf der Seite AUDIO neben COM1 VOL (FPS E175/E190/E195: rechts
+    neben RANGE). Drehen ±5 %, Drücken schaltet COM 2 hören aus/ein. Bisher gab es ihn nur in 777, Falcon 8X, 747-200,
+    MD-11, Challenger 650 und ATR 72.
+  - ToLiss A319, A320, A321, A330-900 und A340-600 – COM-Lautstärke: COM1 VOL sprang beim Drehen zurück, weil das
+    Flugzeug die Lautstärke über sein eigenes Audio-Panel stellt. Regler und XL-Tasten drehen jetzt die Knöpfe VHF 1
+    und VHF 2 am Audio-Panel des Kapitäns, Drücken schaltet dort das Mithören. A330/A340: 10 % je Raste, weil das
+    Flugzeug kleinere Änderungen nicht übernimmt.
+  - Zibo 737-800, LevelUp 737 und Laminar A330-300 – COM-Lautstärke: Auch hier sprang COM1 VOL zurück. Regler und
+    XL-Tasten drehen jetzt die Lautstärkeknöpfe des Flugzeugs, Drücken schaltet das Mithören am Audio-Panel.
+  - 747-400 – COM-Lautstärke: Drücken des Reglers (hören aus/ein) wirkte nicht, weil das Flugzeug das Mithören selbst
+    setzt. Jetzt schaltet es den Mithörschalter am linken Audio-Panel.
+
 Version 4.1 – 21.12.2026
   - Aerobask Falcon 8X – Triebwerksstart: START SEL zeigt jetzt alle vier Stellungen MOTOR, IGN, NORMAL und START. Neu
     ist die Taste START auf der Seite ENGINES: gedrückt halten, bis das Triebwerk anläuft; beim Loslassen geht der

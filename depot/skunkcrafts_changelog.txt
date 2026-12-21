@@ -1,3 +1,9 @@
+4.1.1
+- All profiles – Stream Deck+ COM2 VOL: new dial on the AUDIO page next to COM1 VOL (FPS E175/E190/E195: to the right of RANGE). Turn ±5 %, push toggles COM 2 audio off/on. So far it existed only in the 777, Falcon 8X, 747-200, MD-11, Challenger 650 and ATR 72.
+- ToLiss A319, A320, A321, A330-900 and A340-600 – COM volume: COM1 VOL jumped back when turned, because the aircraft sets the volume on its own audio panel. Dials and XL keys now turn the VHF 1 and VHF 2 knobs on the captain’s audio panel, pushing toggles monitoring there. A330/A340: 10 % per detent, because the aircraft ignores smaller changes.
+- Zibo 737-800, LevelUp 737 and Laminar A330-300 – COM volume: COM1 VOL jumped back here as well. Dials and XL keys now turn the aircraft’s volume knobs, pushing toggles monitoring on the audio panel.
+- 747-400 – COM volume: Pushing the dial (audio off/on) had no effect, because the aircraft sets monitoring itself. It now operates the monitor switch on the left audio panel.
+
 4.1
 - Aerobask Falcon 8X – engine start: START SEL now shows all four positions MOTOR, IGN, NORMAL and START. New is the key START on the ENGINES page: hold it until the engine spools up; when released, the selector returns to NORMAL.
 - Aerobask Falcon 8X – Stream Deck+ SPEED, HDG, ASEL and VS: The displays now look like the windows on the FGP: yellow segment digits on a dark background, the heading with three digits, the altitude with five, Mach as .870. VS has no window in the cockpit and uses the same style. Turning, pushing and tapping are unchanged.
