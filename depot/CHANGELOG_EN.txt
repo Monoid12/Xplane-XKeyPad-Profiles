@@ -1,6 +1,55 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 4.1 – 21 December 2026
+  - Aerobask Falcon 8X – engine start: START SEL now shows all four positions MOTOR, IGN, NORMAL and START. New is the
+    key START on the ENGINES page: hold it until the engine spools up; when released, the selector returns to NORMAL.
+  - Aerobask Falcon 8X – Stream Deck+ SPEED, HDG, ASEL and VS: The displays now look like the windows on the FGP:
+    yellow segment digits on a dark background, the heading with three digits, the altitude with five, Mach as .870.
+    VS has no window in the cockpit and uses the same style. Turning, pushing and tapping are unchanged.
+  - Aerobask Falcon 8X – installation: This adds the script P_FA8X_Plus.lua (FlyWithLua) and the file
+    X-KeyPad-LUA_Falcon8X.json; the installer sets up both. Without the script, SPEED, HDG, ASEL and VS show no
+    number.
+  - Aerobask Falcon 8X – fixes: The MAN lights of PAX TEMP and CREW TEMP were swapped. PACK shows PAX OFF, NORMAL,
+    CREW OFF, BACKUP and EMERG instead of numbers.
+  - Aerobask Falcon 8X – new status displays: MON (monitoring) and MIC (transmitter) on the audio panel, BARO STD 1/2
+    and SFD STD (QNH or STD), FLAPS (SF 0 to SF 3), AIRBRAKE (AB 0 to AB 2), PAX OXYGEN and the HUD selector (EVS or
+    CVS).
+  - Aerobask Falcon 8X – new keys in the EFIS folder: WX RADAR R and WX OVRD R for the right MKB, WX ALT and WX ALT R
+    for the weather radar altitude, TERR INHIB and G/S INHIB.
+  - Aerobask Falcon 8X – Stream Deck+, new dials: a Temperature page with AFT, FWD, CREW and RATIO (pushing switches
+    AUTO/MAN), a Weather radar page with mode and altitude for both MKBs (push: OVRD), and the SET knobs of both audio
+    panels on the AUDIO page.
+  - Aerobask Falcon 8X – labels: now as on the panel: ANTICOL, GALLEY MASTER, CABIN MASTER, PITOT HEAT 1-2, 3 and 4,
+    ENG 1 to 3 MONITORING (before: MOTOR 1 to 3), HUD (before: SVS), on the Stream Deck+ SHIELD BRT and XVS BRT.
+  - DWSim ATR 72-600 – Stream Deck+ ALT: Tapping the touch strip switches the step size between 100 ft and 1000 ft
+    (title ALT or ALT 1000). Pushing still presses the altitude knob.
+  - DWSim ATR 72-600 – Stream Deck+ BARO: Tapping switches between inHg and hPa (title BARO IN or BARO HPA); in hPa
+    each detent changes the value by 1 hPa. Pushing is still STD.
+  - DWSim ATR 72-600 – Stream Deck+ V/S and RANGE: V/S shows OFF while V/S mode is not active, otherwise the target.
+    RANGE now shows the map range in NM.
+  - DWSim ATR 72-600 – COM volume: new dial COM2 VOL next to COM1 VOL on the AUDIO page. Dials and XL keys now turn
+    the VHF 1 and VHF 2 knobs on the captain’s audio panel, because the aircraft takes the volume from there.
+    Required: the updated script P_ATR_Hebel.lua.
+  - DWSim ATR 72-600 – fixes: ENG START, PWR MGT, ATPCS TEST, DOME, ANN LT, EMER EXIT LT, BAT, BAT SEL, OVBD VALVE,
+    WIPER, DOOR LOCK, INT/RAD and IDLE GATE now show their real positions instead of just OFF/ON. XPDR MODE also
+    shows GND, TA ONLY and TA/RA. CPL shows CPT or FO, GEAR shows DOWN and UNLK, the doors show OPEN.
+  - DWSim ATR 72-600 – annunciators: The keys show both fields as in the cockpit (for example FAULT and OFF) in the
+    cockpit colours. Many keys that stayed dark so far now have a lamp, including START 1/2, IGNITION, de-icing,
+    windshield and probe heating, hydraulic pumps and battery charge.
+  - DWSim ATR 72-600 – guards: If the guard is closed, the first press only opens it; with the guard open (orange
+    frame) the key operates the control. A long press closes the guard; switches with several positions have a
+    separate COVER key.
+  - DWSim ATR 72-600 – new keys: NAV SRC, SPD TGT (MAN/AUTO), minimum DH/MDA, GPWS switch, weather radar, TLU, ICING
+    AOA, BOOST, APM, STICK PUSHER, EXHAUST MODE, VALIDATE and MAN DEL, plus the VCP folder with arrows and digits on
+    the XPDR page.
+  - DWSim ATR 72-600 – display windows: The MCDU page now opens and closes the windows for MCDU, PFD, MFD, EWD,
+    IESI, EFB, FGCP, EFCP, AUTO PRESS, FAP and QUADRANT; CLOSE ALL closes all of them.
+  - DWSim ATR 72-600 – Stream Deck+ MINS WXR: new page with the dials MINS (push: DH/MDA), RADAR, TILT and GAIN
+    (push: CAL/VAR). Tapping the SPD dial switches between MAN and AUTO.
+  - DWSim ATR 72-600 – removed keys: MISC, VID, MFD MISC, SPD HLD and HF 1 are gone because they have no function in
+    the aircraft.
+
 Version 4.0 – 21 December 2026
   - All profiles – new page XPILOT (VATSIM): Next to PUSHBACK, XPILOT opens a separate XL page for xPilot 4: connect
     and disconnect (long press), bring the xPilot window to the current desktop (including virtual desktops), IDENT,

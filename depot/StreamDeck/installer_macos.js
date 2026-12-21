@@ -602,13 +602,13 @@ function run(argv) {
       if (!ordner.length) { log('  – ' + z.acf + T(': Flugzeug nicht gefunden, übersprungen', ': aircraft not found, skipped')); continue; }
       for (const o of ordner) {
         const pOrdner = istPKonfig(o + '/' + z.konfig.replace(/^.*\//, ''));   // Flugzeug hatte schon P_-Dateien
-        const ziffern = z.konfig.replace('X-KeyPad-SD_', 'X-KeyPad-LUA_');     // nur 777: Ziffernbilder der MCP-Anzeigen
+        const ziffern = z.konfig.replace('X-KeyPad-SD_', 'X-KeyPad-LUA_');     // 777 und Falcon 8X: Ziffernbilder der Plus-Anzeigen
         const dateien = (ohneKamera ? [z.konfig] : [z.konfig, z.kamera])
           .concat(existiert(HIER + '/X-Plane/Aircraft/' + ziffern) ? [ziffern] : []);
         for (const d of dateien) {
           const ziel = o + '/' + d.replace(/^.*\//, '');
           // eine LUA-Datei stammt nur dann von den P_-Profilen, wenn sie deren Ziffern enthält
-          originalMerken(ziel, d === ziffern ? existiert(ziel) && lesen(ziel).includes('P_B777_MCP') : pOrdner);
+          originalMerken(ziel, d === ziffern ? existiert(ziel) && lesen(ziel).match(/P_B777_MCP|P_FA8X_FGP/) !== null : pOrdner);
           sichern(ziel);
           if (d === z.konfig && pluginsAus.length) {
             // Konfiguration mit unschädlich gemachten Tasten der abgewählten Plugins schreiben

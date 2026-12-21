@@ -468,7 +468,7 @@ foreach ($p in $Gewaehlt) {
         if (-not $ordner) { Write-Host ('  – ' + $z.Acf + (T ': Flugzeug nicht gefunden, übersprungen' ': aircraft not found, skipped')); continue }
         foreach ($o in $ordner) {
             $pOrdner = IstPKonfig (Join-Path $o (Split-Path -Leaf $z.Konfig.Replace('/', '\')))   # hatte schon P_-Dateien
-            $ziffern = $z.Konfig.Replace('X-KeyPad-SD_', 'X-KeyPad-LUA_')     # nur 777: Ziffernbilder der MCP-Anzeigen
+            $ziffern = $z.Konfig.Replace('X-KeyPad-SD_', 'X-KeyPad-LUA_')     # 777 und Falcon 8X: Ziffernbilder der Plus-Anzeigen
             $dateien = @($z.Konfig)
             if (-not $OhneKamera) { $dateien += $z.Kamera }
             if (Test-Path (Join-Path $Hier ('X-Plane\Aircraft\' + $ziffern.Replace('/', '\')))) { $dateien += $ziffern }
@@ -476,7 +476,7 @@ foreach ($p in $Gewaehlt) {
                 $quelle = Join-Path $Hier ('X-Plane\Aircraft\' + $d.Replace('/', '\'))
                 $zielDatei = Join-Path $o (Split-Path -Leaf $quelle)
                 # eine LUA-Datei stammt nur dann von den P_-Profilen, wenn sie deren Ziffern enthält
-                $istP = $(if ($d -eq $ziffern) { (Test-Path $zielDatei) -and (Select-String -Path $zielDatei -SimpleMatch 'P_B777_MCP' -Quiet) } else { $pOrdner })
+                $istP = $(if ($d -eq $ziffern) { (Test-Path $zielDatei) -and (Select-String -Path $zielDatei -SimpleMatch 'P_B777_MCP', 'P_FA8X_FGP' -Quiet) } else { $pOrdner })
                 OriginalMerken $zielDatei $istP
                 Sichern $zielDatei
                 if ($d -eq $z.Konfig -and $PluginsAus.Count) {
