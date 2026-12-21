@@ -1,6 +1,40 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 4.0 – 21.12.2026
+  - Alle Profile – neue Seite XPILOT (VATSIM): Neben PUSHBACK öffnet XPILOT eine eigene XL-Seite für xPilot 4:
+    verbinden und trennen (langer Druck), das xPilot-Fenster auf den aktuellen Schreibtisch holen (auch virtuelle
+    Schreibtische), IDENT, Mode C, PTT, Lotsen- und Nachrichtenfenster, Meldungsleiste, Flugzeugbeschriftung,
+    Flugzeuggeräusche, TCAS, X-Plane-ATIS, getrennte Kanäle und die Lotsen-Information zu COM 1 und COM 2.
+  - Alle Profile – xPilot-Plugin: Verbinden, Trennen, Fenster, Mode C und Lotsen-Information laufen über das neue
+    Skript P_XPilot.lua und das Plugin P_XPilot.dll für den xPilot-Client; beides richtet der Installer ein, wirksam
+    ab dem nächsten Start von xPilot. CONNECT öffnet das Verbinden-Fenster von xPilot für Rufzeichen und
+    Flugzeugtyp. Fehlt xPilot oder FlyWithLua, lässt der Installer die betreffenden Tasten weg.
+  - FlightFactor 777, 767 und 757 – Laden: Beim Laden des Flugzeugs erscheint kein Fehlerfenster von X-KeyPad mehr.
+    Das Skript P_B777_XKeyPad.lua meldet die Kommandos des Flugzeugs jetzt vorab an.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ MINS: Der Regler zeigt jetzt die eingestellte Höhe in ft,
+    getrennt für RADIO und BARO. Langsames Drehen ändert sie um 1 ft je Raste, zügiges um 10 ft, anhaltend zügiges um
+    50 ft (vorher immer 1 ft). Das Flugzeug gibt den Wert nicht heraus; das Skript P_B777_XKeyPad.lua zählt den Knopf
+    im Cockpit mit, auch wenn dort gedreht wird. Ist die Höhe nicht sicher bekannt (nach RST oder nach Übernahme der
+    Copiloten-Einstellungen), bleibt die Zahl weg, bis das Flugzeug neu geladen wird.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ SPD, HDG, ALT und V/S: Die Anzeigen sehen jetzt aus wie
+    die Fenster am MCP: weiße, schräge Segmentziffern auf Schwarz. SPD und V/S bleiben leer, solange das Fenster im
+    Cockpit leer ist (zum Beispiel SPD bei VNAV); Mach erscheint als .85, der Kurs immer dreistellig. Drehen, Drücken
+    und Tippen sind unverändert.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Installation: Zu jeder Variante gehört jetzt zusätzlich die Datei
+    X-KeyPad-LUA_777-….json mit den Ziffern; der Installer kopiert sie mit. Ohne das aktuelle Skript
+    P_B777_XKeyPad.lua bleiben MINS, SPD, HDG, ALT und V/S ohne Zahl, MINS lässt sich dann auch nicht drehen.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – MCP-Seite am XL: SPD und V/S zeigen keinen Wert mehr, solange das
+    Fenster im Cockpit geschlossen ist (zum Beispiel bei VNAV). Mach erscheint mit drei Nachkommastellen statt
+    gerundet, im FPA-Modus wechselt der Titel von V/S auf FPA.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – IDENT: Die Taste auf der XPDR-Seite zeigte fälschlich STBY, auch bei
+    TA/RA. Sie trägt jetzt nur noch ihren Namen; den Modus zeigen XPDR MODE − und +.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – neue Zustandsanzeigen: ENG PUMP L/R, ELEC C1/C2, RECIRC UPPER/LOWER,
+    GASPER und HUMID zeigen OFF oder ON.
+  - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ THRUST: Der Schubregler neben COM 1 und COM 2 entfällt.
+    Die Autothrottle führt die Hebel, ein Fehlgriff beim Frequenzwählen hätte den Schub verstellt, und die Anzeige
+    stimmte nicht mit der Hebelstellung überein.
+
 Version 3.21 – 20.12.2026
   - FlightFactor 777 (200ER, 200LR, 300ER, F) – Stream Deck+ ALT: zwei Schrittweiten wie im Cockpit: Tippen auf die
     Touch-Fläche stellt den Schalter AUTO/1000 am MCP um (Titel ALT bzw. ALT 1000). Drücken bleibt ALT INTV.

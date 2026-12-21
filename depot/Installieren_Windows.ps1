@@ -447,9 +447,11 @@ $LuaGewaehlt = @(for ($j = 0; $j -lt $Lua.Count; $j++) { if ($Auswahl.Lua[$j]) {
 $Aero = [bool]$Auswahl.Aero
 $MitDiscord = [bool]$Auswahl.Discord
 $Helfer = [bool]$Auswahl.Helfer
-$PluginsAus = @(for ($i = 0; $i -lt $Plugins.Count; $i++) { if (-not $Auswahl.Plugins[$i]) { $Plugins[$i] } })
+# Ohne P_XPilot.lua gäbe es dessen Kommandos nicht, und X-KeyPad würde die ganze Konfiguration verwerfen
+$MitXpLua = (Test-Path $Skripte) -and [bool]@($LuaGewaehlt | Where-Object { $_.Datei -eq 'P_XPilot.lua' }).Count
+$PluginsAus = @(for ($i = 0; $i -lt $Plugins.Count; $i++) { if (-not $Auswahl.Plugins[$i] -or ($Plugins[$i].Kurz -eq 'fwx' -and -not $MitXpLua)) { $Plugins[$i] } })
 $OhneKamera = [bool]@($PluginsAus | Where-Object { $_.Kurz -eq 'xc' }).Count
-Write-Host ('Plugins: ' + (@(for ($i = 0; $i -lt $Plugins.Count; $i++) { $Plugins[$i].Name + $(if ($Auswahl.Plugins[$i]) { ' OK' } else { ' –' }) }) -join ' · '))
+Write-Host ('Plugins: ' + (@(for ($i = 0; $i -lt $Plugins.Count; $i++) { $Plugins[$i].Name + $(if ($PluginsAus -contains $Plugins[$i]) { ' –' } else { ' OK' }) }) -join ' · '))
 
 # Update-Modus: nie bei laufendem X-Plane in die Stream-Deck-Software eingreifen – warten, bis X-Plane beendet ist
 if ($Aktualisieren -and (XPlaneLaeuft)) {
@@ -466,10 +468,16 @@ foreach ($p in $Gewaehlt) {
         if (-not $ordner) { Write-Host ('  – ' + $z.Acf + (T ': Flugzeug nicht gefunden, übersprungen' ': aircraft not found, skipped')); continue }
         foreach ($o in $ordner) {
             $pOrdner = IstPKonfig (Join-Path $o (Split-Path -Leaf $z.Konfig.Replace('/', '\')))   # hatte schon P_-Dateien
-            foreach ($d in @(if ($OhneKamera) { $z.Konfig } else { $z.Konfig; $z.Kamera })) {
+            $ziffern = $z.Konfig.Replace('X-KeyPad-SD_', 'X-KeyPad-LUA_')     # nur 777: Ziffernbilder der MCP-Anzeigen
+            $dateien = @($z.Konfig)
+            if (-not $OhneKamera) { $dateien += $z.Kamera }
+            if (Test-Path (Join-Path $Hier ('X-Plane\Aircraft\' + $ziffern.Replace('/', '\')))) { $dateien += $ziffern }
+            foreach ($d in $dateien) {
                 $quelle = Join-Path $Hier ('X-Plane\Aircraft\' + $d.Replace('/', '\'))
                 $zielDatei = Join-Path $o (Split-Path -Leaf $quelle)
-                OriginalMerken $zielDatei $pOrdner
+                # eine LUA-Datei stammt nur dann von den P_-Profilen, wenn sie deren Ziffern enthält
+                $istP = $(if ($d -eq $ziffern) { (Test-Path $zielDatei) -and (Select-String -Path $zielDatei -SimpleMatch 'P_B777_MCP' -Quiet) } else { $pOrdner })
+                OriginalMerken $zielDatei $istP
                 Sichern $zielDatei
                 if ($d -eq $z.Konfig -and $PluginsAus.Count) {
                     # Konfiguration mit unschädlich gemachten Tasten der abgewählten Plugins schreiben
@@ -493,6 +501,22 @@ if ($LuaGewaehlt) {
             Copy-Item -Force (Join-Path $Hier ('X-Plane\FlyWithLua\Scripts\' + $l.Datei)) $Skripte
             Write-Host "  OK $($l.Datei)"
         }
+    }
+}
+
+# ---------- xPilot-Plugin ----------
+if (-not @($PluginsAus | Where-Object { $_.Kurz -eq 'xp' -or $_.Kurz -eq 'fwx' }).Count) {
+    # Einstellungsordner von xPilot: der vorhandene von beiden üblichen Orten
+    $XpOrdner = @($env:APPDATA, $env:LOCALAPPDATA) | ForEach-Object { Join-Path $_ 'org.vatsim.xpilot' } | Where-Object { Test-Path (Join-Path $_ 'XpilotConfig.json') } | Select-Object -First 1
+    if ($XpOrdner) {
+        $zielDll = Join-Path $XpOrdner 'Plugins\P_XPilot.dll'
+        OriginalMerken $zielDll $true                            # P_*.dll ist immer eine Datei der P_-Profile
+        Sichern $zielDll
+        try {
+            New-Item -ItemType Directory -Force -Path (Split-Path -Parent $zielDll) | Out-Null
+            Copy-Item -Force (Join-Path $Hier 'xPilot\P_XPilot.dll') $zielDll -ErrorAction Stop
+            Write-Host ('  OK P_XPilot.dll' + (T ' (wirkt ab dem nächsten Start von xPilot)' ' (active after the next start of xPilot)'))
+        } catch { Write-Host (T '  P_XPilot.dll nicht kopiert – bitte xPilot beenden und den Installer erneut starten.' '  P_XPilot.dll not copied – please quit xPilot and run the installer again.') }
     }
 }
 

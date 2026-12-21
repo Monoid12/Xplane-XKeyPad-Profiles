@@ -54,6 +54,7 @@
 // P_TEST_SPRACHE (de|en, nicht gesetzt = Systemsprache), P_TEST_HELFER (an|aus), P_TEST_WIEDER (Wiederherstellen:
 // „original“ oder Nummer der Sicherung in der Liste, 1 = neueste), P_TEST_SDZURUECK (an|aus), P_TEST_PLUGINS (Kürzel,
 // kommagetrennt; „keine“ = alle ab; nicht gesetzt = alle an) ersetzen Ordner und Fenster;
+// P_TEST_XPILOT (Ordner der xPilot-Einstellungen, nicht gesetzt = ohne xPilot-Plugin);
 // P_TEST_BILD (Pfad .png, dazu P_TEST_HELL an|aus) speichert nur das Fenster als Bild;
 // die Stream-Deck-Software wird dann weder beendet noch gestartet, launchctl wird nicht aufgerufen.
 
@@ -578,9 +579,11 @@ function run(argv) {
   const luaGewaehlt = lua.filter((l, j) => auswahl.lua[j]);
   const aero = auswahl.aero, discord = auswahl.discord, helfer = auswahl.helfer;
   const knopfAn = T('Anzeigen', 'Show'), knopfAus = T('Ausblenden', 'Hide');
-  const pluginsAus = PLUGINS.filter((pl, i) => !auswahl.plugins[i]);
+  // Ohne P_XPilot.lua gäbe es dessen Kommandos nicht, und X-KeyPad würde die ganze Konfiguration verwerfen
+  const mitXpLua = existiert(SKRIPTE) && luaGewaehlt.some((l) => l.datei === 'P_XPilot.lua');
+  const pluginsAus = PLUGINS.filter((pl, i) => !auswahl.plugins[i] || (pl.kurz === 'fwx' && !mitXpLua));
   const ohneKamera = pluginsAus.some((pl) => pl.kurz === 'xc');
-  log(T('Plugins: ', 'Plugins: ') + PLUGINS.map((pl, i) => pl.name + (auswahl.plugins[i] ? ' ✓' : ' –')).join(' · '));
+  log(T('Plugins: ', 'Plugins: ') + PLUGINS.map((pl, i) => pl.name + (pluginsAus.includes(pl) ? ' –' : ' ✓')).join(' · '));
 
   // Update-Modus: nie bei laufendem X-Plane in die Stream-Deck-Software eingreifen – warten, bis X-Plane beendet ist
   if (UPDATE && xpLaeuft()) {
@@ -599,9 +602,13 @@ function run(argv) {
       if (!ordner.length) { log('  – ' + z.acf + T(': Flugzeug nicht gefunden, übersprungen', ': aircraft not found, skipped')); continue; }
       for (const o of ordner) {
         const pOrdner = istPKonfig(o + '/' + z.konfig.replace(/^.*\//, ''));   // Flugzeug hatte schon P_-Dateien
-        for (const d of ohneKamera ? [z.konfig] : [z.konfig, z.kamera]) {
+        const ziffern = z.konfig.replace('X-KeyPad-SD_', 'X-KeyPad-LUA_');     // nur 777: Ziffernbilder der MCP-Anzeigen
+        const dateien = (ohneKamera ? [z.konfig] : [z.konfig, z.kamera])
+          .concat(existiert(HIER + '/X-Plane/Aircraft/' + ziffern) ? [ziffern] : []);
+        for (const d of dateien) {
           const ziel = o + '/' + d.replace(/^.*\//, '');
-          originalMerken(ziel, pOrdner);
+          // eine LUA-Datei stammt nur dann von den P_-Profilen, wenn sie deren Ziffern enthält
+          originalMerken(ziel, d === ziffern ? existiert(ziel) && lesen(ziel).includes('P_B777_MCP') : pOrdner);
           sichern(ziel);
           if (d === z.konfig && pluginsAus.length) {
             // Konfiguration mit unschädlich gemachten Tasten der abgewählten Plugins schreiben
@@ -624,6 +631,17 @@ function run(argv) {
       sh('cp ' + q(HIER + '/X-Plane/FlyWithLua/Scripts/' + l.datei) + ' ' + q(SKRIPTE + '/'));
       log('  ✓ ' + l.datei);
     }
+  }
+
+  // ---------- xPilot-Plugin ----------
+  const XPILOT = TEST ? umgebung('P_TEST_XPILOT') : HOME + '/Library/Application Support/org.vatsim.xpilot';
+  if (!pluginsAus.some((pl) => pl.kurz === 'xp' || pl.kurz === 'fwx') && XPILOT && existiert(XPILOT)) {
+    const ziel = XPILOT + '/Plugins/P_XPilot.dll';
+    originalMerken(ziel, true);                              // P_*.dll ist immer eine Datei der P_-Profile
+    sichern(ziel);
+    // erst daneben kopieren, dann umbenennen: ein laufendes xPilot behält so seine geladene Datei
+    sh('mkdir -p ' + q(XPILOT + '/Plugins') + ' && cp ' + q(HIER + '/xPilot/P_XPilot.dll') + ' ' + q(ziel + '.neu') + ' && mv -f ' + q(ziel + '.neu') + ' ' + q(ziel));
+    log('  ✓ P_XPilot.dll' + T(' (wirkt ab dem nächsten Start von xPilot)', ' (active after the next start of xPilot)'));
   }
 
   registerSchreiben();
