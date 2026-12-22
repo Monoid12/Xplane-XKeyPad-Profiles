@@ -1,7 +1,7 @@
 # P_ Profiles – Stream Deck profiles for X-Plane 12
 
 Profiles for the **Elgato Stream Deck XL** and **Stream Deck +** with the X-Plane plugin **X-KeyPad**
-(Stick and Rudder Studios): 73 aircraft, 120 profiles – airliners, business jets and general aviation.
+(Stick and Rudder Studios): 72 aircraft, 124 profiles – airliners, business jets and general aviation.
 
 - **Keys as in the cockpit:** on every page the keys sit where the switches are in the cockpit of that aircraft.
 - **Same structure everywhere:** the same home page and system groups, camera views 1–15, and NEXT/PREV switches

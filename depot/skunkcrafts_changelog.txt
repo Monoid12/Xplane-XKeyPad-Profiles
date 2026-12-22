@@ -1,3 +1,11 @@
+4.3
+- New: FlightFactor A350 XWB (P_A350): own profile for XL and Plus, in the next/previous circle between the A340-600 and the MD-11. Pages as in the ToLiss Airbus, keys arranged as in the cockpit; overhead push buttons show FAULT and OFF. Stream Deck+: FCU (SPD, HDG, ALT, V/S – push PUSH, long PULL, tap SPD/MACH, HDG/TRK or 100/1000 ft), EFIS (BARO, RANGE, ND MODE), radio (COM 1 and COM 2, MHZ and KHZ each). X-Camera views 1–15 standardised.
+- FlightFactor A350 – Stream Deck+ BARO: turning sets the altimeter, 1 hPa or 0.01 inHg per detent following the ring; the value can only be changed in QNH. Push toggles STD/QNH via the same switch as the click in the cockpit, and the knob moves with it; the same applies to the XL key BARO on the EFIS page. A long push is not assigned. Tap switches the IN/HPA ring, the display shows BARO IN or BARO HPA.
+- FlightFactor A350 – Stream Deck+ radio: four dials COM 1 MHZ, COM 1 KHZ, COM 2 MHZ and COM 2 KHZ; each display shows the active and standby frequency, push swaps them. The dials and the XL page RADIO set the X-Plane frequencies (X-Plane and xPilot transmit on these); the radio management panel (RMP) in the cockpit does not follow – set frequencies either on the Stream Deck or on the RMP, not mixed.
+- FlightFactor A350 – COM volume: COM1 VOL and COM2 VOL turn the VHF 1 and VHF 2 knobs on the captain's audio panel, 5 % per detent; the X-Plane volume is set to match. Push toggles the knob's push switch (listening on/off). The XL keys COM1 VOL +/− move one detent per press.
+- Next/previous circle: A340-600 → A350 → MD-11 (previously A340-600 → MD-11).
+- New FlyWithLua script: P_A350_Plus.lua (FlightFactor A350 XWB), required.
+
 4.2.1
 - FPS 747-8 and 747-8F – XPILOT page: In version 4.2, the XPILOT folder (VATSIM) was missing from the XL home page of both 747-8. It is back, with all keys from CONNECT to PTT.
 

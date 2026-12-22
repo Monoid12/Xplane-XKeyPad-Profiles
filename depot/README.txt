@@ -1,19 +1,20 @@
-P_ Profiles for X-Plane 12 – version 4.1.1
+P_ Profiles for X-Plane 12 – version 4.3
 Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
 
-73 aircraft, 120 profiles (60 each for Stream Deck XL and Stream Deck +)
+72 aircraft, 124 profiles (62 each for Stream Deck XL and Stream Deck +)
 
  Airliners
   Zibo / LevelUp 737-800 Zibo, 737-600, 737-700, 737-800 (LevelUp)
   FlyJSim        737-200 TwinJet, Dash 8-400 (Q4XP)
   Felis          747-200, 747-200F
   Sparky         747-400 (freeware)
-  FPS            747-8, E175, E190, E195
+  FPS            747-8, 747-8F, E175, E190, E195
   FlightFactor   757-200, 757-300, 757-C32, 757-RF
                  767-200ER, 767-300ER, 767F, 767SF, 767-400ER
                  777-200ER, 777-200LR, 777-300ER, 777F
+                 A350 XWB
   ToLiss         A319, A320neo, A321, A330-900, A340-600
   Laminar        A330-300
   Rotate         MD-11, MD-11F
@@ -37,7 +38,7 @@ Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as 
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v4.1.1_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v4.3_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+

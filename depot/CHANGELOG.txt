@@ -1,6 +1,25 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 4.3 – 22.12.2026
+  - Neu: FlightFactor A350 XWB (P_A350): eigenes Profil für XL und Plus, im Vor/Zurück-Kreis zwischen A340-600 und
+    MD-11. Seiten wie bei den ToLiss-Airbus, Tasten angeordnet wie im Cockpit; Overhead-Taster zeigen FAULT und OFF.
+    Stream Deck+: FCU (SPD, HDG, ALT, V/S – Drücken PUSH, lang PULL, Tippen SPD/MACH, HDG/TRK bzw. 100/1000 ft), EFIS
+    (BARO, RANGE, ND MODE), Funk (COM 1 und COM 2, je MHZ und KHZ). X-Camera-Sichten 1–15 einheitlich.
+  - FlightFactor A350 – Stream Deck+ BARO: Drehen stellt den Höhenmesser, je Raste 1 hPa bzw. 0,01 inHg nach dem Ring;
+    der Wert lässt sich nur bei QNH verstellen. Drücken wechselt STD/QNH über denselben Umschalter wie der Klick im
+    Cockpit, der Knopf bewegt sich mit; das gilt auch für die XL-Taste BARO auf der EFIS-Seite. Ein langer Druck ist
+    nicht belegt. Tippen schaltet den Ring IN/HPA, die Anzeige zeigt BARO IN bzw. BARO HPA.
+  - FlightFactor A350 – Stream Deck+ Funk: vier Regler COM 1 MHZ, COM 1 KHZ, COM 2 MHZ und COM 2 KHZ; jede Anzeige
+    zeigt aktive und Standby-Frequenz, Drücken tauscht. Regler und XL-Seite RADIO stellen die X-Plane-Frequenzen
+    (darauf funken X-Plane und xPilot), das Funkgerät (RMP) im Cockpit geht nicht mit – Frequenzen entweder am Stream
+    Deck oder am RMP stellen, nicht gemischt.
+  - FlightFactor A350 – COM-Lautstärke: COM1 VOL und COM2 VOL drehen die Knöpfe VHF 1 und VHF 2 am Audio-Panel des
+    Kapitäns, 5 % je Raste; die X-Plane-Lautstärke wird passend mitgestellt. Drücken schaltet den Drücker des Knopfs
+    (Mithören an/aus). Die XL-Tasten COM1 VOL +/− machen je Druck eine Raste.
+  - Vor/Zurück-Kreis: A340-600 → A350 → MD-11 (vorher A340-600 → MD-11).
+  - Neues FlyWithLua-Skript: P_A350_Plus.lua (FlightFactor A350 XWB), nötig.
+
 Version 4.2.1 – 22.12.2026
   - FPS 747-8 und 747-8F – Seite XPILOT: In Version 4.2 fehlte auf der XL-Startseite der beiden 747-8 der Ordner
     XPILOT (VATSIM). Er ist wieder da, mit allen Tasten von CONNECT bis PTT.
