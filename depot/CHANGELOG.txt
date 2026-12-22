@@ -1,6 +1,25 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 4.2 – 22.12.2026
+  - Neu: FPS Boeing 747-8F (P_B748F): eigenes Profil für XL und Plus, im Vor/Zurück-Kreis direkt hinter der 747-8.
+    Belegung wie die 747-8, dazu eine eigene DOORS-Seite (Rumpf von oben): DOOR L1, NOSE DOOR (Bugtor), UPPER DECK,
+    SIDE CARGO, CARGO FWD, CARGO AFT, CARGO BULK und CKPT DOOR. X-Camera-Sichten 1–15 wie in der 747-8.
+  - FPS 747-8 und 747-8F – Stream Deck+ MCP: Titel wie am MCP (IAS/MACH, HDG, VERT SPD, ALT). IAS/MACH zeigt im MACH-
+    Modus die Machzahl (vorher 0 oder 1). ALT mit zwei Schrittweiten: Tippen schaltet zwischen 100 ft und 1000 ft um
+    (Titel ALT 1000).
+  - FPS 747-8 und 747-8F – Stream Deck+ BARO: Drehen stellt den Höhenmesser wieder (die X-Plane-Kommandos wirken in
+    der FPS nicht); je Raste 0,01 inHg bzw. 1 hPa. Tippen schaltet den IN/HPA-Ring, die Anzeige folgt ihm (BARO IN /
+    BARO HPA). Drücken STD.
+  - FPS 747-8 und 747-8F – Stream Deck+ MINS: zeigt die eingestellten Minimums in ft und stellt den Knopf BARO oder
+    RADIO je nach Wahlring; Tippen schaltet den Ring (MINS BARO / MINS RADIO).
+  - FPS 747-8 und 747-8F – XL EFIS: neue Tasten BARO IN/HPA und MINS (Wahlring RADIO/BARO).
+  - FPS 747-8 und 747-8F – COM-Lautstärke: COM1 VOL und COM2 VOL drehen jetzt die Knöpfe am Audio-Panel des Kapitäns,
+    Drücken schaltet das Mithören.
+  - Vor/Zurück-Kreis: Die Zibo 737-800 steht jetzt hinter der LevelUp 737-800 (737-200 → 737-600 → 737-700 → 737-800
+    LU → 737-800 Zibo → 747 …).
+  - Neues FlyWithLua-Skript: P_B748_Plus.lua (FPS 747-8 und 747-8F), nötig.
+
 Version 4.1.1 – 21.12.2026
   - Alle Profile – Stream Deck+ COM2 VOL: neuer Regler auf der Seite AUDIO neben COM1 VOL (FPS E175/E190/E195: rechts
     neben RANGE). Drehen ±5 %, Drücken schaltet COM 2 hören aus/ein. Bisher gab es ihn nur in 777, Falcon 8X, 747-200,
