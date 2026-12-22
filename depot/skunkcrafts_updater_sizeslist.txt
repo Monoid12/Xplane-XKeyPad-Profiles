@@ -1,7 +1,7 @@
-CHANGELOG.txt|43073
-CHANGELOG_EN.txt|39420
-Handbook_P_Profiles_v4.2_EN.pdf|82958419
-Handbuch_P_Profile_v4.2.pdf|83157174
+CHANGELOG.txt|43299
+CHANGELOG_EN.txt|39645
+Handbook_P_Profiles_v4.2.1_EN.pdf|82728943
+Handbuch_P_Profile_v4.2.1.pdf|82921751
 Installieren_Windows.bat|346
 Installieren_Windows.ps1|54179
 Installieren_macOS.command|554
@@ -9,7 +9,7 @@ LIESMICH.txt|3321
 LIZENZ.txt|1624
 LIZENZ_Tabler_Icons.txt|1073
 README.txt|3256
-VERSION|4
+VERSION|6
 Wiederherstellen_Windows.bat|341
 Wiederherstellen_macOS.command|641
 StreamDeck/installer_macos.js|58515
@@ -50,9 +50,9 @@ StreamDeck/Einzelimport/P_B742_XL.streamDeckProfile|293806
 StreamDeck/Einzelimport/P_B744_Plus.streamDeckProfile|5024
 StreamDeck/Einzelimport/P_B744_XL.streamDeckProfile|211212
 StreamDeck/Einzelimport/P_B748F_Plus.streamDeckProfile|5017
-StreamDeck/Einzelimport/P_B748F_XL.streamDeckProfile|202495
+StreamDeck/Einzelimport/P_B748F_XL.streamDeckProfile|212221
 StreamDeck/Einzelimport/P_B748_Plus.streamDeckProfile|5014
-StreamDeck/Einzelimport/P_B748_XL.streamDeckProfile|202193
+StreamDeck/Einzelimport/P_B748_XL.streamDeckProfile|211916
 StreamDeck/Einzelimport/P_B74F_Plus.streamDeckProfile|6993
 StreamDeck/Einzelimport/P_B74F_XL.streamDeckProfile|294042
 StreamDeck/Einzelimport/P_B752_Plus.streamDeckProfile|5000
@@ -2195,7 +2195,7 @@ StreamDeck/Profile/B7440000-5F00-4C0D-9E00-0000000B1E44.sdProfile/Profiles/F0CE8
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/manifest.json|259
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/1211C44D-F093-4E7C-A0A7-2D92122B5DB9/manifest.json|7800
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/1211C44D-F093-4E7C-A0A7-2D92122B5DB9/Images/zurueck.png|2767
-StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/manifest.json|18184
+StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/manifest.json|18724
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/d_deaf.png|4555
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/d_deaf_an.png|4556
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/d_mute.png|4661
@@ -2217,6 +2217,7 @@ StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/g_pushback.png|5289
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/g_radio.png|3387
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/g_simload.png|5250
+StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/g_xpilot.png|4283
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/name.png|4092
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/vor.png|2469
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/2425F4A7-35B9-4BEC-A670-410ED066921B/Images/zurueck.png|2767
@@ -2230,6 +2231,8 @@ StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/3155A
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/3155ABF7-27AD-4718-BA6D-F1545D311BDA/Images/start.png|3631
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/3A1AA495-1385-4FCA-A39E-4D8AD23CC037/manifest.json|4435
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/3A1AA495-1385-4FCA-A39E-4D8AD23CC037/Images/start.png|3631
+StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/421D917F-F0A7-5454-95E2-F09890201C03/manifest.json|8350
+StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/421D917F-F0A7-5454-95E2-F09890201C03/Images/start.png|3631
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/52057335-59B1-4EF4-955C-0ED12706DB1E/manifest.json|70
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/5D7007E2-7FEE-42BE-9240-06E40DA0E6F6/manifest.json|4423
 StreamDeck/Profile/B7480000-5F00-4C0D-9E00-000000000B48.sdProfile/Profiles/5D7007E2-7FEE-42BE-9240-06E40DA0E6F6/Images/start.png|3631
@@ -2281,7 +2284,7 @@ StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/3E7DC
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/3E7DC1AB-23C5-4FB8-9FE1-EC70292BCDFF/Images/start.png|3631
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/40397C3B-A024-4294-B520-5DA0D8E9ECBA/manifest.json|9349
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/40397C3B-A024-4294-B520-5DA0D8E9ECBA/Images/start.png|3631
-StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/manifest.json|18184
+StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/manifest.json|18724
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/d_deaf.png|4555
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/d_deaf_an.png|4556
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/d_mute.png|4661
@@ -2303,6 +2306,7 @@ StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/g_pushback.png|5289
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/g_radio.png|3387
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/g_simload.png|5250
+StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/g_xpilot.png|4283
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/name.png|4137
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/vor.png|2469
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/51894E5E-F4CD-4BC5-8C2D-B404AA57AEB6/Images/zurueck.png|2767
@@ -2326,6 +2330,8 @@ StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/B3367
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/B3367119-EFC3-459D-9C15-551316036AFB/Images/start.png|3631
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/B787C12F-A8DD-4AE0-A186-FB3E86354802/manifest.json|8393
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/B787C12F-A8DD-4AE0-A186-FB3E86354802/Images/start.png|3631
+StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/CDDD50BA-E3E3-5366-BB78-B8A003B961A6/manifest.json|8350
+StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/CDDD50BA-E3E3-5366-BB78-B8A003B961A6/Images/start.png|3631
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/D0DAF619-897C-4933-AD99-11279B2D02AC/manifest.json|6408
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/D0DAF619-897C-4933-AD99-11279B2D02AC/Images/start.png|3631
 StreamDeck/Profile/B748F000-5F00-4C0D-9E00-000000000B8F.sdProfile/Profiles/DF291925-A27F-4A54-B877-507B534536CC/manifest.json|8314
@@ -5297,4 +5303,4 @@ X-Plane/FlyWithLua/Scripts/P_Q4XP_Plus.lua|7815
 X-Plane/FlyWithLua/Scripts/P_ToLiss_Schub.lua|3059
 X-Plane/FlyWithLua/Scripts/P_XPilot.lua|3202
 xPilot/P_XPilot.dll|14336
-skunkcrafts_changelog.txt|36646
+skunkcrafts_changelog.txt|36832
