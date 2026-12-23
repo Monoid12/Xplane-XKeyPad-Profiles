@@ -21,6 +21,13 @@ Dieser Baustein ersetzt den weiten Teil der Wege durch Wege aus dem Wegenetz der
       liegt (gibt es dort keinen Knoten, weil die Straßenstücke lang sind: der erste Knoten jenseits davon).
     * Anschluss: an einen Straßenknoten oder an die nächste Stelle einer Straße, höchstens ANSCHLUSS_MAX_M vom
       ersten bzw. letzten Punkt im Nahbereich.
+    * Nachbarstände (User 2026-12-23): Ein Anschluss an die Straße liegt nur direkt vor oder hinter dem eigenen
+      Stand, quer höchstens BAND_M außerhalb des Flugzeug-Rechtecks; sonst bleibt der Profilweg.
+    * Abgestellte Fahrzeuge: Kein Verbindungsstück führt durch den Standplatz eines anderen Fahrzeugs (Maße MASSE),
+      das zu dieser Zeit dort steht. Wann ein Fahrzeug steht, folgt aus seinen Phasen (PHASE_STUFE: Ankunft,
+      Aussteigen, Tanken/Catering/Reinigung/Einsteigen gleichzeitig, Abflug; ohne Phasen: immer). Ist eine Abfahrt
+      nur durch ein Fahrzeug blockiert, das in derselben Stufe abfährt, wartet das Fahrzeug WARTEN_S am ersten
+      Abfahrtspunkt (SimLoad kennt kein „warten, bis frei“, nur feste Halte bis 60 s); sonst bleibt der Profilweg.
     * Grenze: SimLoad nimmt keine Wege, die zu weit vom Flugzeug wegführen. Der Straßenweg wird deshalb dort
       abgeschnitten, wo er den Kreis GRENZE_NASE_M um die Nase bzw. GRENZE_MITTE_M um die Flugzeugmitte verlässt:
       Das Fahrzeug erscheint bzw. verschwindet an dieser Stelle auf der Straße (aus Richtung Depot bzw. Fernpunkt).
@@ -63,7 +70,20 @@ ABSTAND_MIN_M = 12.0         # Wegpunkte auf der Straße mindestens so weit ause
 GRENZE_NASE_M = 130.0        # SimLoad verwirft Wege zu weit vom Flugzeug („placement.issue.bounds“, Grenze nicht
 GRENZE_MITTE_M = 140.0       # dokumentiert; EDDH 23.12.: 136 m ab Nase/149 m ab Mitte gingen, 191/188 m nicht):
                              # jeder Punkt höchstens so weit von der Nase bzw. der Flugzeugmitte
-PLATZ_MAX_M = 8000.0         # Flughafen-Bezugspunkt höchstens so weit vom Flugzeug
+PLATZ_MAX_M = 8000.0
+BAND_M = 8.0                 # Anschluss quer höchstens so weit außerhalb des Flugzeug-Rechtecks (vor/hinter dem Stand)
+FAHRZEUG_RAND_M = 1.0        # Abstand der Verbindungsstücke zu abgestellten Fahrzeugen
+WARTEN_S = 60                # Halt am ersten Abfahrtspunkt, wenn ein gleichzeitig abfahrendes Fahrzeug im Weg steht
+# SimLoad-Phasen → Stufe der Abfertigung. Tanken, Catering, Reinigung und Einsteigen laufen in SimLoad gleichzeitig
+# (Log 2026-12-23: „phase boarding on“, „phase catering on“, „phase refuelling on“ nacheinander ohne „off“ dazwischen).
+PHASE_STUFE = {"arrival": 0, "deboarding": 1, "refuelling": 2, "catering": 2, "cleaning": 2, "boarding": 2,
+               "departure": 3}
+# Maße der SimLoad-Fahrzeuge in Metern: vor dem Bezugspunkt, dahinter, Breite (aus den vehicles/*.obj; Züge mit drei
+# Wagen geschätzt; wie im Prüfwerkzeug entwicklung/wegesuche.py)
+MASSE = {"belt": (7.8, 3.4, 2.0), "belt_manual": (5.5, 2.4, 1.3), "loader": (4.9, 4.4, 5.1), "catering": (4.1, 3.7, 2.8),
+         "stairs": (5.7, 5.2, 2.4), "bus": (7.0, 7.1, 3.6), "gpu": (1.0, 1.8, 1.6), "lav": (3.4, 3.7, 2.8),
+         "water": (3.4, 3.7, 2.8), "cleaning": (4.1, 3.7, 2.8), "pmr": (4.1, 3.7, 2.8), "fuel": (4.5, 4.5, 2.6),
+         "fuel_small": (3.5, 3.5, 2.4), "bagcart": (1.7, 12.0, 2.2), "uld": (1.7, 12.0, 2.6)}         # Flughafen-Bezugspunkt höchstens so weit vom Flugzeug
 
 # SimLoad-Fahrzeugtyp → Depottypen der apt.dat (erster passender Typ zählt nicht mehr als die anderen)
 TYPEN = {
@@ -484,12 +504,32 @@ def _im_vieleck(p, poly):
     return drin
 
 
+def fahrzeug_rechteck(x, z, h, typ, rand=0.0):
+    """Grundfläche eines abgestellten Fahrzeugs (Profil-Koordinaten, Kurs h wie SimLoad: 0 = zur Nase)."""
+    vor, hin, b = MASSE.get(typ, (4.0, 4.0, 2.6))
+    vor, hin, b = vor + rand, hin + rand, b + 2 * rand
+    fx, fz = math.sin(math.radians(h)), -math.cos(math.radians(h))
+    qx, qz = -fz, fx
+    return [(x + fx * s + qx * q, z + fz * s + qz * q) for s, q in ((vor, b / 2), (vor, -b / 2), (-hin, -b / 2), (-hin, b / 2))]
+
+
+def _strecke_trifft(a, b, poly, rand=0.0):
+    """True, wenn die Strecke a–b das Vieleck berührt oder ihm näher als rand kommt."""
+    if _im_vieleck(a, poly) or _im_vieleck(b, poly):
+        return True
+    return any(_strecken_abstand(a, b, poly[i - 1], poly[i]) < max(rand, 1e-9) for i in range(len(poly)))
+
+
 class Strassen:
     """Wegenetz in Profil-Koordinaten ohne Kanten, die dem Flugzeug (Umriss aus Rumpf, Flügeln und Leitwerk) näher
     als RAND_M kommen. Depots werden einmal an ihre nahen Straßenknoten angebunden."""
 
     def __init__(self, netz, rahmen, box, umriss=None):
         self.box = box
+        self.parkend = {}                               # uid → Grundfläche der abgestellten Fahrzeuge (je Konfiguration)
+        self.eigen = None                               # uid des Fahrzeugs, für das gerade gesucht wird
+        self.zeitpunkt = 0                              # Stufe, zu der es ankommt bzw. abfährt (PHASE_STUFE)
+        self.warten_erlaubt = False                     # Abfahrt: gleichzeitig abfahrende Fahrzeuge nicht als Hindernis
         vielecke = [list(map(tuple, t)) for t in (umriss or {}).get("rumpf", []) + (umriss or {}).get("fluegel", [])]
         if not vielecke:                                # ohne Umriss: das Rechteck selbst ist das Hindernis
             vielecke = [[(box[0], box[2]), (box[1], box[2]), (box[1], box[3]), (box[0], box[3])]]
@@ -545,7 +585,7 @@ class Strassen:
         for k in self.im_netz:
             p = self.p[k]
             d = math.dist(p, punkt)
-            if d <= ANSCHLUSS_MAX_M and self._frei(p, punkt, ende_frei_m=6.0):
+            if d <= ANSCHLUSS_MAX_M and self._verbindung_ok(p, punkt):
                 aus[k] = d * ABSEITS_FAKTOR
         gesehen = set()
         for a in list(self.vor):
@@ -556,11 +596,12 @@ class Strassen:
                 gesehen.add(schluessel)
                 (ax, az), (bx, bz) = self.p[a], self.p[b]
                 t = ((punkt[0] - ax) * (bx - ax) + (punkt[1] - az) * (bz - az)) / (l * l)
-                if t <= 0.02 or t >= 0.98:              # nahe an einem Knoten: der Knoten selbst zählt schon
+                t = self._ins_band(ax, bx, t)          # nächster Punkt im Band vor/hinter dem eigenen Stand
+                if t is None or t <= 0.02 or t >= 0.98:  # nahe an einem Knoten: der Knoten selbst zählt schon
                     continue
                 q = (ax + t * (bx - ax), az + t * (bz - az))
                 d = math.dist(q, punkt)
-                if d > ANSCHLUSS_MAX_M or not self._frei(q, punkt, ende_frei_m=6.0):
+                if d > ANSCHLUSS_MAX_M or not self._verbindung_ok(q, punkt):
                     continue
                 kid = f"@{len(self.zwischen)}"
                 self.zwischen.append((kid, a, b, beide))
@@ -577,6 +618,32 @@ class Strassen:
                     self.rueck.setdefault(a, []).append((kid, la, beide))
                 aus[kid] = d * ABSEITS_FAKTOR
         return aus
+
+    def _ins_band(self, ax, bx, t):
+        """Lage t (0…1) auf der Kante ax→bx auf den Teil beschränken, der quer im Band vor/hinter dem eigenen Stand
+        liegt (Flugzeug-Rechteck ± BAND_M); None, wenn die Kante das Band nicht berührt."""
+        lo, hi = self.box[0] - BAND_M, self.box[1] + BAND_M
+        if abs(bx - ax) < 1e-9:
+            return t if lo <= ax <= hi else None
+        t1, t2 = sorted(((lo - ax) / (bx - ax), (hi - ax) / (bx - ax)))
+        t1, t2 = max(t1, 0.0), min(t2, 1.0)
+        return None if t1 > t2 else min(max(t, t1), t2)
+
+    def _verbindung_ok(self, q, punkt):
+        """Verbindungsstück Straße q → Nahbereich punkt: frei vom Flugzeug, vor/hinter dem eigenen Stand oder ohne
+        Nachbarstand dazwischen, nicht durch abgestellte Fahrzeuge (außer dem eigenen)."""
+        if not self._frei(q, punkt, ende_frei_m=6.0):
+            return False
+        if not self.box[0] - BAND_M <= q[0] <= self.box[1] + BAND_M:
+            return False
+        for uid, (poly, von, bis) in self.parkend.items():
+            if uid == self.eigen or not von <= self.zeitpunkt <= bis:
+                continue                                # selbst, oder steht zu dieser Zeit nicht da
+            if self.warten_erlaubt and bis == self.zeitpunkt:
+                continue                                # fährt in derselben Stufe ab: Warten genügt
+            if _strecke_trifft(q, punkt, poly, FAHRZEUG_RAND_M):
+                return False
+        return True
 
     def anschluesse_entfernen(self):
         """Nimmt die Zwischenknoten aus anschluesse() wieder aus dem Netz."""
@@ -800,24 +867,60 @@ def _nah(x, z, box):
 
 
 def _teil_bauen(v, teil, strassen, box):
-    """Neue Anfahrt bzw. Abfahrt (route-dict) ohne Schleifen oder None. Bei einer Schleife im neuen Teil wird der
-    Straßenpunkt daran entfernt; liegt sie am Anschluss oder im Nahbereich, wird ein anderer Anschlussknoten
-    versucht."""
+    """Anfahrt bzw. Abfahrt bauen (siehe _teil_bauen_einmal); bei der Abfahrt, wenn nötig, ein zweiter Versuch, in
+    dem gleichzeitig abfahrende Fahrzeuge nicht stören und das Fahrzeug dafür WARTEN_S am ersten Abfahrtspunkt hält."""
+    von, bis = _stufen(v)
+    strassen.zeitpunkt = von if teil == "arrival" else bis
+    strassen.warten_erlaubt = False
+    b = _teil_bauen_einmal(v, teil, strassen, box)
+    if b is not None or teil == "arrival":
+        return b
+    strassen.warten_erlaubt = True
+    try:
+        b = _teil_bauen_einmal(v, teil, strassen, box)
+    finally:
+        strassen.warten_erlaubt = False
+    if b is not None and b[0]["nodes"]:
+        b[0]["nodes"][0]["stop_s"] = max(WARTEN_S, b[0]["nodes"][0].get("stop_s") or 0)
+        b = (b[0], b[1], True)
+    return b
+
+
+def _teil_bauen_einmal(v, teil, strassen, box):
+    """Neue Anfahrt bzw. Abfahrt (route-dict) ohne Schleifen oder None. Zuerst mit allen Profilpunkten im
+    Nahbereich; führt das zu Schleifen (etwa weil der Profilweg seitlich wegführt, die Straße aber vor dem Stand
+    liegt), wird früher angeschlossen: bei der Abfahrt nach weniger Nahbereichspunkten (mindestens dem ersten, dem
+    Wegsetzen vom Flugzeug), bei der Anfahrt an einen späteren (mindestens den letzten vor dem Halt)."""
     r = v.get(teil) or {}
     knoten, abschnitte = list(r.get("nodes") or []), list(r.get("segments") or [])
     if len(abschnitte) != len(knoten) or not v.get("pos"):
         return None
-    ende = (v["pos"]["x"], v["pos"]["z"])
-    anfahrt = teil == "arrival"
-    if anfahrt:
+    if teil == "arrival":
         k = 0                                           # erster Punkt im Nahbereich
         while k < len(knoten) and not _nah(knoten[k]["x"], knoten[k]["z"], box):
             k += 1
-        anschluss = (knoten[k]["x"], knoten[k]["z"]) if k < len(knoten) else ende
+        schnitte = range(k, max(len(knoten) - 1, k) + 1)
     else:
         k = 0                                           # Punkte im Nahbereich am Anfang der Abfahrt
         while k < len(knoten) and _nah(knoten[k]["x"], knoten[k]["z"], box):
             k += 1
+        schnitte = range(k, min(k, 1) - 1, -1)
+    for kk in schnitte:
+        b = _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, kk)
+        if b is not None:
+            return b
+    return None
+
+
+def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
+    """Wie _teil_bauen_einmal, Anschluss an Profilpunkt k: Anfahrt = Straße … knoten[k:], Abfahrt = knoten[:k] …
+    Straße. Bei einer Schleife im neuen Teil wird der Straßenpunkt daran entfernt; liegt sie am Anschluss, wird ein
+    anderer Anschlussknoten versucht."""
+    ende = (v["pos"]["x"], v["pos"]["z"])
+    anfahrt = teil == "arrival"
+    if anfahrt:
+        anschluss = (knoten[k]["x"], knoten[k]["z"]) if k < len(knoten) else ende
+    else:
         anschluss = (knoten[k - 1]["x"], knoten[k - 1]["z"]) if k else ende
     ohne = set()
     for _ in range(VERSUCHE):
@@ -862,9 +965,15 @@ def fahrzeug_umbauen(v, strassen, box):
         if b is None:
             ergebnis.append("profil")
             continue
-        v[teil], depot = b
-        ergebnis.append("depot" if depot else "strasse")
+        v[teil], depot = b[0], b[1]
+        ergebnis.append(("depot" if depot else "strasse") + ("+warten" if len(b) > 2 else ""))
     return tuple(ergebnis)
+
+
+def _stufen(v):
+    """(erste, letzte) Stufe, in der das Fahrzeug am Stand steht; ohne bekannte Phasen die ganze Abfertigung."""
+    s = [PHASE_STUFE[p] for p in v.get("phases") or [] if p in PHASE_STUFE]
+    return (min(s), max(s)) if s else (0, 3)
 
 
 def profil_umbauen(profil, netz, rahmen, box, umriss=None):
@@ -875,9 +984,13 @@ def profil_umbauen(profil, netz, rahmen, box, umriss=None):
     bericht = {}
     for name, cfg in (neu.get("configs") or {}).items():
         bericht[name] = {}
+        strassen.parkend = {v.get("uid"): (fahrzeug_rechteck(v["pos"]["x"], v["pos"]["z"], v["pos"].get("h", 0.0),
+                                                             v.get("type")),) + _stufen(v)
+                            for v in cfg.get("vehicles") or [] if v.get("pos") and not v.get("hidden")}
         for v in cfg.get("vehicles") or []:
             if v.get("type") in OHNE or v.get("hidden"):
                 continue
+            strassen.eigen = v.get("uid")
             bericht[name][v.get("uid")] = (v.get("type"),) + fahrzeug_umbauen(v, strassen, box)
     return neu, bericht
 
@@ -885,10 +998,13 @@ def profil_umbauen(profil, netz, rahmen, box, umriss=None):
 def bericht_text(bericht, konfig):
     """Kurzfassung für das Log: „gate: 9 Depot, 2 Straße, 1 Profil“ (je Anfahrt und Abfahrt gezählt)."""
     z = {"depot": 0, "strasse": 0, "profil": 0}
+    warten = 0
     for _typ, an, ab in (bericht.get(konfig) or {}).values():
-        z[an] += 1
-        z[ab] += 1
-    return f"{konfig}: {z['depot']} Depot, {z['strasse']} Straße, {z['profil']} wie im Profil"
+        for e in (an, ab):
+            z[e.split("+")[0]] += 1
+            warten += e.endswith("+warten")
+    text = f"{konfig}: {z['depot']} Depot, {z['strasse']} Straße, {z['profil']} wie im Profil"
+    return text + (f", {warten} mit {WARTEN_S} s Warten" if warten else "")
 
 
 def nase_aus_log(log_text, acf_datei):
