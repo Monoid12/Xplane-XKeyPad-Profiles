@@ -1,6 +1,18 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.1 – 24 December 2026
+  - New: routes over the airport roads (plugin P_Settings): SimLoad vehicles come from the depot of their type or over
+    the service roads from the airport's apt.dat instead of the fixed paths of the profile, and leave over them again.
+    They join the road only in front of or behind your own stand; within about 30 m of the aircraft the profile path
+    stays; without road data or a suitable route the profile path applies.
+  - All profiles – SimLoad page: new ROUTES key (routes on/off) showing OFF, WAIT, CALC, READY and PROFILE.
+  - SimLoad speed takes effect at once: speed X/N/F, event duration and passenger variation no longer wait for the
+    next X-Plane start. P_Settings restarts only SimLoad briefly (X-Plane keeps running) and sets the loaded flight,
+    stand and own stairs again; not during a running ground operation.
+  - ToLiss A320 – SimLoad profiles: at the jetway the water truck now stands on the left at the wing as at the gate
+    (before: behind the catering truck).
+
 Version 5.0 – 23 December 2026
   - All configurations: formulas contained variables their expression does not use at all; if their dataref is
     missing in the aircraft, X-KeyPad reports an error while loading. They are removed.

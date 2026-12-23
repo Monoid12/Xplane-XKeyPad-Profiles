@@ -1,6 +1,18 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.1 – 24.12.2026
+  - Neu: Fahrwege über die Straßen des Flughafens (Plugin P_Settings): Die SimLoad-Fahrzeuge kommen vom Depot ihres
+    Typs bzw. über die Servicestraßen aus der apt.dat des Flughafens, statt auf den festen Wegen des Profils, und
+    fahren auf ihnen wieder weg. Angeschlossen wird nur vor oder hinter dem eigenen Stand; etwa 30 m um das Flugzeug
+    bleibt der Profilweg; ohne Straßendaten oder ohne passenden Weg gilt der Weg des Profils.
+  - Alle Profile – SimLoad-Seite: neue Taste ROUTES (Fahrwege an/aus) mit Anzeige OFF, WAIT, CALC, READY und PROFILE.
+  - SimLoad-Tempo wirkt sofort: Tempo X/N/F, Ereignisdauer und Passagier-Schwankung gelten nicht mehr erst ab dem
+    nächsten X-Plane-Start. P_Settings startet dafür nur SimLoad kurz neu (X-Plane läuft weiter) und stellt geladenen
+    Flug, Standplatz und eigene Treppe wieder ein; nicht während einer laufenden Abfertigung.
+  - ToLiss A320 – SimLoad-Profile: Der Wasserwagen steht an der Fluggastbrücke jetzt links am Flügel wie am Gate
+    (vorher hinter dem Catering-Fahrzeug).
+
 Version 5.0 – 23.12.2026
   - Alle Konfigurationen: Formeln enthielten Variablen, die ihr Ausdruck gar nicht verwendet; fehlt deren Dataref im
     Flugzeug, meldet X-KeyPad beim Laden einen Fehler. Sie sind entfernt.
