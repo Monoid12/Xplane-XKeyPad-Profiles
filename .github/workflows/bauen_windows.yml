@@ -1,0 +1,35 @@
+# GitHub Actions: baut „P_Profile_Installer.exe“ (Windows, PyInstaller, Ordnerform) aus werkzeuge/installer.
+# Liegt im Repo unter .github/workflows/ (Zweig windows-bau); startet bei jedem Push auf diesen Zweig oder von Hand.
+# Ergebnis: Artefakt „P_Profile_Installer_Windows“ (Ordner P_Profile_Installer mit der .exe); handbuch/paket_bauen.py
+# übernimmt ihn als Installer/Windows ins Paket.
+name: Windows-Installer bauen
+on:
+  push:
+    branches: [windows-bau]
+  workflow_dispatch:
+jobs:
+  bauen:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: werkzeuge/installer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Werkzeuge
+        run: python -m pip install pyinstaller==6.11.1 pillow==11.0.0
+      - name: Symbol
+        run: python bau_symbol.py bau/symbol.ico
+      - name: Programm
+        run: >
+          pyinstaller --noconfirm --clean --onedir --windowed
+          --name P_Profile_Installer --icon bau/symbol.ico
+          --collect-submodules pinst
+          --distpath bau/windows --workpath bau/build_win --specpath bau
+          p_installer.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: P_Profile_Installer_Windows
+          path: werkzeuge/installer/bau/windows/P_Profile_Installer
