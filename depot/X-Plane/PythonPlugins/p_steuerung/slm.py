@@ -1019,8 +1019,9 @@ class Wege:
         z = self.st.zustand or {}
         v = z.get("vehicles") or {}
         datei = v.get("file")
-        if self.d_stand.wert in (3, 4) and not z.get("ops_running") and self._weggefahren():
-            self.d_stand.wert = 1                               # Wege gelten nur für den alten Platz
+        if self.d_stand.wert in (3, 4) and not z.get("ops_running") and (
+                self._weggefahren() or (self.zuletzt and datei and datei != self.zuletzt[0])):
+            self.d_stand.wert = 1                               # Wege gelten nur für den alten Platz und dieses Profil
         if not datei or z.get("ops_running") or v.get("locked") or not self._still(jetzt):
             return
         lat = kern.lies("sim/flightmodel/position/latitude")
