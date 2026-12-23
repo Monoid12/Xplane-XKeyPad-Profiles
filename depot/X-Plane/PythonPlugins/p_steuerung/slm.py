@@ -27,15 +27,27 @@ gilt das Profil „… — Fracht“, sonst das ohne Endung; geprüft beim Start
 
 Tempo (SimLoad 6.3.0): Zeitstufe „custom“ mit custom_x, custom_n, custom_f (1–8) und custom_event_duration_factor
 (0,1–1). Tempo und Passagier-Schwankung nimmt SimLoad über die Web-Schnittstelle nicht an („action refused from
-network“) und liest beides nur aus Output/preferences/simload_settings.txt. Die Wahl wird deshalb in diese Datei
-geschrieben und gilt ab dem nächsten X-Plane-Start; weil SimLoad die Datei selbst neu schreibt, trägt das Plugin die
-Wahl beim Start und beim Beenden erneut ein.
+network“, auch vor dem Start einer Abfertigung) und liest beides nur aus Output/preferences/simload_settings.txt,
+wenn SimLoad startet. Die Wahl wird deshalb in diese Datei geschrieben; danach schaltet das Plugin nur SimLoad aus
+und wieder ein (XPLMDisablePlugin/XPLMEnablePlugin), SimLoad lädt dabei sein Skript neu und liest die Datei (im Sim
+geprüft 2026-12-23). X-Plane läuft weiter. Ablauf:
+  - Nicht während einer laufenden Abfertigung (ops_running) und nicht während eines Neustarts: die Taste ändert dann
+    nichts und meldet es. Zum Ändern mitten in der Abfertigung erst abbrechen (SimLoadManager/Reset).
+  - Mehrere Tastendrücke werden gesammelt: neu gestartet wird erst NEUSTART_RUHE_S Sekunden nach dem letzten Druck.
+  - SimLoad vergisst beim Neustart den geladenen Flug. Das Plugin merkt sich vorher Standplatz, eigene Treppe und
+    Flugdaten und stellt sie danach wieder her: Quelle SimBrief = Befehl SimLoadManager/ImportSimbrief, Quelle von
+    Hand (auch „SimBrief + Gepäck“) = dieselben manual_*-Werte setzen und load_manual. Treppen- und Fracht-Variante
+    gelten danach wie nach dem Laden eines Flugzeugs.
+  - Steht SimLoad nach dem Neustart in einem anderen Modus (Abflug/Ankunft) als vorher, wird das gemeldet.
+Weil SimLoad die Datei selbst neu schreibt, trägt das Plugin die Wahl außerdem beim Start, vor dem Wiedereinschalten
+und beim Beenden erneut ein. Antwortet SimLoad nicht, gilt die Wahl ab dem nächsten Start.
 
 Eigene Datarefs (Int) für die Anzeige am Stream Deck:
   P_SLM/bereit, P_SLM/simbrief/laeuft, P_SLM/keile/liegen, P_SLM/treppen/ist_1|ist_2|ist_zufall,
-  P_SLM/tempo/x|n|f (Faktor; + 100 = gilt erst ab nächstem Start), P_SLM/tempo/ereignis (Prozent; + 1000 = erst ab
-  nächstem Start), P_SLM/tempo/anzeige (X, N, F gleich: 0 = 1, 1 = 2, 2 = 4, 3 = 8; + 4 = erst ab nächstem Start;
-  8 = ungleich oder anderer Wert), P_SLM/paxvar/anzeige (0 aus, 1 an; + 2 = erst ab nächstem Start),
+  P_SLM/tempo/x|n|f (Faktor; + 100 = noch nicht wirksam, Neustart von SimLoad steht aus), P_SLM/tempo/ereignis
+  (Prozent; + 1000 = noch nicht wirksam), P_SLM/tempo/anzeige (X, N, F gleich: 0 = 1, 1 = 2, 2 = 4, 3 = 8; + 4 = noch
+  nicht wirksam; 8 = ungleich oder anderer Wert), P_SLM/paxvar/anzeige (0 aus, 1 an; + 2 = noch nicht wirksam),
+  P_SLM/neustart (1 = SimLoad wird gerade für die Tempo-Wahl neu gestartet),
   P_SLM/gpu/angeschlossen (SimLoads GPU steht angeschlossen am Flugzeug: Schritt „Ground Power“ meldet gpu.wait_apu
   oder gpu.wait_off).
 
@@ -43,8 +55,7 @@ Dauer in Minuten (Int, -1 = unbekannt) für die Tempotasten. Läuft eine Abferti
 wie im SimLoad-Fenster: je Schritt „Estimated: N minutes“ (Schritte pax, cargo, fuel; erledigt = „fertig“) und
 „Total Estimated“ (total_eta, auf volle Minuten aufgerundet, Text „~N min“). Sonst:
   P_SLM/dauer/x | n | f   Einsteigen, Fracht, Tanken, gerechnet aus SimLoads Handbuch-Raten mit dem gewählten Tempo
-                          (wirkt erst ab dem nächsten Start; gerechnet wird mit der Wahl, damit die Taste zeigt, was sie
-                          bringt): je Tür 12 Pax/min (Türen = Punkte mit Treppe im aktiven Ort des Profils, mindestens 1),
+                          (gerechnet wird mit der Wahl, auch solange der Neustart von SimLoad noch aussteht): je Tür 12 Pax/min (Türen = Punkte mit Treppe im aktiven Ort des Profils, mindestens 1),
                           je Band 180 kg/min, Tanken 45 s + 1134 kg/min; jeweils geteilt durch X, N, F. Ohne Flugdaten,
                           ohne Band (nur Container-Lader: Containerzahl unbekannt) oder ohne Profil: -1;
                           0 = unter einer halben Minute (Anzeige „<1“).
@@ -63,6 +74,8 @@ import re
 import threading
 import time
 import urllib.request
+
+from XPPython3 import xp
 
 from . import kern
 
@@ -84,6 +97,15 @@ TEMPO = {"x": "custom_x", "n": "custom_n", "f": "custom_f", "e": "custom_event_d
 NAMEN = {"x": "Passagiere X", "n": "Fracht N", "f": "Treibstoff F", "e": "Ereignisdauer"}
 GPU_DRAN = {"gpu.wait_apu", "gpu.wait_off"}
 SCHRITT = {"pax": "x", "cargo": "n", "fuel": "f"}         # SimLoad-Schritt-ID → Taste
+
+SLM_SIGNATUR = "rackhamsim.simloadmanager"                # SimLoads Plugin-Signatur (Log: „Loaded: … (rackhamsim…)“)
+NEUSTART_RUHE_S = 2                                       # nach dem letzten Tastendruck so lange warten
+NEUSTART_AUS_S = 2                                        # SimLoad so lange ausgeschaltet lassen
+NEUSTART_WARTEN_S = 40                                    # höchstens so lange auf SimLoads Antwort danach warten
+ORT_BEFEHL = {"remote": "SimLoadManager/LocationRemote", "gate": "SimLoadManager/LocationGateNoJetway",
+              "jetway": "SimLoadManager/LocationJetway"}  # SimLoad-Standplatz (state.location) → Befehl
+HAND_FELDER = ("manual_pax", "manual_cargo", "manual_fuel", "manual_fltnum", "manual_orig", "manual_dest",
+               "manual_std", "manual_sta", "manual_max_pax")
 
 
 # ------------------------------------------------------------------------------------------- simload_settings.txt
@@ -235,7 +257,8 @@ class Steuerung:
     def __init__(self):
         self.d = {n: kern.Wert("P_SLM/" + n) for n in (
             "bereit", "simbrief/laeuft", "keile/liegen", "treppen/ist_1", "treppen/ist_2", "treppen/ist_zufall",
-            "tempo/anzeige", "tempo/x", "tempo/n", "tempo/f", "tempo/ereignis", "paxvar/anzeige", "gpu/angeschlossen")}
+            "tempo/anzeige", "tempo/x", "tempo/n", "tempo/f", "tempo/ereignis", "paxvar/anzeige", "gpu/angeschlossen",
+            "neustart")}
         for n in ("dauer/x", "dauer/n", "dauer/f", "dauer/gesamt"):
             self.d[n] = kern.Wert("P_SLM/" + n, int, -1)
             self.d[n + "_text"] = kern.Text("P_SLM/" + n + "_text", "–")
@@ -247,6 +270,8 @@ class Steuerung:
         self.naechste_abfrage = 0.0
         self.sofort_bis, self.sofort_ab, self.sofort_gesendet = None, 0.0, 0
         self.simbrief_laeuft = False
+        self.neustart = None                                    # laufender SimLoad-Neustart (dict) oder None
+        self.generation = 0                                     # zählt Neustarts; ältere Zustandsantworten zählen nicht
         self.v = Verbindung(int(_zahl(einstellungen().get("web_port"), 8074)))
         random.seed()
         self._sitzung_beginnen()
@@ -259,12 +284,17 @@ class Steuerung:
         B("P_SLM/treppen_1", "SimLoad: Treppen-Variante 1 Treppe", lambda: self.treppen("1"))
         B("P_SLM/treppen_2", "SimLoad: Treppen-Variante 2 Treppen", lambda: self.treppen("2"))
         B("P_SLM/treppen_zufall", "SimLoad: Treppen-Variante Zufall (70 % 2 Treppen)", lambda: self.treppen("zufall"))
-        B("P_SLM/tempo_weiter", "SimLoad: Tempo X, N, F gemeinsam 1/2/4/8 (ab nächstem Start)", self.tempo_weiter)
-        B("P_SLM/tempo_x_weiter", "SimLoad: Tempo Passagiere X 1/2/4/8 (ab nächstem Start)", lambda: self.tempo_faktor("x"))
-        B("P_SLM/tempo_n_weiter", "SimLoad: Tempo Fracht N 1/2/4/8 (ab nächstem Start)", lambda: self.tempo_faktor("n"))
-        B("P_SLM/tempo_f_weiter", "SimLoad: Tempo Treibstoff F 1/2/4/8 (ab nächstem Start)", lambda: self.tempo_faktor("f"))
-        B("P_SLM/ereignis_weiter", "SimLoad: Ereignisdauer 100/50/25/10 % (ab nächstem Start)", lambda: self.tempo_faktor("e"))
-        B("P_SLM/paxvar_umschalten", "SimLoad: Passagier-Schwankung an/aus (ab nächstem Start)", self.paxvar_umschalten)
+        B("P_SLM/tempo_weiter", "SimLoad: Tempo X, N, F gemeinsam 1/2/4/8 (SimLoad startet kurz neu)", self.tempo_weiter)
+        B("P_SLM/tempo_x_weiter", "SimLoad: Tempo Passagiere X 1/2/4/8 (SimLoad startet kurz neu)",
+          lambda: self.tempo_faktor("x"))
+        B("P_SLM/tempo_n_weiter", "SimLoad: Tempo Fracht N 1/2/4/8 (SimLoad startet kurz neu)",
+          lambda: self.tempo_faktor("n"))
+        B("P_SLM/tempo_f_weiter", "SimLoad: Tempo Treibstoff F 1/2/4/8 (SimLoad startet kurz neu)",
+          lambda: self.tempo_faktor("f"))
+        B("P_SLM/ereignis_weiter", "SimLoad: Ereignisdauer 100/50/25/10 % (SimLoad startet kurz neu)",
+          lambda: self.tempo_faktor("e"))
+        B("P_SLM/paxvar_umschalten", "SimLoad: Passagier-Schwankung an/aus (SimLoad startet kurz neu)",
+          self.paxvar_umschalten)
 
     # ---------------------------------------------------------------- gemerkte Wahl
 
@@ -307,6 +337,10 @@ class Steuerung:
         """Beim Plugin-Start (X-Plane-Start, vor dem ersten Flugzeug): Wahl eintragen und festhalten, mit welchen Werten
         SimLoad in dieser Sitzung arbeitet."""
         self.wunsch_eintragen()
+        self._geladen_festhalten()
+
+    def _geladen_festhalten(self):
+        """Merkt, mit welchen Werten SimLoad gerade arbeitet: die der Datei zum Zeitpunkt seines (Neu-)Starts."""
         w = einstellungen()
         t = self.tempo_von(w)
         self.geladen = {k: t[k] for k in TEMPO}
@@ -326,25 +360,41 @@ class Steuerung:
         p = self.m.get("paxvar") or w.get("pax_variability_enabled") or "true"
         self.d["paxvar/anzeige"].wert = (1 if p == "true" else 0) + (2 if p != self.geladen["paxvar"] else 0)
 
+    def gesperrt(self):
+        """Grund, warum Tempo und Passagier-Schwankung gerade nicht geändert werden, oder None."""
+        if self.neustart and self.neustart["phase"] != "ruhe":
+            return "SimLoad startet gerade neu – gleich noch einmal drücken"
+        if self.zustand and self.zustand.get("ops_running"):
+            return "Abfertigung läuft – erst abbrechen (Reset), dann wählen"
+        return None
+
     def tempo_setzen(self, werte):
+        grund = self.gesperrt()
+        if grund:
+            return kern.meldung(f"Tempo nicht geändert: {grund}", K)
         for k, v in werte.items():
             self.m[k] = _zahl_text(v)
         kern.merken()
         self.wunsch_eintragen()
         self.anzeige_tempo_paxvar()
         teile = [f"{NAMEN[k]} {_zahl_text(werte[k])}" for k in ("x", "n", "f", "e") if k in werte]
-        kern.meldung(f"Tempo {', '.join(teile)} eingetragen (gilt ab dem nächsten X-Plane-Start)", K)
+        kern.meldung(f"Tempo {', '.join(teile)} eingetragen (SimLoad startet gleich kurz neu)", K)
         self.dauer_rechnen()
+        self.neustart_vormerken()
 
     @staticmethod
     def naechster(liste, v):
         return liste[(liste.index(v) + 1) % len(liste)] if v in liste else liste[0]
 
     def tempo_faktor(self, k):
+        if self.gesperrt():                                     # nicht weiterschalten, nur melden
+            return self.tempo_setzen({})
         t = self.tempo_wunsch(einstellungen())
         self.tempo_setzen({k: self.naechster(EREIGNIS if k == "e" else FAKTOREN, t[k])})
 
     def tempo_weiter(self):
+        if self.gesperrt():
+            return self.tempo_setzen({})
         t = self.tempo_wunsch(einstellungen())
         gleich = t["n"] == t["x"] and t["f"] == t["x"]
         v = self.naechster(FAKTOREN, t["x"]) if gleich else FAKTOREN[0]
@@ -358,12 +408,88 @@ class Steuerung:
         return (self.m.get("paxvar") or einstellungen().get("pax_variability_enabled") or "true") == "true"
 
     def paxvar_umschalten(self):
+        grund = self.gesperrt()
+        if grund:
+            return kern.meldung(f"Passagier-Schwankung nicht geändert: {grund}", K)
         self.m["paxvar"] = "false" if self.paxvar() else "true"
         kern.merken()
         self.wunsch_eintragen()
         self.anzeige_tempo_paxvar()
         kern.meldung(f"Passagier-Schwankung {'an' if self.m['paxvar'] == 'true' else 'aus'} eingetragen "
-                     "(gilt ab dem nächsten X-Plane-Start)", K)
+                     "(SimLoad startet gleich kurz neu)", K)
+        self.neustart_vormerken()
+
+    # ---------------------------------------------------------------- SimLoad neu starten (Tempo, Passagier-Schwankung)
+
+    def neustart_vormerken(self):
+        """Neustart NEUSTART_RUHE_S nach dem letzten Tastendruck; weitere Drücke schieben ihn hinaus."""
+        if not self.zustand:                                    # SimLoad antwortet nicht: Wahl gilt ab nächstem Start
+            return kern.meldung("SimLoad antwortet nicht – Wahl gilt ab dem nächsten Start", K)
+        self.neustart = {"phase": "ruhe", "ab": time.monotonic() + NEUSTART_RUHE_S}
+
+    def _neustart_takt(self, jetzt):
+        """Schritte des Neustarts im Hauptfaden: ruhe → aus (SimLoad aus) → warten (SimLoad an, auf Zustand warten)."""
+        n = self.neustart
+        if jetzt < n["ab"] and n["phase"] != "warten":
+            return
+        pid = xp.findPluginBySignature(SLM_SIGNATUR)
+        if n["phase"] == "ruhe":
+            z = self.zustand or {}
+            if z.get("ops_running") or pid < 0:
+                self.neustart = None
+                return kern.meldung("SimLoad nicht neu gestartet (Abfertigung läuft oder SimLoad fehlt) – Wahl gilt "
+                                    "ab dem nächsten Start", K)
+            st = z.get("settings") or {}
+            n["vorher"] = {"mode": z.get("mode"), "location": z.get("location"), "own_stairs": z.get("own_stairs"),
+                           "has_data": z.get("has_data"), "quelle": st.get("data_source"),
+                           "hand": {k: st[k] for k in HAND_FELDER if k in st}}
+            kern.meldung("SimLoad wird für die neue Wahl kurz neu gestartet", K)
+            self.d["neustart"].wert = 1
+            xp.disablePlugin(pid)
+            n["phase"], n["ab"] = "aus", jetzt + NEUSTART_AUS_S
+        elif n["phase"] == "aus":
+            self.wunsch_eintragen()                             # falls SimLoad beim Ausschalten die Datei schrieb
+            self.generation += 1
+            self.zustand, self.stand, self.mess_start = None, None, None
+            self.erster = True                                  # Treppen-/Fracht-Variante wie nach dem Flugzeugladen
+            xp.enablePlugin(pid)
+            n["phase"], n["ab"] = "warten", jetzt + NEUSTART_WARTEN_S
+        elif self.zustand:                                      # SimLoad antwortet wieder
+            self.neustart = None
+            self.d["neustart"].wert = 0
+            self._geladen_festhalten()
+            self.anzeige_tempo_paxvar()
+            self._wiederherstellen(n["vorher"])
+        elif jetzt > n["ab"]:
+            self.neustart = None
+            self.d["neustart"].wert = 0
+            kern.meldung("SimLoad antwortet nach dem Neustart nicht", K)
+
+    def _wiederherstellen(self, vorher):
+        """Standplatz, eigene Treppe und Flugdaten wie vor dem Neustart."""
+        z = self.zustand
+        ort = vorher.get("location")
+        if ort in ORT_BEFEHL and z.get("location") != ort:
+            kern.kommando(ORT_BEFEHL[ort])
+        if vorher.get("own_stairs") is not None and bool(z.get("own_stairs")) != bool(vorher["own_stairs"]):
+            kern.kommando("SimLoadManager/ToggleOwnStairs")
+        daten = "keine Flugdaten"
+        if vorher.get("has_data"):
+            if vorher.get("quelle") == "simbrief":
+                kern.kommando("SimLoadManager/ImportSimbrief")
+                daten = "SimBrief neu geladen"
+            else:
+                for k, w in vorher["hand"].items():
+                    self.v.aktion("set", {"key": k, "value": w})
+                    self.v.warte(0.3)
+                self.v.aktion("load_manual")
+                daten = "Flugdaten von Hand neu geladen"
+        if vorher.get("mode") and z.get("mode") != vorher["mode"]:
+            kern.meldung(f"Achtung: SimLoad steht nach dem Neustart auf „{z.get('mode')}“ statt „{vorher['mode']}“", K)
+        self.stand = None
+        t = self.geladen
+        kern.meldung(f"SimLoad neu gestartet: Tempo {_zahl_text(t['x'])}-{_zahl_text(t['n'])}-{_zahl_text(t['f'])}, "
+                     f"Ereignisse {int(t['e'] * 100 + 0.5)} %, {daten}", K)
 
     # ---------------------------------------------------------------- Varianten
 
@@ -664,9 +790,11 @@ class Steuerung:
                 self.d["bereit"].wert = int(antwort is not None)
             if danach:
                 danach(antwort)
+        jetzt = time.monotonic()
+        if self.neustart:                                       # läuft auch, während Anfragen offen sind
+            self._neustart_takt(jetzt)
         if self.v.offen:                                        # eine Sache zur Zeit, wie bisher
             return
-        jetzt = time.monotonic()
         if self.sofort_bis and self.zustand:
             if self.zustand.get("can_force_load") and jetzt >= self.sofort_ab:
                 return self._sofort_senden()
@@ -677,7 +805,8 @@ class Steuerung:
         if jetzt >= self.naechste_abfrage:
             self.naechste_abfrage = jetzt + (1 if self.sofort_bis else ABFRAGE_S)
             pfad = "/api/state" + (f"?v={self.stand}" if self.stand is not None else "")
-            self.v.senden("GET", pfad, danach=lambda r: r is not None and self.zustand_neu(r))
+            g = self.generation                                 # Antwort von vor einem Neustart verwerfen
+            self.v.senden("GET", pfad, danach=lambda r: r is not None and g == self.generation and self.zustand_neu(r))
 
     def ende(self):
         self.wunsch_eintragen()

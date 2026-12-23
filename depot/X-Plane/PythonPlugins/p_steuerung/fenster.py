@@ -131,7 +131,12 @@ class Fenster:
         if v.get("file"):
             imgui.text_colored(f"{T('Profile', 'Profil')}: {v['file']}", *LEISE)
 
-        self._ueberschrift(T("Speed (applies from the next X-Plane start)", "Tempo (gilt ab dem nächsten X-Plane-Start)"))
+        self._ueberschrift(T("Speed (SimLoad restarts briefly to apply it)", "Tempo (SimLoad startet dafür kurz neu)"))
+        if d["neustart"].wert == 1:
+            imgui.text_colored(T("SimLoad is restarting …", "SimLoad startet neu …"), *WARNUNG)
+        elif (s.zustand or {}).get("ops_running"):
+            imgui.text_colored(T("Ground operation running: abort it first (Reset), then choose.",
+                                 "Abfertigung läuft: erst abbrechen (Reset), dann wählen."), *WARNUNG)
         t = s.tempo_wunsch(slm.einstellungen())
         for k, titel in (("x", T("Passengers X", "Passagiere X")), ("n", T("Cargo N", "Fracht N")),
                          ("f", T("Fuel F", "Treibstoff F"))):
