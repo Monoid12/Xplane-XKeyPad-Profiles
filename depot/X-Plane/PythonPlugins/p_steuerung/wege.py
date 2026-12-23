@@ -21,6 +21,9 @@ Dieser Baustein ersetzt den weiten Teil der Wege durch Wege aus dem Wegenetz der
       liegt (gibt es dort keinen Knoten, weil die Straßenstücke lang sind: der erste Knoten jenseits davon).
     * Anschluss: an einen Straßenknoten oder an die nächste Stelle einer Straße, höchstens ANSCHLUSS_MAX_M vom
       ersten bzw. letzten Punkt im Nahbereich.
+    * Grenze: SimLoad nimmt keine Wege, die zu weit vom Flugzeug wegführen. Der Straßenweg wird deshalb dort
+      abgeschnitten, wo er den Kreis GRENZE_NASE_M um die Nase bzw. GRENZE_MITTE_M um die Flugzeugmitte verlässt:
+      Das Fahrzeug erscheint bzw. verschwindet an dieser Stelle auf der Straße (aus Richtung Depot bzw. Fernpunkt).
     * Schleifen: SimLoad fährt zwischen den Punkten Dubins-Bögen; Weg mit Schleife (Nachbau der Editor-Rechnung,
       schleifen()) → Straßenpunkt entfernen oder anderen Anschluss nehmen (VERSUCHE).
     * Ersatz: Findet ein Fahrzeug keinen schleifenfreien Weg, behält nur dieses Fahrzeug seine Wege aus dem Profil.
@@ -57,6 +60,9 @@ ABSEITS_FAKTOR = 3.0         # Meter neben der Straße zählen bei der Wahl des 
 SPUR_M = 2.0                 # Abstand rechts der Mittellinie auf Straßen mit Gegenverkehr
 GLAETTEN_M = 1.0             # Knicke unter diesem Abstand zur Geraden entfallen (Douglas-Peucker)
 ABSTAND_MIN_M = 12.0         # Wegpunkte auf der Straße mindestens so weit auseinander (sonst Schleifen in SimLoad)
+GRENZE_NASE_M = 130.0        # SimLoad verwirft Wege zu weit vom Flugzeug („placement.issue.bounds“, Grenze nicht
+GRENZE_MITTE_M = 140.0       # dokumentiert; EDDH 23.12.: 136 m ab Nase/149 m ab Mitte gingen, 191/188 m nicht):
+                             # jeder Punkt höchstens so weit von der Nase bzw. der Flugzeugmitte
 PLATZ_MAX_M = 8000.0         # Flughafen-Bezugspunkt höchstens so weit vom Flugzeug
 
 # SimLoad-Fahrzeugtyp → Depottypen der apt.dat (erster passender Typ zählt nicht mehr als die anderen)
@@ -149,6 +155,38 @@ def _rechts_versetzen(pts, gegenverkehr, spur):
         oz = sum(t[1] for t in teile) / len(teile)
         aus.append((x + ox, z + oz))
     return aus
+
+
+def _innen(p, mitte, rand=2.0):
+    """Punkt innerhalb der SimLoad-Grenze (mit rand Metern Abstand, damit Runden und Glätten nicht hinausschieben)."""
+    return math.hypot(p[0], p[1]) <= GRENZE_NASE_M - rand and math.dist(p, mitte) <= GRENZE_MITTE_M - rand
+
+
+def _abschneiden(pts, mitte, vorne):
+    """Schneidet eine Punktfolge an der Grenze (_innen) ab. vorne=True: der Anfang liegt außen (Anfahrt), sonst
+    das Ende (Abfahrt). Der Schnittpunkt wird durch Halbieren der Strecke gefunden. Liegt alles innen: unverändert."""
+    folge = list(pts) if vorne else list(reversed(pts))
+    i = 0
+    while i < len(folge) and not _innen(folge[i], mitte):
+        i += 1
+    if i == 0:
+        return list(pts)
+    if i >= len(folge):
+        return None
+    a, b = folge[i - 1], folge[i]                    # a außen, b innen
+    lo, hi = 0.0, 1.0
+    for _ in range(30):
+        m = (lo + hi) / 2
+        q = (a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m)
+        if _innen(q, mitte):
+            hi = m
+        else:
+            lo = m
+    q = (a[0] + (b[0] - a[0]) * hi, a[1] + (b[1] - a[1]) * hi)
+    folge = [q] + folge[i:]
+    if len(folge) >= 2 and math.dist(folge[0], folge[1]) < 3.0:
+        folge = folge[1:] if len(folge) > 2 else folge
+    return folge if vorne else list(reversed(folge))
 
 
 class Rahmen:
@@ -629,6 +667,9 @@ class Strassen:
             pts = _rechts_versetzen(pts, beide, SPUR_M)
             if depot:
                 pts = pts + [depot]
+        pts = _abschneiden(pts, self.mitte, anfahrt)
+        if not pts:
+            return None
         pts = _ausduennen(_glaetten(pts, GLAETTEN_M), ABSTAND_MIN_M)
         k_an = kette[-1] if anfahrt else kette[0]
         k_an = ("@", round(self.p[k_an][0], 1), round(self.p[k_an][1], 1)) if str(k_an).startswith("@") else k_an
