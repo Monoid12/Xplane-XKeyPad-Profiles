@@ -1,0 +1,31 @@
+{
+ "name": "FlyJSim Q4XP",
+ "icao": [
+  "DH8D"
+ ],
+ "praefix": "P_DH8D/SLM/",
+ "titel": "Q400",
+ "tueren": {
+  "Haupt": {
+   "art": "umschalten",
+   "modus": "mitte",
+   "befehl": "FJS/Q4XP/Animation/Toggle_Main_Cabin_Door",
+   "stellung": "FJS/Q4XP/Manips/CabinMainDoor_Anim",
+   "index": 0
+  },
+  "Service": {
+   "art": "umschalten",
+   "modus": "mitte",
+   "befehl": "FJS/Q4XP/Animation/Toggle_Fwd_Right_Cabin_Door",
+   "stellung": "FJS/Q4XP/Manips/CabinDoors_Anim",
+   "index": 0
+  },
+  "Fracht": {
+   "art": "umschalten",
+   "modus": "mitte",
+   "befehl": "FJS/Q4XP/Animation/Toggle_Main_Cargo_Door",
+   "stellung": "FJS/Q4XP/Manips/CargoDoor_Anim",
+   "index": 0
+  }
+ }
+}

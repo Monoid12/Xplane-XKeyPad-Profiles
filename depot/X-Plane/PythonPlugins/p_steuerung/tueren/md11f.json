@@ -1,0 +1,42 @@
+{
+ "name": "Rotate MD-11F",
+ "icao": [
+  "MD11"
+ ],
+ "pfad_enthaelt": "MD-11F",
+ "praefix": "P_MD11F/SLM/",
+ "titel": "MD-11F",
+ "tueren": {
+  "L1": {
+   "art": "setzen",
+   "dataref": "Rotate/aircraft/controls/fwd_l_ckt_door_ctrl",
+   "auf": 1,
+   "zu": -1
+  },
+  "Hauptdeck": {
+   "art": "setzen",
+   "dataref": "Rotate/aircraft/controls/main_cargo_door_ctrl",
+   "auf": 1,
+   "zu": -1
+  },
+  "Fracht_vorn": {
+   "art": "setzen",
+   "dataref": "Rotate/aircraft/controls/fwd_r_cargo_door_ctrl",
+   "auf": 1,
+   "zu": -1
+  },
+  "Fracht_mitte": {
+   "art": "setzen",
+   "dataref": "Rotate/aircraft/controls/ctr_r_cargo_door_ctrl",
+   "auf": 1,
+   "zu": -1
+  },
+  "Bulk": {
+   "art": "setzen",
+   "dataref": "Rotate/aircraft/controls/aft_l_cargo_door_ctrl",
+   "auf": 1,
+   "zu": -1
+  }
+ },
+ "hinweis": "Rotate-Schalter: -1 zu, 0 Halt, 1 auf."
+}

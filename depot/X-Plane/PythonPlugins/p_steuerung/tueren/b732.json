@@ -1,0 +1,59 @@
+{
+ "name": "FlyJSim 737-200",
+ "icao": [
+  "B732"
+ ],
+ "dataref_vorhanden": "FJS/732/DoorSta/Door1",
+ "praefix": "P_B732/SLM/",
+ "titel": "737-200",
+ "tueren": {
+  "L1": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "FJS/732/Doors/Door1",
+   "stellung": "FJS/732/DoorSta/Door1"
+  },
+  "R1": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "FJS/732/Doors/Door2",
+   "stellung": "FJS/732/DoorSta/Door2"
+  },
+  "R2": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "FJS/732/Doors/Door3",
+   "stellung": "FJS/732/DoorSta/Door3"
+  },
+  "L2": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "FJS/732/Doors/AftAirStair",
+   "stellung": "P_B732/SLM/L2_stellung"
+  },
+  "Fracht_vorn": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "FJS/732/Doors/CarFor",
+   "stellung": "FJS/732/DoorSta/CargoDoorFor"
+  },
+  "Fracht_hinten": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "FJS/732/Doors/CarAft",
+   "stellung": "FJS/732/DoorSta/CargoDoorAft"
+  }
+ },
+ "winkel_stellung": {
+  "name": "P_B732/SLM/L2_stellung",
+  "winkel": "FJS/732/DoorSta/AftStairAngle",
+  "zu": 137,
+  "offen": 68
+ },
+ "catering_tuer": {
+  "tuer": "R2",
+  "vor_ankunft": 4,
+  "nach_catering": 8
+ },
+ "gpu_an": "FJS/732/Elec/GndPowerAvailable"
+}

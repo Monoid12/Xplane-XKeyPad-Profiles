@@ -1,0 +1,185 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-23T06:18:28Z",
+  "modified": "2026-12-23T06:18:28Z",
+  "slm_version": "6.3.0",
+  "notes": "B350 — Airfoillabs King Air 350: nur Tankwagen (bau_klein.py)"
+ },
+ "aircraft": {
+  "acf_file": "KA350.acf",
+  "icao": "B350",
+  "author": "Airfoillabs",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": 1.18
+  }
+ },
+ "points": [
+  {
+   "id": "FUEL",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "x": 5.0,
+   "z": 4.72
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-rb350",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 13.1,
+      "z": 4.7,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 13.1,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 13.1,
+        "z": 29.2
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-gb350",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 13.1,
+      "z": 4.7,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 13.1,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 13.1,
+        "z": 29.2
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-jb350",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 13.1,
+      "z": 4.7,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 13.1,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 13.1,
+        "z": 29.2
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "gate": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "jetway": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  }
+ }
+}

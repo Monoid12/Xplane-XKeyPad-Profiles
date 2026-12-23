@@ -1,0 +1,26 @@
+{
+ "name": "DWSim ATR 72-600",
+ "icao": [
+  "AT76"
+ ],
+ "praefix": "P_ATR72/SLM/",
+ "titel": "ATR 72",
+ "tueren": {
+  "Pax": {
+   "art": "umschalten",
+   "modus": "mitte",
+   "befehl": "DWSim/ATR_Series/commands/misc/cabin/doors/passenger/door/toggle",
+   "stellung": "DWSim/ATR_Series/datarefs/misc/cabin/doors/passenger/door"
+  },
+  "Service": {
+   "art": "umschalten",
+   "modus": "mitte",
+   "befehl": "DWSim/ATR_Series/commands/misc/cabin/doors/catering/door/toggle",
+   "stellung": "DWSim/ATR_Series/datarefs/misc/cabin/doors/catering/door"
+  },
+  "Fracht": {
+   "art": "atr_fracht"
+  }
+ },
+ "hinweis": "Frachttor: Öffner gehalten bis Endlage (2,0 offen, 1,0 zu), vorher entriegeln und Bedienklappe öffnen, nach dem Schließen verriegeln und Klappe schließen; höchstens 20 s."
+}

@@ -1,0 +1,185 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-23T06:18:28Z",
+  "modified": "2026-12-23T06:18:28Z",
+  "slm_version": "6.3.0",
+  "notes": "BE35 — Thranda V35B Bonanza: nur Tankwagen (bau_klein.py)"
+ },
+ "aircraft": {
+  "acf_file": "Thranda_V35.acf",
+  "icao": "BE35",
+  "author": "Thranda Design",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": -8.348
+  }
+ },
+ "points": [
+  {
+   "id": "FUEL",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "x": 5.01,
+   "z": 2.57
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-rbe35",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.3,
+      "z": 2.6,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": 22.9
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-gbe35",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.3,
+      "z": 2.6,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": 22.9
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-jbe35",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.3,
+      "z": 2.6,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": 22.9
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "gate": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "jetway": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  }
+ }
+}

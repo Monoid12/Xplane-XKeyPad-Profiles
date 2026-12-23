@@ -1,0 +1,2736 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-22T12:22:33Z",
+  "modified": "2026-12-22T12:22:33Z",
+  "slm_version": "6.2.3",
+  "notes": "Aus Vorlage B742F - Felis (XPlane-Settings, an den Punkten der .acf ausgerichtet)."
+ },
+ "aircraft": {
+  "acf_file": "FPS_B748-F.acf",
+  "icao": "B748",
+  "author": "Ricardo Bolognini, Javier Cortes, George Garrido",
+  "geometry_hash": "AB10321D",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": -1.0
+  }
+ },
+ "points": [
+  {
+   "id": "L1",
+   "src": "acf",
+   "acf_key": "_board_1",
+   "kind": "door",
+   "label": "Door L1",
+   "tag": "L1",
+   "at": {
+    "x": -3.1699198838712004,
+    "z": 9.6012
+   },
+   "door": {
+    "open_cmd": "P_B748F/SLM/L1_auf",
+    "close_cmd": "P_B748F/SLM/L1_zu",
+    "state_dref": "P_B748F/SLM/L1_stellung",
+    "state_open_min": 0.98
+   }
+  },
+  {
+   "id": "CFWD",
+   "src": "acf",
+   "acf_key": "_bagg_1",
+   "kind": "cargo",
+   "label": "Fwd hold",
+   "tag": "CFWD",
+   "at": {
+    "x": 0.0,
+    "z": 3.3528000000000002
+   },
+   "override": {
+    "x": 2.4,
+    "z": 13.6
+   },
+   "door": {
+    "open_cmd": "P_B748F/SLM/Fracht_vorn_auf",
+    "close_cmd": "P_B748F/SLM/Fracht_vorn_zu",
+    "state_dref": "P_B748F/SLM/Fracht_vorn_stellung",
+    "state_open_min": 0.98
+   }
+  },
+  {
+   "id": "CAFT",
+   "src": "acf",
+   "acf_key": "_bagg_2",
+   "kind": "cargo",
+   "label": "Aft hold",
+   "tag": "CAFT",
+   "at": {
+    "x": 2.1336,
+    "z": 13.5940795348752
+   },
+   "override": {
+    "x": 1.9,
+    "z": 51.0
+   },
+   "door": {
+    "open_cmd": "P_B748F/SLM/Fracht_hinten_auf",
+    "close_cmd": "P_B748F/SLM/Fracht_hinten_zu",
+    "state_dref": "P_B748F/SLM/Fracht_hinten_stellung",
+    "state_open_min": 0.98
+   }
+  },
+  {
+   "id": "CB3",
+   "src": "acf",
+   "acf_key": "_bagg_3",
+   "kind": "cargo",
+   "label": "Hold 3",
+   "tag": "CB3",
+   "at": {
+    "x": 2.1336,
+    "z": 51.054
+   },
+   "override": {
+    "x": 2.0,
+    "z": 54.6
+   },
+   "door": {
+    "open_cmd": "P_B748F/SLM/Bulk_auf",
+    "close_cmd": "P_B748F/SLM/Bulk_zu",
+    "state_dref": "P_B748F/SLM/Bulk_stellung",
+    "state_open_min": 0.98
+   }
+  },
+  {
+   "id": "FUEL",
+   "src": "acf",
+   "acf_key": "_fuel_1",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "at": {
+    "x": 24.384,
+    "z": 46.6344
+   }
+  },
+  {
+   "id": "GPU",
+   "src": "acf",
+   "acf_key": "_ground_pwr",
+   "kind": "svc",
+   "label": "Ground power",
+   "tag": "GPU",
+   "at": {
+    "x": 3.9624,
+    "z": 3.3528000000000002
+   }
+  },
+  {
+   "id": "NLG",
+   "src": "acf",
+   "acf_key": "_gear/0",
+   "kind": "svc",
+   "label": "Nose gear",
+   "tag": "NLG",
+   "at": {
+    "x": 0.0,
+    "z": 8.165592279196801
+   }
+  },
+  {
+   "id": "MDN",
+   "src": "profile",
+   "kind": "cargo",
+   "label": "Nose cargo door",
+   "tag": "MDN",
+   "x": 0.0,
+   "z": 5.026,
+   "door": {
+    "open_cmd": "P_B748F/SLM/Bug_auf",
+    "close_cmd": "P_B748F/SLM/Bug_zu",
+    "state_dref": "P_B748F/SLM/Bug_stellung",
+    "state_open_min": 0.98
+   }
+  },
+  {
+   "id": "MDS",
+   "src": "profile",
+   "kind": "cargo",
+   "label": "Side cargo door",
+   "tag": "MDS",
+   "x": -3.2,
+   "z": 48.6,
+   "door": {
+    "open_cmd": "P_B748F/SLM/Seite_auf",
+    "close_cmd": "P_B748F/SLM/Seite_zu",
+    "state_dref": "P_B748F/SLM/Seite_stellung",
+    "state_open_min": 0.98
+   }
+  },
+  {
+   "id": "FUEL2",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel left",
+   "tag": "FUL2",
+   "x": -24.384,
+   "z": 46.634
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-d488c8",
+     "type": "stairs",
+     "point": "L1",
+     "pos": {
+      "x": -7.34,
+      "z": 9.62,
+      "h": 90
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -19,
+        "z": -30.0,
+        "hdg": 180
+       },
+       {
+        "x": -19,
+        "z": 1.12,
+        "hdg": 180
+       },
+       {
+        "x": -11.5,
+        "z": 9.62,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -19.5,
+        "z": 9.62,
+        "hdg": 90
+       },
+       {
+        "x": -12,
+        "z": 1.62,
+        "hdg": 0
+       },
+       {
+        "x": -12,
+        "z": -30.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 5.3
+    },
+    {
+     "uid": "v-9f5e4e",
+     "type": "loader",
+     "point": "MDN",
+     "pos": {
+      "x": 0.0,
+      "z": -0.77,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 0,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 110
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 0,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 15
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     },
+     "lift_m": 5.65
+    },
+    {
+     "uid": "v-463dcb",
+     "type": "uld",
+     "point": "MDN",
+     "pos": {
+      "x": -5.5,
+      "z": -6.0,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -5.5,
+        "z": -40.0,
+        "hdg": 180,
+        "stop_s": 230
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -19.5,
+        "z": -6.0,
+        "hdg": 0
+       },
+       {
+        "x": -19.5,
+        "z": -40.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "max_carts": 4
+    },
+    {
+     "uid": "v-3da973",
+     "type": "loader",
+     "point": "MDS",
+     "pos": {
+      "x": -8.1,
+      "z": 48.6,
+      "h": 90
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -21.8,
+        "z": 112.0,
+        "hdg": 0,
+        "stop_s": 30
+       },
+       {
+        "x": -21.8,
+        "z": 58.1,
+        "hdg": 0
+       },
+       {
+        "x": -12.3,
+        "z": 48.6,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -17,
+        "z": 48.6,
+        "hdg": 90,
+        "stop_s": 22
+       },
+       {
+        "x": -8,
+        "z": 57.6,
+        "hdg": 180
+       },
+       {
+        "x": -8,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 5.3
+    },
+    {
+     "uid": "v-19a7ab",
+     "type": "uld",
+     "point": "MDS",
+     "pos": {
+      "x": -16.5,
+      "z": 52.7,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 120
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "max_carts": 4
+    },
+    {
+     "uid": "v-dc0425",
+     "type": "loader",
+     "point": "CFWD",
+     "pos": {
+      "x": 6.1,
+      "z": 12.4,
+      "h": 270
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 19.9,
+        "z": -30.0,
+        "hdg": 180
+       },
+       {
+        "x": 19.9,
+        "z": 2.9,
+        "hdg": 180
+       },
+       {
+        "x": 10.4,
+        "z": 12.4,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 21,
+        "z": 12.4,
+        "hdg": 270,
+        "stop_s": 15
+       },
+       {
+        "x": 11.5,
+        "z": 2.9,
+        "hdg": 0
+       },
+       {
+        "x": 11.5,
+        "z": -30.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3.2
+    },
+    {
+     "uid": "v-586050",
+     "type": "uld",
+     "point": "CFWD",
+     "pos": {
+      "x": 12.5,
+      "z": 16.5,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 12.5,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 120
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": 30,
+        "hdg": 180
+       },
+       {
+        "x": 17,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-8e303f",
+     "type": "loader",
+     "point": "CAFT",
+     "pos": {
+      "x": 6.1,
+      "z": 49.7,
+      "h": 270
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 19.9,
+        "z": 112.0,
+        "hdg": 0
+       },
+       {
+        "x": 19.9,
+        "z": 59.2,
+        "hdg": 0
+       },
+       {
+        "x": 10.4,
+        "z": 49.7,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": 49.7,
+        "hdg": 270,
+        "stop_s": 22
+       },
+       {
+        "x": 8,
+        "z": 58.7,
+        "hdg": 180
+       },
+       {
+        "x": 8,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3.3
+    },
+    {
+     "uid": "v-da6bd8",
+     "type": "uld",
+     "point": "CAFT",
+     "pos": {
+      "x": 12.5,
+      "z": 57.0,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 90
+       },
+       {
+        "x": 17,
+        "z": 40,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 12.5,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-29bedc",
+     "type": "gpu",
+     "point": "GPU",
+     "pos": {
+      "x": 7.9,
+      "z": 5.2,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 7.9,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 7.9,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-b225a5",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 26.1,
+      "z": 45.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-69ad20",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -26.1,
+      "z": 45.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-gpu2re",
+     "type": "gpu",
+     "point": "GPU",
+     "pos": {
+      "x": -8.5,
+      "z": 5.2,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -8.5,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -8.5,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-2c2c0a",
+     "type": "stairs",
+     "point": "L1",
+     "pos": {
+      "x": -7.34,
+      "z": 9.62,
+      "h": 90
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -19,
+        "z": -30.0,
+        "hdg": 180
+       },
+       {
+        "x": -19,
+        "z": 1.12,
+        "hdg": 180
+       },
+       {
+        "x": -11.5,
+        "z": 9.62,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -19.5,
+        "z": 9.62,
+        "hdg": 90
+       },
+       {
+        "x": -12,
+        "z": 1.62,
+        "hdg": 0
+       },
+       {
+        "x": -12,
+        "z": -30.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 5.3
+    },
+    {
+     "uid": "v-49cdb5",
+     "type": "loader",
+     "point": "MDN",
+     "pos": {
+      "x": 0.0,
+      "z": -0.77,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 0,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 110
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 0,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 15
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     },
+     "lift_m": 5.65
+    },
+    {
+     "uid": "v-8bb79b",
+     "type": "uld",
+     "point": "MDN",
+     "pos": {
+      "x": -5.5,
+      "z": -6.0,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -5.5,
+        "z": -40.0,
+        "hdg": 180,
+        "stop_s": 230
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -19.5,
+        "z": -6.0,
+        "hdg": 0
+       },
+       {
+        "x": -19.5,
+        "z": -40.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "max_carts": 4
+    },
+    {
+     "uid": "v-d3b881",
+     "type": "loader",
+     "point": "MDS",
+     "pos": {
+      "x": -8.1,
+      "z": 48.6,
+      "h": 90
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -21.8,
+        "z": 112.0,
+        "hdg": 0,
+        "stop_s": 30
+       },
+       {
+        "x": -21.8,
+        "z": 58.1,
+        "hdg": 0
+       },
+       {
+        "x": -12.3,
+        "z": 48.6,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -17,
+        "z": 48.6,
+        "hdg": 90,
+        "stop_s": 22
+       },
+       {
+        "x": -8,
+        "z": 57.6,
+        "hdg": 180
+       },
+       {
+        "x": -8,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 5.3
+    },
+    {
+     "uid": "v-9af179",
+     "type": "uld",
+     "point": "MDS",
+     "pos": {
+      "x": -16.5,
+      "z": 52.7,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 120
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "max_carts": 4
+    },
+    {
+     "uid": "v-9af773",
+     "type": "loader",
+     "point": "CFWD",
+     "pos": {
+      "x": 6.1,
+      "z": 12.4,
+      "h": 270
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 19.9,
+        "z": -30.0,
+        "hdg": 180
+       },
+       {
+        "x": 19.9,
+        "z": 2.9,
+        "hdg": 180
+       },
+       {
+        "x": 10.4,
+        "z": 12.4,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 21,
+        "z": 12.4,
+        "hdg": 270,
+        "stop_s": 15
+       },
+       {
+        "x": 11.5,
+        "z": 2.9,
+        "hdg": 0
+       },
+       {
+        "x": 11.5,
+        "z": -30.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3.2
+    },
+    {
+     "uid": "v-fc4fab",
+     "type": "uld",
+     "point": "CFWD",
+     "pos": {
+      "x": 12.5,
+      "z": 16.5,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 12.5,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 120
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": 30,
+        "hdg": 180
+       },
+       {
+        "x": 17,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-1dcf17",
+     "type": "loader",
+     "point": "CAFT",
+     "pos": {
+      "x": 6.1,
+      "z": 49.7,
+      "h": 270
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 19.9,
+        "z": 112.0,
+        "hdg": 0
+       },
+       {
+        "x": 19.9,
+        "z": 59.2,
+        "hdg": 0
+       },
+       {
+        "x": 10.4,
+        "z": 49.7,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": 49.7,
+        "hdg": 270,
+        "stop_s": 22
+       },
+       {
+        "x": 8,
+        "z": 58.7,
+        "hdg": 180
+       },
+       {
+        "x": 8,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3.3
+    },
+    {
+     "uid": "v-573baa",
+     "type": "uld",
+     "point": "CAFT",
+     "pos": {
+      "x": 12.5,
+      "z": 57.0,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 90
+       },
+       {
+        "x": 17,
+        "z": 40,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 12.5,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-8118ef",
+     "type": "gpu",
+     "point": "GPU",
+     "pos": {
+      "x": 7.9,
+      "z": 5.2,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 7.9,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 7.9,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-0f51c4",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 26.1,
+      "z": 45.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-b80e59",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -26.1,
+      "z": 45.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-gpu2ga",
+     "type": "gpu",
+     "point": "GPU",
+     "pos": {
+      "x": -8.5,
+      "z": 5.2,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -8.5,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -8.5,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-05210e",
+     "type": "stairs",
+     "point": "L1",
+     "pos": {
+      "x": -7.34,
+      "z": 9.62,
+      "h": 90
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -19,
+        "z": -30.0,
+        "hdg": 180
+       },
+       {
+        "x": -19,
+        "z": 1.12,
+        "hdg": 180
+       },
+       {
+        "x": -11.5,
+        "z": 9.62,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -19.5,
+        "z": 9.62,
+        "hdg": 90
+       },
+       {
+        "x": -12,
+        "z": 1.62,
+        "hdg": 0
+       },
+       {
+        "x": -12,
+        "z": -30.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 5.3
+    },
+    {
+     "uid": "v-ab3dd3",
+     "type": "loader",
+     "point": "MDN",
+     "pos": {
+      "x": 0.0,
+      "z": -0.77,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 0,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 110
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 0,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 15
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     },
+     "lift_m": 5.65
+    },
+    {
+     "uid": "v-9f4243",
+     "type": "uld",
+     "point": "MDN",
+     "pos": {
+      "x": -5.5,
+      "z": -6.0,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -5.5,
+        "z": -40.0,
+        "hdg": 180,
+        "stop_s": 230
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -19.5,
+        "z": -6.0,
+        "hdg": 0
+       },
+       {
+        "x": -19.5,
+        "z": -40.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "max_carts": 4
+    },
+    {
+     "uid": "v-70e343",
+     "type": "loader",
+     "point": "MDS",
+     "pos": {
+      "x": -8.1,
+      "z": 48.6,
+      "h": 90
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -21.8,
+        "z": 112.0,
+        "hdg": 0,
+        "stop_s": 30
+       },
+       {
+        "x": -21.8,
+        "z": 58.1,
+        "hdg": 0
+       },
+       {
+        "x": -12.3,
+        "z": 48.6,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -17,
+        "z": 48.6,
+        "hdg": 90,
+        "stop_s": 22
+       },
+       {
+        "x": -8,
+        "z": 57.6,
+        "hdg": 180
+       },
+       {
+        "x": -8,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 5.3
+    },
+    {
+     "uid": "v-fc7ddb",
+     "type": "uld",
+     "point": "MDS",
+     "pos": {
+      "x": -16.5,
+      "z": 52.7,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 120
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "max_carts": 4
+    },
+    {
+     "uid": "v-b6274f",
+     "type": "loader",
+     "point": "CFWD",
+     "pos": {
+      "x": 6.1,
+      "z": 12.4,
+      "h": 270
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 19.9,
+        "z": -30.0,
+        "hdg": 180
+       },
+       {
+        "x": 19.9,
+        "z": 2.9,
+        "hdg": 180
+       },
+       {
+        "x": 10.4,
+        "z": 12.4,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 21,
+        "z": 12.4,
+        "hdg": 270,
+        "stop_s": 15
+       },
+       {
+        "x": 11.5,
+        "z": 2.9,
+        "hdg": 0
+       },
+       {
+        "x": 11.5,
+        "z": -30.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3.2
+    },
+    {
+     "uid": "v-1246e3",
+     "type": "uld",
+     "point": "CFWD",
+     "pos": {
+      "x": 12.5,
+      "z": 16.5,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 12.5,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 120
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": 30,
+        "hdg": 180
+       },
+       {
+        "x": 17,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-291083",
+     "type": "loader",
+     "point": "CAFT",
+     "pos": {
+      "x": 6.1,
+      "z": 49.7,
+      "h": 270
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 19.9,
+        "z": 112.0,
+        "hdg": 0
+       },
+       {
+        "x": 19.9,
+        "z": 59.2,
+        "hdg": 0
+       },
+       {
+        "x": 10.4,
+        "z": 49.7,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": 49.7,
+        "hdg": 270,
+        "stop_s": 22
+       },
+       {
+        "x": 8,
+        "z": 58.7,
+        "hdg": 180
+       },
+       {
+        "x": 8,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3.3
+    },
+    {
+     "uid": "v-71b1ff",
+     "type": "uld",
+     "point": "CAFT",
+     "pos": {
+      "x": 12.5,
+      "z": 57.0,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 17,
+        "z": -30.0,
+        "hdg": 180,
+        "stop_s": 90
+       },
+       {
+        "x": 17,
+        "z": 40,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 12.5,
+        "z": 112.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-4bc2ab",
+     "type": "gpu",
+     "point": "GPU",
+     "pos": {
+      "x": 7.9,
+      "z": 5.2,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 7.9,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 7.9,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-4f46e9",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 26.1,
+      "z": 45.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-240a7b",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -26.1,
+      "z": 45.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -26.1,
+        "z": 112.0,
+        "hdg": 0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-gpu2je",
+     "type": "gpu",
+     "point": "GPU",
+     "pos": {
+      "x": -8.5,
+      "z": 5.2,
+      "h": 180
+     },
+     "hidden": false,
+     "phases": [
+      "arrival",
+      "boarding",
+      "deboarding",
+      "refuelling",
+      "cleaning",
+      "departure"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -8.5,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -8.5,
+        "z": -30.0,
+        "hdg": 180
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "staff": [
+    {
+     "h": 300,
+     "id": "s1",
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "type": "ramp",
+     "x": -6,
+     "z": -12
+    },
+    {
+     "h": 270,
+     "id": "s2",
+     "type": "supervisor",
+     "x": -14,
+     "z": 22
+    },
+    {
+     "h": 60,
+     "id": "s3",
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "type": "ramp",
+     "x": -13,
+     "z": 50
+    }
+   ],
+   "links": [
+    {
+     "id": "k-v-463dcb",
+     "from": "v-463dcb",
+     "to": "v-9f5e4e"
+    },
+    {
+     "id": "k-v-19a7ab",
+     "from": "v-19a7ab",
+     "to": "v-3da973"
+    },
+    {
+     "id": "k-v-586050",
+     "from": "v-586050",
+     "to": "v-dc0425"
+    },
+    {
+     "id": "k-v-da6bd8",
+     "from": "v-da6bd8",
+     "to": "v-8e303f"
+    }
+   ]
+  },
+  "gate": {
+   "flows": [],
+   "staff": [
+    {
+     "h": 300,
+     "id": "s1",
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "type": "ramp",
+     "x": -6,
+     "z": -12
+    },
+    {
+     "h": 270,
+     "id": "s2",
+     "type": "supervisor",
+     "x": -14,
+     "z": 22
+    },
+    {
+     "h": 60,
+     "id": "s3",
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "type": "ramp",
+     "x": -13,
+     "z": 50
+    }
+   ],
+   "links": [
+    {
+     "id": "k-v-8bb79b",
+     "from": "v-8bb79b",
+     "to": "v-49cdb5"
+    },
+    {
+     "id": "k-v-9af179",
+     "from": "v-9af179",
+     "to": "v-d3b881"
+    },
+    {
+     "id": "k-v-fc4fab",
+     "from": "v-fc4fab",
+     "to": "v-9af773"
+    },
+    {
+     "id": "k-v-573baa",
+     "from": "v-573baa",
+     "to": "v-1dcf17"
+    }
+   ]
+  },
+  "jetway": {
+   "flows": [],
+   "staff": [
+    {
+     "h": 300,
+     "id": "s1",
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "type": "ramp",
+     "x": -6,
+     "z": -12
+    },
+    {
+     "h": 270,
+     "id": "s2",
+     "type": "supervisor",
+     "x": -14,
+     "z": 22
+    },
+    {
+     "h": 60,
+     "id": "s3",
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "type": "ramp",
+     "x": -13,
+     "z": 50
+    }
+   ],
+   "links": [
+    {
+     "id": "k-v-9f4243",
+     "from": "v-9f4243",
+     "to": "v-ab3dd3"
+    },
+    {
+     "id": "k-v-fc7ddb",
+     "from": "v-fc7ddb",
+     "to": "v-70e343"
+    },
+    {
+     "id": "k-v-1246e3",
+     "from": "v-1246e3",
+     "to": "v-b6274f"
+    },
+    {
+     "id": "k-v-71b1ff",
+     "from": "v-71b1ff",
+     "to": "v-291083"
+    }
+   ]
+  }
+ }
+}

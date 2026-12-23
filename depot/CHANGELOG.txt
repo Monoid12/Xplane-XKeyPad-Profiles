@@ -1,6 +1,43 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.0 – 23.12.2026
+  - Alle Konfigurationen: Formeln enthielten Variablen, die ihr Ausdruck gar nicht verwendet; fehlt deren Dataref im
+    Flugzeug, meldet X-KeyPad beim Laden einen Fehler. Sie sind entfernt.
+  - ToLiss A330-900 V1.3: Die Fehlermeldungen beim Laden (AirbusFBW/HideBaroCapt, AirbusFBW/DistToDest,
+    AirbusFBW/ALTCapt – gibt es in V1.3 nicht) sind behoben.
+  - Cessna 152 (JF): PRIMER bewegt jetzt den Primer-Knopf im Cockpit (halten = herausgezogen).
+  - Neu: LevelUp 737-900 und 737-900ER (P_B739L, P_B739ERL): eigene Profile für XL und Plus, belegt wie die LevelUp
+    737-800; die 900ER hat auf der Seite DOORS zusätzlich MID EXIT L und R. X-Camera-Sichten 1–15 wie bei den
+    übrigen 737.
+  - Neu: Plugin P_Settings für XPPython3 (Menü Plugins › P_Settings, Einstellungsfenster mit den Reitern SimLoad,
+    SimLoad-Profile, Stream Deck, X-KeyPad und Skripte; Englisch oder Deutsch umschaltbar). Es bedient den SimLoad Manager über dessen Web-Schnittstelle,
+    stellt die Türbefehle für SimLoad bereit (ATR 72, 737-200, Zibo/LevelUp 737, 747-200F, 747-8F, C208, Dash 8-400,
+    MD-11, MD-11F) und meldet das geladene Flugzeug für den Profilwechsel. Es ersetzt P_SLM_Steuerung.lua,
+    P_B742F_SLM_Tueren.lua und P_MD11F_SLM_Tueren.lua; der Installer entfernt sie.
+  - Neu: SimLoad-Profile für alle Flugzeuge (SimLoad Manager 6.3.0): Fahrzeuge, Türen und Bänder je Flugzeug,
+    Treppen-Varianten, Frachter mit Hauptdeck-Loader; Kleinflugzeuge nur mit Tankwagen. Bei der Caravan gilt das
+    Fracht- oder Passagierprofil je nach geladener Ausführung.
+  - Alle Profile – SimLoad-Seite: 13 neue Tasten: SIMBRIEF+BAGS (SimBrief mit Gepäck als Fracht), Placement Editor,
+    INSTANT LOAD, CHOCKS, Treppen 1 / 2 / Zufall, Pax var, Tempo sowie Tempo je Teil X (Passagiere), N (Fracht) und
+    F (Treibstoff) mit der gerechneten Dauer in Minuten, dazu die Ereignisdauer. Tempo und Pax var gelten ab dem
+    nächsten X-Plane-Start.
+  - Alle Profile – automatischer Profilwechsel: XL und Stream Deck + wechseln beim Laden eines Flugzeugs selbst auf
+    dessen Profil (Stream-Deck-Plugin „P_Profile Profilwechsel“). Die Tasten ZURÜCK, TYP und VOR (Kreis der Flugzeuge)
+    entfallen. Neue obere Reihe der Startseite: SIMLOAD · PUSHBACK · XPILOT · Nearby ATC · Messages · frei · STUMM ·
+    TAUB.
+  - FPS 747-8 und 747-8F – Stream Deck+: Drücken von SPEED schaltet SPD INTV wie der Knopf im Cockpit; SPEED und
+    VERT SPD bleiben leer, solange das Fenster am MCP leer ist.
+  - ToLiss – Audio-Panel (ACP): Einige Einträge nannten den Index im Dataref-Namen (AirbusFBW/ACP1KnobPush[…]);
+    X-KeyPad erwartet ihn getrennt. Behoben.
+  - ToLiss A330-900: eingerichtet für den Ordner der Version 1.3 (ToLissA339_V1p3).
+  - Neuer Installer für macOS und Windows: ein Programm mit dunklem Fenster in vier Schritten (Start, Auswahl,
+    Prüfen, Installieren). Er behält selbst geänderte Dateien und Profile (die neue Fassung liegt daneben als
+    „.p_neu“), sichert alles vor dem Ersetzen nach Dokumente/P_Profile_Sicherungen, arbeitet nur im gewählten
+    X-Plane-Ordner, räumt Reste älterer Versionen weg und deinstalliert sauber mit Rückgabe der Originale. Eigene
+    Stream-Deck-Profile fasst er nie an. Deinstallieren und Wiederherstellen stehen auf seiner Startseite; die
+    Skripte Installieren_macOS.command, Wiederherstellen_macOS.command und Wiederherstellen_Windows.bat entfallen.
+
 Version 4.3 – 22.12.2026
   - Neu: FlightFactor A350 XWB (P_A350): eigenes Profil für XL und Plus, im Vor/Zurück-Kreis zwischen A340-600 und
     MD-11. Seiten wie bei den ToLiss-Airbus, Tasten angeordnet wie im Cockpit; Overhead-Taster zeigen FAULT und OFF.

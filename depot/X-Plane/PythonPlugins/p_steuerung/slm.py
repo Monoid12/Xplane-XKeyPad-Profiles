@@ -1,0 +1,700 @@
+"""SimLoad Manager ohne SimLoad-Fenster bedienen (Nachfolger von P_SLM_Steuerung.lua, gleiche Befehle und Datarefs).
+
+Weg zu SimLoad: dessen Web-Schnittstelle (simload_settings.txt: web_port, sonst 8074), GET /api/state und
+POST /api/action {"name": …, "arg": …}. Die Verbindungen laufen nacheinander in einem Hintergrundfaden; die Antworten
+verarbeitet die Flugschleife im Hauptfaden (nur dort darf X-Plane angesprochen werden). Der Zustand wird alle 2 s mit
+?v=<Stand> gelesen; SimLoad schickt den ganzen Zustand nur, wenn er sich geändert hat.
+
+Befehle (X-KeyPad-Konfigurationen aller Flugzeuge nennen sie; ohne sie verwirft X-KeyPad die Konfiguration):
+  P_SLM/simbrief_gepaeck   SimBrief-Plan laden, Gepäck als Fracht: Fracht = Zuladung − Pax × 80 kg, damit das ZFW dem
+                           SimBrief-Plan entspricht. Ablauf: Plan holen, reset, set manual_pax/cargo/fuel/fltnum/orig/
+                           dest/std/sta, load_manual. Nicht während einer laufenden Abfertigung; nur SimBrief-Einheit kg.
+  P_SLM/sofort_beladen     sofort beladen (dev_force_load, braucht SimLoads Dev-Modus); startet die Abfertigung vorher,
+                           falls sie noch nicht läuft. Ein Druck genügt: SimLoad beendet mit dem ersten dev_force_load
+                           oft nur das Briefing; bietet es danach erneut an, wird nachgesendet (höchstens 3-mal).
+  P_SLM/keile              Keile legen/entfernen (toggle_chocks; nur, wenn in SimLoad „Keile von Hand“ an ist)
+  P_SLM/treppen_1|_2|_zufall   Treppen-Variante: Grundprofil, „… — 2 Treppen“, Zufall (70 % „2 Treppen“ je neuem Flug)
+  P_SLM/tempo_weiter       X, N und F gemeinsam 1 → 2 → 4 → 8 → 1
+  P_SLM/tempo_x_weiter | tempo_n_weiter | tempo_f_weiter   Tempo Passagiere X, Fracht N, Treibstoff F einzeln
+  P_SLM/ereignis_weiter    Dauer der Zufallsereignisse 100 % → 50 % → 25 % → 10 % → 100 %
+  P_SLM/paxvar_umschalten  Passagier-Schwankung (pax_variability_enabled) an/aus
+
+Treppen- und Fracht-Variante: Gegenstück nach der Namensregel (Endung „ — 2 Treppen“ bzw. „ — Fracht“). Gewählt wird
+nur, wenn SimLoad das Gegenstück für dieses Flugzeug anbietet (vehicles.profiles) und das Profil nicht gesperrt ist
+(vehicles.locked, während der Abfertigung). Fracht-Variante ohne Taste: Hat das Flugzeug einen Schalter für seine
+Frachtausführung (FRACHT_SCHALTER, z. B. Thranda-Caravan thranda/Cargo = 1 bei Cargomaster-Lackierungen wie FedEx),
+gilt das Profil „… — Fracht“, sonst das ohne Endung; geprüft beim Start, bei jedem neuen Flug und bei jeder Abfrage.
+
+Tempo (SimLoad 6.3.0): Zeitstufe „custom“ mit custom_x, custom_n, custom_f (1–8) und custom_event_duration_factor
+(0,1–1). Tempo und Passagier-Schwankung nimmt SimLoad über die Web-Schnittstelle nicht an („action refused from
+network“) und liest beides nur aus Output/preferences/simload_settings.txt. Die Wahl wird deshalb in diese Datei
+geschrieben und gilt ab dem nächsten X-Plane-Start; weil SimLoad die Datei selbst neu schreibt, trägt das Plugin die
+Wahl beim Start und beim Beenden erneut ein.
+
+Eigene Datarefs (Int) für die Anzeige am Stream Deck:
+  P_SLM/bereit, P_SLM/simbrief/laeuft, P_SLM/keile/liegen, P_SLM/treppen/ist_1|ist_2|ist_zufall,
+  P_SLM/tempo/x|n|f (Faktor; + 100 = gilt erst ab nächstem Start), P_SLM/tempo/ereignis (Prozent; + 1000 = erst ab
+  nächstem Start), P_SLM/tempo/anzeige (X, N, F gleich: 0 = 1, 1 = 2, 2 = 4, 3 = 8; + 4 = erst ab nächstem Start;
+  8 = ungleich oder anderer Wert), P_SLM/paxvar/anzeige (0 aus, 1 an; + 2 = erst ab nächstem Start),
+  P_SLM/gpu/angeschlossen (SimLoads GPU steht angeschlossen am Flugzeug: Schritt „Ground Power“ meldet gpu.wait_apu
+  oder gpu.wait_off).
+
+Dauer in Minuten (Int, -1 = unbekannt) für die Tempotasten. Läuft eine Abfertigung, gelten SimLoads eigene Schätzungen
+wie im SimLoad-Fenster: je Schritt „Estimated: N minutes“ (Schritte pax, cargo, fuel; erledigt = „fertig“) und
+„Total Estimated“ (total_eta, auf volle Minuten aufgerundet, Text „~N min“). Sonst:
+  P_SLM/dauer/x | n | f   Einsteigen, Fracht, Tanken, gerechnet aus SimLoads Handbuch-Raten mit dem gewählten Tempo
+                          (wirkt erst ab dem nächsten Start; gerechnet wird mit der Wahl, damit die Taste zeigt, was sie
+                          bringt): je Tür 12 Pax/min (Türen = Punkte mit Treppe im aktiven Ort des Profils, mindestens 1),
+                          je Band 180 kg/min, Tanken 45 s + 1134 kg/min; jeweils geteilt durch X, N, F. Ohne Flugdaten,
+                          ohne Band (nur Container-Lader: Containerzahl unbekannt) oder ohne Profil: -1;
+                          0 = unter einer halben Minute (Anzeige „<1“).
+  P_SLM/dauer/<x|n|f|gesamt>_text   dieselben Werte als Text für die Tastenzeile („7 min“, „<1 min“, „–“)
+  P_SLM/dauer/gesamt      gemessene Dauer der letzten Abfertigung (Start bis „Beladung fertig“, can_view_loadsheet)
+                          mit diesem Tempo und Flugzeug; gemerkt im Abschnitt „slm“ → „dauer“; ohne Messung -1.
+
+Gemerkt wird die Wahl im Abschnitt „slm“ von P_Steuerung.json (beim ersten Start aus P_SLM_Steuerung.txt übernommen).
+"""
+import json
+import math
+import os
+import queue
+import random
+import re
+import threading
+import time
+import urllib.request
+
+from . import kern
+
+K = "P_SLM"
+SLM_EINST = os.path.join(kern.PREF, "simload_settings.txt")
+ALT_MERKEN = os.path.join(kern.PREF, "P_SLM_Steuerung.txt")
+ZWEI = " — 2 Treppen"
+FRACHT = " — Fracht"
+FRACHT_SCHALTER = ("thranda/Cargo",)          # Int, 1 = Frachtausführung geladen; der erste vorhandene zählt
+PAX_KG = 80
+ZUFALL_ZWEI = 0.7
+ABFRAGE_S = 2
+SOFORT_MAX = 3
+
+FAKTOREN = (1, 2, 4, 8)
+EREIGNIS = (1.0, 0.5, 0.25, 0.1)
+PRESETS = {"realistic": (1, 1.0), "fast": (2, 0.5), "veryfast": (4, 0.25)}
+TEMPO = {"x": "custom_x", "n": "custom_n", "f": "custom_f", "e": "custom_event_duration_factor"}
+NAMEN = {"x": "Passagiere X", "n": "Fracht N", "f": "Treibstoff F", "e": "Ereignisdauer"}
+GPU_DRAN = {"gpu.wait_apu", "gpu.wait_off"}
+SCHRITT = {"pax": "x", "cargo": "n", "fuel": "f"}         # SimLoad-Schritt-ID → Taste
+
+
+# ------------------------------------------------------------------------------------------- simload_settings.txt
+
+def _lesen(pfad):
+    try:
+        with open(pfad, encoding="utf-8", errors="replace") as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def einstellungen():
+    """schlüssel=wert-Zeilen vor dem ersten [Abschnitt] von simload_settings.txt."""
+    w = {}
+    for zeile in (_lesen(SLM_EINST) or "").splitlines():
+        if zeile.startswith("["):
+            break
+        m = re.match(r"^\s*([^=]*?)\s*=\s*(.*?)\s*$", zeile)
+        if m:
+            w[m.group(1)] = m.group(2)
+    return w
+
+
+def slm_eintragen(neu):
+    """Ersetzt bzw. ergänzt Schlüssel vor dem ersten [Abschnitt]; schreibt nur bei einer Änderung (über Zwischendatei)."""
+    text = _lesen(SLM_EINST)
+    if text is None:
+        kern.meldung("simload_settings.txt nicht gefunden", K)
+        return False
+    offen, zeilen, vorne, geaendert = dict(neu), [], True, False
+    for zeile in text.split("\n"):
+        z = zeile.rstrip("\r")
+        if z.startswith("[") and vorne:
+            vorne = False
+            for k, v in offen.items():
+                zeilen.append(f"{k}={v}")
+                geaendert = True
+            offen = {}
+        m = re.match(r"^\s*([^=]*?)\s*=\s*(.*?)\s*$", z) if vorne else None
+        if m and m.group(1) in offen:
+            k = m.group(1)
+            if m.group(2) != offen[k]:
+                geaendert = True
+            z = f"{k}={offen.pop(k)}"
+        zeilen.append(z)
+    for k, v in offen.items():
+        zeilen.append(f"{k}={v}")
+        geaendert = True
+    while zeilen and zeilen[-1] == "":
+        zeilen.pop()
+    if not geaendert:
+        return True
+    tmp = SLM_EINST + ".p_slm"
+    try:
+        with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(zeilen) + "\n")
+        os.replace(tmp, SLM_EINST)
+    except OSError as e:
+        kern.meldung(f"simload_settings.txt nicht geschrieben ({e})", K)
+        return False
+    return True
+
+
+def _zahl_text(v):
+    return str(int(v)) if float(v) == int(v) else str(v)
+
+
+def _zahl(text, sonst=None):
+    try:
+        return float(text)
+    except (TypeError, ValueError):
+        return sonst
+
+
+def minuten_text(v):
+    """Text für die Tasten: -1 = unbekannt „–“, 0 = unter einer halben Minute „<1 min“, sonst „7 min“."""
+    if v < 0:
+        return "–"
+    return "<1 min" if v == 0 else f"{v} min"
+
+
+# ------------------------------------------------------------------------------------------- Verbindung zu SimLoad
+
+class Verbindung:
+    """Ein Hintergrundfaden arbeitet die Aufträge nacheinander ab; fertige Antworten holt abholen() im Hauptfaden."""
+
+    def __init__(self, port):
+        self.basis = f"http://127.0.0.1:{port}"
+        self.auftraege, self.fertig = queue.Queue(), queue.Queue()
+        self.offen = 0                                        # Aufträge, deren Antwort noch nicht abgeholt ist
+        self.laeuft = True
+        threading.Thread(target=self._faden, name="P_SLM", daemon=True).start()
+
+    def _faden(self):
+        while self.laeuft:
+            try:
+                a = self.auftraege.get(timeout=0.5)
+            except queue.Empty:
+                continue
+            art, ziel, body, danach = a
+            antwort = None
+            try:
+                if art == "warte":
+                    time.sleep(ziel)
+                    antwort = ""
+                else:
+                    daten = body.encode("utf-8") if body is not None else None
+                    url = ziel if ziel.startswith("http") else self.basis + ziel
+                    req = urllib.request.Request(url, data=daten, method=art)
+                    if daten is not None:
+                        req.add_header("Content-Type", "application/json")
+                    with urllib.request.urlopen(req, timeout=3 if not ziel.startswith("http") else 20) as r:
+                        antwort = r.read().decode("utf-8", errors="replace")
+            except Exception:
+                antwort = None
+            self.fertig.put((art, ziel, antwort, danach))
+
+    def senden(self, art, ziel, body=None, danach=None):
+        self.offen += 1
+        self.auftraege.put((art, ziel, body, danach))
+
+    def aktion(self, name, arg=None, danach=None):
+        b = {"name": name}
+        if arg is not None:
+            b["arg"] = arg
+        self.senden("POST", "/api/action", json.dumps(b, ensure_ascii=False), danach)
+
+    def warte(self, s):
+        self.senden("warte", s)
+
+    def abholen(self):
+        """Liste (art, ziel, antwort, danach) der fertigen Aufträge; antwort None = SimLoad nicht erreicht."""
+        aus = []
+        while True:
+            try:
+                aus.append(self.fertig.get_nowait())
+            except queue.Empty:
+                return aus
+            self.offen -= 1
+
+    def ende(self):
+        self.laeuft = False
+
+
+# ------------------------------------------------------------------------------------------- Steuerung
+
+class Steuerung:
+    def __init__(self):
+        self.d = {n: kern.Wert("P_SLM/" + n) for n in (
+            "bereit", "simbrief/laeuft", "keile/liegen", "treppen/ist_1", "treppen/ist_2", "treppen/ist_zufall",
+            "tempo/anzeige", "tempo/x", "tempo/n", "tempo/f", "tempo/ereignis", "paxvar/anzeige", "gpu/angeschlossen")}
+        for n in ("dauer/x", "dauer/n", "dauer/f", "dauer/gesamt"):
+            self.d[n] = kern.Wert("P_SLM/" + n, int, -1)
+            self.d[n + "_text"] = kern.Text("P_SLM/" + n + "_text", "–")
+        self.mess_start, self.profil_cache = None, (None, None)
+        self.m = kern.abschnitt("slm")
+        self._alt_uebernehmen()
+        self.zustand, self.stand, self.flug_vorher, self.erster = None, None, None, True
+        self.fracht_vorher = None
+        self.naechste_abfrage = 0.0
+        self.sofort_bis, self.sofort_ab, self.sofort_gesendet = None, 0.0, 0
+        self.simbrief_laeuft = False
+        self.v = Verbindung(int(_zahl(einstellungen().get("web_port"), 8074)))
+        random.seed()
+        self._sitzung_beginnen()
+        self.treppen_anzeigen()
+        self.anzeige_tempo_paxvar()
+        B = kern.befehl
+        B("P_SLM/simbrief_gepaeck", "SimLoad: SimBrief-Plan laden, Gepäck als Fracht (ZFW wie SimBrief)", self.simbrief_gepaeck)
+        B("P_SLM/sofort_beladen", "SimLoad: sofort beladen (Dev-Modus)", self.sofort)
+        B("P_SLM/keile", "SimLoad: Keile legen/entfernen", self.keile)
+        B("P_SLM/treppen_1", "SimLoad: Treppen-Variante 1 Treppe", lambda: self.treppen("1"))
+        B("P_SLM/treppen_2", "SimLoad: Treppen-Variante 2 Treppen", lambda: self.treppen("2"))
+        B("P_SLM/treppen_zufall", "SimLoad: Treppen-Variante Zufall (70 % 2 Treppen)", lambda: self.treppen("zufall"))
+        B("P_SLM/tempo_weiter", "SimLoad: Tempo X, N, F gemeinsam 1/2/4/8 (ab nächstem Start)", self.tempo_weiter)
+        B("P_SLM/tempo_x_weiter", "SimLoad: Tempo Passagiere X 1/2/4/8 (ab nächstem Start)", lambda: self.tempo_faktor("x"))
+        B("P_SLM/tempo_n_weiter", "SimLoad: Tempo Fracht N 1/2/4/8 (ab nächstem Start)", lambda: self.tempo_faktor("n"))
+        B("P_SLM/tempo_f_weiter", "SimLoad: Tempo Treibstoff F 1/2/4/8 (ab nächstem Start)", lambda: self.tempo_faktor("f"))
+        B("P_SLM/ereignis_weiter", "SimLoad: Ereignisdauer 100/50/25/10 % (ab nächstem Start)", lambda: self.tempo_faktor("e"))
+        B("P_SLM/paxvar_umschalten", "SimLoad: Passagier-Schwankung an/aus (ab nächstem Start)", self.paxvar_umschalten)
+
+    # ---------------------------------------------------------------- gemerkte Wahl
+
+    def _alt_uebernehmen(self):
+        """Einmalig die Wahl aus P_SLM_Steuerung.txt (Lua-Fassung) übernehmen."""
+        if self.m.get("uebernommen") or not os.path.exists(ALT_MERKEN):
+            return
+        for zeile in (_lesen(ALT_MERKEN) or "").splitlines():
+            m = re.match(r"^\s*([^=]*?)\s*=\s*(.*?)\s*$", zeile)
+            if m and m.group(1) in ("treppen", "x", "n", "f", "e", "paxvar"):
+                self.m.setdefault(m.group(1), m.group(2))
+        self.m["uebernommen"] = True
+        kern.merken()
+
+    def tempo_von(self, w):
+        p = PRESETS.get(w.get("timing_preset", ""))
+        if p:
+            return {"x": p[0], "n": p[0], "f": p[0], "e": p[1]}
+        return {k: _zahl(w.get(s), 0.7 if k == "e" else 1) for k, s in TEMPO.items()}
+
+    def tempo_wunsch(self, w):
+        t = self.tempo_von(w)
+        for k in TEMPO:
+            t[k] = _zahl(self.m.get(k), t[k])
+        return t
+
+    def wunsch_eintragen(self):
+        neu = {}
+        if any(k in self.m for k in TEMPO):
+            t = self.tempo_wunsch(einstellungen())
+            neu["timing_preset"] = "custom"
+            for k, s in TEMPO.items():
+                neu[s] = _zahl_text(t[k])
+        if self.m.get("paxvar") in ("true", "false"):
+            neu["pax_variability_enabled"] = self.m["paxvar"]
+        if neu:
+            slm_eintragen(neu)
+
+    def _sitzung_beginnen(self):
+        """Beim Plugin-Start (X-Plane-Start, vor dem ersten Flugzeug): Wahl eintragen und festhalten, mit welchen Werten
+        SimLoad in dieser Sitzung arbeitet."""
+        self.wunsch_eintragen()
+        w = einstellungen()
+        t = self.tempo_von(w)
+        self.geladen = {k: t[k] for k in TEMPO}
+        self.geladen["paxvar"] = w.get("pax_variability_enabled", "")
+
+    def anzeige_tempo_paxvar(self):
+        w = einstellungen()
+        t = self.tempo_wunsch(w)
+        offen = {k: abs(t[k] - self.geladen[k]) > 1e-6 for k in TEMPO}
+        for k in ("x", "n", "f"):
+            self.d["tempo/" + k].wert = int(math.floor(t[k] + 0.5)) + (100 if offen[k] else 0)
+        self.d["tempo/ereignis"].wert = int(math.floor(t["e"] * 100 + 0.5)) + (1000 if offen["e"] else 0)
+        if t["x"] in FAKTOREN and t["n"] == t["x"] and t["f"] == t["x"]:
+            self.d["tempo/anzeige"].wert = FAKTOREN.index(t["x"]) + (4 if (offen["x"] or offen["n"] or offen["f"]) else 0)
+        else:
+            self.d["tempo/anzeige"].wert = 8
+        p = self.m.get("paxvar") or w.get("pax_variability_enabled") or "true"
+        self.d["paxvar/anzeige"].wert = (1 if p == "true" else 0) + (2 if p != self.geladen["paxvar"] else 0)
+
+    def tempo_setzen(self, werte):
+        for k, v in werte.items():
+            self.m[k] = _zahl_text(v)
+        kern.merken()
+        self.wunsch_eintragen()
+        self.anzeige_tempo_paxvar()
+        teile = [f"{NAMEN[k]} {_zahl_text(werte[k])}" for k in ("x", "n", "f", "e") if k in werte]
+        kern.meldung(f"Tempo {', '.join(teile)} eingetragen (gilt ab dem nächsten X-Plane-Start)", K)
+        self.dauer_rechnen()
+
+    @staticmethod
+    def naechster(liste, v):
+        return liste[(liste.index(v) + 1) % len(liste)] if v in liste else liste[0]
+
+    def tempo_faktor(self, k):
+        t = self.tempo_wunsch(einstellungen())
+        self.tempo_setzen({k: self.naechster(EREIGNIS if k == "e" else FAKTOREN, t[k])})
+
+    def tempo_weiter(self):
+        t = self.tempo_wunsch(einstellungen())
+        gleich = t["n"] == t["x"] and t["f"] == t["x"]
+        v = self.naechster(FAKTOREN, t["x"]) if gleich else FAKTOREN[0]
+        self.tempo_setzen({"x": v, "n": v, "f": v})
+
+    def tempo_wahl(self, werte):
+        """Für das Einstellungsfenster: Faktoren direkt setzen (dict mit x/n/f/e)."""
+        self.tempo_setzen(werte)
+
+    def paxvar(self):
+        return (self.m.get("paxvar") or einstellungen().get("pax_variability_enabled") or "true") == "true"
+
+    def paxvar_umschalten(self):
+        self.m["paxvar"] = "false" if self.paxvar() else "true"
+        kern.merken()
+        self.wunsch_eintragen()
+        self.anzeige_tempo_paxvar()
+        kern.meldung(f"Passagier-Schwankung {'an' if self.m['paxvar'] == 'true' else 'aus'} eingetragen "
+                     "(gilt ab dem nächsten X-Plane-Start)", K)
+
+    # ---------------------------------------------------------------- Varianten
+
+    def _variante(self, endung, soll, grund, art):
+        """Wechselt zwischen Profil und Gegenstück mit endung; soll = True: Gegenstück mit Endung."""
+        v = (self.zustand or {}).get("vehicles") or {}
+        datei = v.get("file") or ""
+        if not datei:
+            return
+        basis = datei[:-len(".slmprofile")] if datei.endswith(".slmprofile") else datei
+        ist = basis.endswith(endung)
+        if ist == soll:
+            return
+        ziel = (basis[:-len(endung)] if ist else basis + endung) + ".slmprofile"
+        if ziel not in [p.get("file") for p in v.get("profiles") or []]:
+            if soll and art == "Treppen":
+                kern.meldung(f"Treppen-Variante „{ziel}“ gibt es für dieses Flugzeug nicht – Profil bleibt", K)
+            return
+        if v.get("locked"):
+            kern.meldung(f"Profil gesperrt (Abfertigung läuft) – {art}-Variante nicht gewechselt", K)
+            return
+        self.v.aktion("select_vehicle_profile", ziel)
+        self.stand = None
+        kern.meldung(f"{art}-Variante ({grund}): {ziel}", K)
+
+    def treppen_wahl(self):
+        return self.m.get("treppen", "zufall")
+
+    def treppen_anzeigen(self):
+        m = self.treppen_wahl()
+        self.d["treppen/ist_1"].wert = int(m == "1")
+        self.d["treppen/ist_2"].wert = int(m == "2")
+        self.d["treppen/ist_zufall"].wert = int(m == "zufall")
+
+    def treppen_anwenden(self, grund):
+        m = self.treppen_wahl()
+        if m == "1":
+            self._variante(ZWEI, False, grund, "Treppen")
+        elif m == "2":
+            self._variante(ZWEI, True, grund, "Treppen")
+        elif grund == "neuer Flug":
+            self._variante(ZWEI, random.random() < ZUFALL_ZWEI, "Zufall", "Treppen")
+
+    def treppen(self, m):
+        self.m["treppen"] = m
+        kern.merken()
+        self.treppen_anzeigen()
+        if m == "zufall":
+            kern.meldung("Treppen-Variante Zufall (beim nächsten Flug)", K)
+        else:
+            self.treppen_anwenden("Taste")
+
+    def fracht_soll(self):
+        for name in FRACHT_SCHALTER:
+            w = kern.lies(name)
+            if w is not None:
+                return int(w) == 1
+        return None
+
+    def fracht_waehlen(self, grund):
+        soll = self.fracht_soll()
+        self.fracht_vorher = soll
+        if soll is not None:
+            self._variante(FRACHT, soll, grund, "Fracht" if soll else "Passagier")
+
+    # ---------------------------------------------------------------- Zustand
+
+    @staticmethod
+    def flug_kennung(s):
+        if not s or not s.get("has_data"):
+            return None
+        f = s.get("flight") or {}
+        return "|".join(str(f.get(k)) for k in ("callsign", "orig", "dest", "pax_total", "cargo_total", "fuel_total"))
+
+    @staticmethod
+    def gpu_angeschlossen(s):
+        for st in s.get("steps") or []:
+            if isinstance(st, dict) and (st.get("name_tr") or {}).get("key") == "step.gpu":
+                for b in st.get("blocks") or []:
+                    for t in b.get("tr") or []:
+                        if t.get("key") in GPU_DRAN:
+                            return True
+        return False
+
+    def zustand_neu(self, rumpf):
+        try:
+            r = json.loads(rumpf)
+        except (TypeError, ValueError):
+            return
+        if not isinstance(r, dict):
+            return
+        self.stand = r.get("v", self.stand)
+        if not isinstance(r.get("state"), dict):                # unverändert; nur der Fracht-Schalter kann gewechselt haben
+            if self.zustand and self.fracht_soll() != self.fracht_vorher:
+                self.fracht_waehlen("Schalter")
+            return
+        self.zustand = r["state"]
+        self.d["keile/liegen"].wert = int(bool(self.zustand.get("chocks_on")))
+        self.d["gpu/angeschlossen"].wert = int(self.gpu_angeschlossen(self.zustand))
+        k = self.flug_kennung(self.zustand)
+        if self.erster:                                         # schon geladener Flug: nicht würfeln, feste Wahl anwenden
+            self.erster = False
+            self.fracht_waehlen("Start")
+            self.treppen_anwenden("Start")
+        elif k and k != self.flug_vorher:
+            self.fracht_waehlen("neuer Flug")
+            self.treppen_anwenden("neuer Flug")
+        elif self.fracht_soll() != self.fracht_vorher:
+            self.fracht_waehlen("Schalter")
+        self.flug_vorher = k
+        self.dauer_messen()
+        self.dauer_rechnen()
+
+    def flugzeug_gewechselt(self):
+        """Nach dem Laden eines Flugzeugs: wie beim Start die feste Wahl anwenden."""
+        self.erster, self.stand, self.mess_start = True, None, None
+
+    # ---------------------------------------------------------------- Dauer
+
+    def _profil(self, datei):
+        """Profil als dict (zwischengespeichert, neu gelesen, wenn sich Name oder Änderungszeit ändert)."""
+        pfad = os.path.join(kern.SLM_ORDNER, "profiles", datei)
+        try:
+            stempel = (datei, os.path.getmtime(pfad))
+        except OSError:
+            return None
+        if self.profil_cache[0] != stempel:
+            try:
+                with open(pfad, encoding="utf-8") as f:
+                    self.profil_cache = (stempel, json.load(f))
+            except (OSError, ValueError):
+                self.profil_cache = (stempel, None)
+        return self.profil_cache[1]
+
+    def dauer_rechnen(self):
+        z = self.zustand or {}
+        f = z.get("flight") or {}
+        t = self.tempo_wunsch(einstellungen())
+        aus = {"x": -1, "n": -1, "f": -1}
+        v = z.get("vehicles") or {}
+        prof = self._profil(v.get("file") or "") if z.get("has_data") else None
+        cfg = ((prof or {}).get("configs") or {}).get(v.get("config") or z.get("location") or "") or {}
+        fz = cfg.get("vehicles") or []
+        if prof is not None:
+            tueren = max(1, len({x.get("point") for x in fz if x.get("type") in ("stairs", "own_stairs")}))
+            pax = f.get("pax_total") or 0
+            aus["x"] = round(pax / (12.0 * tueren * t["x"]))
+            baender = sum(1 for x in fz if x.get("type") in ("belt", "belt_manual"))
+            if baender:
+                aus["n"] = round((f.get("cargo_total") or 0) / (180.0 * baender * t["n"]))
+            sprit = max(0.0, (f.get("fuel_total") or 0) - ((z.get("topup") or {}).get("current") or 0))
+            aus["f"] = round(0.75 + sprit / (1134.0 * t["f"])) if sprit > 0 else 0
+        texte = {k: minuten_text(int(w)) for k, w in aus.items()}
+        # Laufende Abfertigung: SimLoads eigene Schätzung (wie im SimLoad-Fenster) statt der Rechnung
+        for st in z.get("steps") or []:
+            k = SCHRITT.get(st.get("id")) if isinstance(st, dict) else None
+            if not k:
+                continue
+            if st.get("status") == "done":
+                aus[k], texte[k] = 0, "fertig"
+                continue
+            for b in st.get("blocks") or []:
+                for tr in b.get("tr") or []:
+                    if tr.get("key") == "eta.minutes" and isinstance((tr.get("vars") or {}).get("min"), (int, float)):
+                        aus[k] = int(tr["vars"]["min"])
+                        texte[k] = minuten_text(aus[k])
+                    elif tr.get("key") == "eta.lt_minute":
+                        aus[k], texte[k] = 0, minuten_text(0)
+        eta = z.get("total_eta")
+        if z.get("ops_running") and isinstance(eta, (int, float)) and eta > 0:
+            aus["gesamt"] = int(math.ceil(eta / 60.0))
+            texte["gesamt"] = f"~{aus['gesamt']} min"
+        else:
+            gemessen = self.m.get("dauer", {}).get(self._dauer_schluessel())
+            aus["gesamt"] = gemessen if gemessen is not None else -1
+            texte["gesamt"] = minuten_text(int(aus["gesamt"]))
+        for k, w in aus.items():
+            self.d["dauer/" + k].wert = int(w)
+            self.d["dauer/" + k + "_text"].text = texte[k]
+
+    def _dauer_schluessel(self):
+        t = self.tempo_wunsch(einstellungen())
+        return f"{kern.flugzeug()[1]}|{_zahl_text(t['x'])}-{_zahl_text(t['n'])}-{_zahl_text(t['f'])}"
+
+    def dauer_messen(self):
+        """Start: Abfertigung läuft (ops_running); Ende: Ladeblatt verfügbar (can_view_loadsheet). Gemessen wird mit den
+        Werten, mit denen SimLoad in dieser Sitzung arbeitet (self.geladen), damit der Wert zur Tempostufe passt."""
+        z = self.zustand or {}
+        if z.get("ops_running") and not z.get("can_view_loadsheet") and self.mess_start is None:
+            self.mess_start = time.monotonic()
+        elif self.mess_start is not None and z.get("can_view_loadsheet"):
+            minuten = round((time.monotonic() - self.mess_start) / 60.0)
+            self.mess_start = None
+            g = self.geladen
+            schluessel = f"{kern.flugzeug()[1]}|{_zahl_text(g['x'])}-{_zahl_text(g['n'])}-{_zahl_text(g['f'])}"
+            self.m.setdefault("dauer", {})[schluessel] = minuten
+            kern.merken()
+            kern.meldung(f"Abfertigung in {minuten} min (Tempo {schluessel.split('|')[1]})", K)
+        elif not z.get("ops_running"):
+            self.mess_start = None
+
+    # ---------------------------------------------------------------- Tasten
+
+    def keile(self):
+        if not self.zustand:
+            return kern.meldung("SimLoad antwortet nicht", K)
+        if not self.zustand.get("manual_chocks"):
+            return kern.meldung("Keile von Hand ist in SimLoad aus (Einstellungen) – Taste ohne Wirkung", K)
+        self.v.aktion("toggle_chocks")
+        self.stand = None
+
+    def _sofort_senden(self):
+        self.v.aktion("dev_force_load")
+        self.sofort_gesendet += 1
+        self.sofort_ab = time.monotonic() + 2
+        self.stand = None
+        self.sofort_bis = time.monotonic() + 30 if self.sofort_gesendet < SOFORT_MAX else None
+        kern.meldung(f"sofort beladen ({self.sofort_gesendet})", K)
+
+    def sofort(self):
+        z = self.zustand
+        if not z:
+            return kern.meldung("SimLoad antwortet nicht", K)
+        if not z.get("dev_mode"):
+            return kern.meldung("Sofort beladen braucht SimLoads Dev-Modus", K)
+        self.sofort_gesendet = 0
+        if z.get("can_force_load"):
+            self._sofort_senden()
+        elif z.get("can_start"):
+            self.v.aktion("start_loading")
+            self.sofort_bis, self.sofort_ab = time.monotonic() + 30, time.monotonic() + 2
+            kern.meldung("Abfertigung gestartet, sofort beladen folgt", K)
+        else:
+            kern.meldung("gerade nichts zu laden", K)
+        self.stand = None
+
+    def simbrief_gepaeck(self):
+        if self.simbrief_laeuft:
+            return
+        if self.zustand and self.zustand.get("ops_running"):
+            return kern.meldung("Abfertigung läuft – SimBrief + Gepäck nicht geladen", K)
+        sid = einstellungen().get("simbrief_id")
+        if not sid:
+            return kern.meldung("keine SimBrief-ID in SimLoad eingetragen", K)
+        self.simbrief_laeuft = True
+        self.d["simbrief/laeuft"].wert = 1
+        self.v.senden("GET", "https://www.simbrief.com/api/xml.fetcher.php?userid=" + urllib.request.quote(sid),
+                      danach=self._simbrief_auswerten)
+
+    def _simbrief_auswerten(self, t):
+        self.simbrief_laeuft = False
+        if t is None:
+            self.d["simbrief/laeuft"].wert = 0
+            return kern.meldung("SimBrief antwortet nicht – nichts geladen", K)
+
+        def xml(abschnitt, feld):
+            teil = re.search(f"<{abschnitt}>(.*?)</{abschnitt}>", t, re.S) if abschnitt else None
+            teil = teil.group(1) if teil else (t if not abschnitt else "")
+            m = re.search(f"<{feld}>(.*?)</{feld}>", teil, re.S)
+            return m.group(1) if m else None
+
+        einheit = xml("params", "units")
+        pax = _zahl(xml("weights", "pax_count_actual"))
+        zuladung = _zahl(xml("weights", "payload"))
+        sprit = _zahl(xml("fuel", "plan_ramp"))
+        if einheit != "kgs" or pax is None or zuladung is None or sprit is None:
+            self.d["simbrief/laeuft"].wert = 0
+            return kern.meldung(f"SimBrief-Plan unbrauchbar (Einheit {einheit}, nur kg) – nichts geladen", K)
+
+        def uhr(feld):
+            s = _zahl(xml("times", feld))
+            return time.strftime("%H:%M", time.gmtime(s)) if s is not None else ""
+
+        pax = int(pax)
+        fracht = max(0, zuladung - pax * PAX_KG)
+        werte = [("manual_pax", pax), ("manual_cargo", fracht), ("manual_fuel", sprit),
+                 ("manual_fltnum", (xml("general", "icao_airline") or "") + (xml("general", "flight_number") or "")),
+                 ("manual_orig", xml("origin", "icao_code") or ""), ("manual_dest", xml("destination", "icao_code") or ""),
+                 ("manual_std", uhr("sched_out")), ("manual_sta", uhr("sched_in"))]
+        self.v.aktion("reset")
+        self.v.warte(4)
+        for k, w in werte:
+            self.v.aktion("set", {"key": k, "value": w})
+            self.v.warte(0.3)
+
+        def fertig(_a):
+            self.d["simbrief/laeuft"].wert = 0
+            self.stand = None
+            kern.meldung(f"SimBrief + Gepäck geladen: {pax} Pax, Fracht {fracht:.0f} kg (Zuladung {zuladung:.0f} − "
+                         f"{pax} × {PAX_KG}), Sprit {sprit:.0f} kg", K)
+        self.v.aktion("load_manual", danach=fertig)
+
+    # ---------------------------------------------------------------- Takt (Flugschleife, Hauptfaden)
+
+    def takt(self):
+        for art, ziel, antwort, danach in self.v.abholen():
+            if art != "warte" and not ziel.startswith("http"):
+                self.d["bereit"].wert = int(antwort is not None)
+            if danach:
+                danach(antwort)
+        if self.v.offen:                                        # eine Sache zur Zeit, wie bisher
+            return
+        jetzt = time.monotonic()
+        if self.sofort_bis and self.zustand:
+            if self.zustand.get("can_force_load") and jetzt >= self.sofort_ab:
+                return self._sofort_senden()
+            if jetzt > self.sofort_bis:
+                self.sofort_bis = None
+                if self.sofort_gesendet == 0:
+                    kern.meldung("sofort beladen nicht möglich (SimLoad bietet es nicht an)", K)
+        if jetzt >= self.naechste_abfrage:
+            self.naechste_abfrage = jetzt + (1 if self.sofort_bis else ABFRAGE_S)
+            pfad = "/api/state" + (f"?v={self.stand}" if self.stand is not None else "")
+            self.v.senden("GET", pfad, danach=lambda r: r is not None and self.zustand_neu(r))
+
+    def ende(self):
+        self.wunsch_eintragen()
+        self.v.ende()
+
+    # ---------------------------------------------------------------- für das Fenster
+
+    def profil_neu_einlesen(self):
+        """Aktives Profil frisch von der Platte lesen lassen: auf ein anderes angebotenes Profil und zurück wählen
+        (im Sim geprüft 2026-12-23). Gibt False zurück, wenn es kein zweites Profil gibt oder das Profil gesperrt ist."""
+        v = (self.zustand or {}).get("vehicles") or {}
+        datei = v.get("file")
+        andere = [p.get("file") for p in v.get("profiles") or [] if p.get("file") != datei]
+        if not datei or not andere or v.get("locked"):
+            return False
+        self.v.aktion("select_vehicle_profile", andere[0])
+        self.v.warte(2)
+        self.v.aktion("select_vehicle_profile", datei)
+        self.stand = None
+        return True

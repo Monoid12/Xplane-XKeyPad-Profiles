@@ -1,0 +1,557 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-23T07:16:43Z",
+  "modified": "2026-12-23T07:16:43Z",
+  "slm_version": "6.3.0",
+  "notes": "C208 — Thranda C208B Grand Caravan: Fracht: Tankwagen, Handförderband und Gepäckwagen an der Frachttür hinten links (bau_klein.py)"
+ },
+ "aircraft": {
+  "acf_file": "C208_GC.acf",
+  "icao": "C208",
+  "author": "Thranda",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": -14.842
+  }
+ },
+ "points": [
+  {
+   "id": "FUEL",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "x": 2.74,
+   "z": 4.82
+  },
+  {
+   "id": "CAFT",
+   "src": "profile",
+   "kind": "cargo",
+   "label": "Cargo door",
+   "tag": "CAFT",
+   "x": -0.9,
+   "z": 7.38,
+   "door": {
+    "open_cmd": "P_C208/SLM/Fracht_auf",
+    "close_cmd": "P_C208/SLM/Fracht_zu",
+    "state_dref": "thranda/cockpit/animations/door[3]",
+    "state_open_min": 0.98
+   }
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-rc208",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 12.2,
+      "z": 4.8,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 12.2,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 12.2,
+        "z": 27.6
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-rbc208",
+     "type": "belt_manual",
+     "point": "CAFT",
+     "hidden": false,
+     "pos": {
+      "x": -4.1,
+      "z": 9.4,
+      "h": 60
+     },
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -29.9,
+        "z": 55.38
+       },
+       {
+        "x": -25.9,
+        "z": 31.38
+       },
+       {
+        "x": 7.1,
+        "z": 31.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -30.08,
+        "z": 24.4,
+        "hdg": 60
+       },
+       {
+        "x": -32.08,
+        "z": 46.4
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 1.77
+    },
+    {
+     "uid": "v-rzc208",
+     "type": "bagcart",
+     "point": "CAFT",
+     "hidden": false,
+     "pos": {
+      "x": -9.05,
+      "z": 16.38,
+      "h": 0
+     },
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -9.25,
+        "z": 37.38
+       },
+       {
+        "x": -9.05,
+        "z": 29.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -9.05,
+        "z": 37.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     },
+     "max_carts": 2
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-gc208",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 12.2,
+      "z": 4.8,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 12.2,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 12.2,
+        "z": 27.6
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-gbc208",
+     "type": "belt_manual",
+     "point": "CAFT",
+     "hidden": false,
+     "pos": {
+      "x": -4.1,
+      "z": 9.4,
+      "h": 60
+     },
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -29.9,
+        "z": 55.38
+       },
+       {
+        "x": -25.9,
+        "z": 31.38
+       },
+       {
+        "x": 7.1,
+        "z": 31.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -30.08,
+        "z": 24.4,
+        "hdg": 60
+       },
+       {
+        "x": -32.08,
+        "z": 46.4
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 1.77
+    },
+    {
+     "uid": "v-gzc208",
+     "type": "bagcart",
+     "point": "CAFT",
+     "hidden": false,
+     "pos": {
+      "x": -9.05,
+      "z": 16.38,
+      "h": 0
+     },
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -9.25,
+        "z": 37.38
+       },
+       {
+        "x": -9.05,
+        "z": 29.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -9.05,
+        "z": 37.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     },
+     "max_carts": 2
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-jc208",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 12.2,
+      "z": 4.8,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 12.2,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 12.2,
+        "z": 27.6
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    },
+    {
+     "uid": "v-jbc208",
+     "type": "belt_manual",
+     "point": "CAFT",
+     "hidden": false,
+     "pos": {
+      "x": -4.1,
+      "z": 9.4,
+      "h": 60
+     },
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -29.9,
+        "z": 55.38
+       },
+       {
+        "x": -25.9,
+        "z": 31.38
+       },
+       {
+        "x": 7.1,
+        "z": 31.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -30.08,
+        "z": 24.4,
+        "hdg": 60
+       },
+       {
+        "x": -32.08,
+        "z": 46.4
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 1.77
+    },
+    {
+     "uid": "v-jzc208",
+     "type": "bagcart",
+     "point": "CAFT",
+     "hidden": false,
+     "pos": {
+      "x": -9.05,
+      "z": 16.38,
+      "h": 0
+     },
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -9.25,
+        "z": 37.38
+       },
+       {
+        "x": -9.05,
+        "z": 29.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -9.05,
+        "z": 37.38
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       }
+      ]
+     },
+     "max_carts": 2
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "links": [
+    {
+     "id": "k-v-rzc208",
+     "from": "v-rzc208",
+     "to": "v-rbc208"
+    }
+   ],
+   "staff": []
+  },
+  "gate": {
+   "flows": [],
+   "links": [
+    {
+     "id": "k-v-gzc208",
+     "from": "v-gzc208",
+     "to": "v-gbc208"
+    }
+   ],
+   "staff": []
+  },
+  "jetway": {
+   "flows": [],
+   "links": [
+    {
+     "id": "k-v-jzc208",
+     "from": "v-jzc208",
+     "to": "v-jbc208"
+    }
+   ],
+   "staff": []
+  }
+ }
+}

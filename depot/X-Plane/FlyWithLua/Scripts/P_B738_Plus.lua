@@ -19,7 +19,8 @@
 -- Flugzeugordner nicht stört. In anderen Flugzeugen ist das Skript untätig.
 
 local P_B3_ACF = { ["b738.acf"] = true, ["b738_4k.acf"] = true,
-                   ["737_60ng.acf"] = true, ["737_70ng.acf"] = true, ["737_80ng.acf"] = true }
+                   ["737_60ng.acf"] = true, ["737_70ng.acf"] = true, ["737_80ng.acf"] = true,
+                   ["737_90ng.acf"] = true, ["737_9eng.acf"] = true }
 
 if P_B3_ACF[string.lower(AIRCRAFT_FILENAME)]
     or string.find(AIRCRAFT_PATH, "B737-800X", 1, true) or string.find(AIRCRAFT_PATH, "737NG Series", 1, true) then

@@ -1,0 +1,102 @@
+{
+ "name": "FPS 747-8F",
+ "icao": [
+  "B748"
+ ],
+ "acf_datei": "FPS_B748-F.acf",
+ "praefix": "P_B748F/SLM/",
+ "titel": "747-8F",
+ "tueren": {
+  "L1": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    0
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B748F/SLM/L1_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 0
+   },
+   "vorab_bei_fracht": false
+  },
+  "Bug": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    16
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B748F/SLM/Bug_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 16
+   },
+   "vorab_bei_fracht": true
+  },
+  "Seite": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    15
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B748F/SLM/Seite_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 15
+   },
+   "vorab_bei_fracht": true
+  },
+  "Fracht_vorn": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    12
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B748F/SLM/Fracht_vorn_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 12
+   },
+   "vorab_bei_fracht": true
+  },
+  "Fracht_hinten": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    13
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B748F/SLM/Fracht_hinten_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 13
+   },
+   "vorab_bei_fracht": true
+  },
+  "Bulk": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    14
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B748F/SLM/Bulk_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 14
+   },
+   "vorab_bei_fracht": false
+  }
+ },
+ "hinweis": "vorab_bei_fracht: öffnet, sobald SimLoadManager/cargo_state auf 1 springt (Tür muss offen sein, bevor der Lader hochfährt)."
+}

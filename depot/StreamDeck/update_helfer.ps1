@@ -4,7 +4,7 @@
 # %LOCALAPPDATA%\P_Profile\update_helfer.ps1 kopiert. Die Aufgabe startet ihn über update_helfer_start.vbs (wscript.exe)
 # ohne Fenster.
 #
-# Er startet den Installer im Update-Modus (Fenster mit den Profilen), wenn
+# Er startet den Installer (Installer\Windows\P_Profile_Installer.exe im Paket) im Update-Modus, wenn
 #   - im Ordner P_Profile (<X-Plane>\Resources\plugins\P_Profile, bei älteren Installationen <X-Plane>\P_Profile)
 #     eine NEUERE Version liegt als die zuletzt installierte (installiert.txt),
 #   - der SkunkCrafts Updater fertig ist (Version in skunkcrafts_updater.cfg = VERSION, seit einer Minute keine Änderung),
@@ -25,7 +25,8 @@ function Lesen($p) { if (Test-Path $p) { ((Get-Content $p -Raw) -replace '\s', '
 # Version vergleichbar machen („3“ → 3.0); unlesbar = 0.0
 function V($s) { try { if ($s -notmatch '\.') { $s += '.0' }; [version]$s } catch { [version]'0.0' } }
 
-if (-not $XP -or -not (Test-Path (Join-Path $PP 'VERSION')) -or -not (Test-Path (Join-Path $PP 'Installieren_Windows.ps1'))) { exit 0 }
+$Exe = Join-Path $PP 'Installer\Windows\P_Profile_Installer.exe'
+if (-not $XP -or -not (Test-Path (Join-Path $PP 'VERSION')) -or -not (Test-Path $Exe)) { exit 0 }
 
 $neu = Lesen (Join-Path $PP 'VERSION')
 $alt = Lesen (Join-Path $Zustand 'installiert.txt')
@@ -54,6 +55,6 @@ $sperre = New-Object System.Threading.Mutex($false, 'Local\P_Profile_Update')
 if (-not $sperre.WaitOne(0)) { exit 0 }
 try {
     Protokoll "Update $alt -> ${neu}: Installer startet"
-    $p = Start-Process powershell.exe -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$(Join-Path $PP 'Installieren_Windows.ps1')`"", '-Aktualisieren') -Wait -PassThru
+    $p = Start-Process $Exe -ArgumentList @('--paket', "`"$PP`"", '--aktualisieren') -Wait -PassThru
     Protokoll "Installer beendet (Status $($p.ExitCode))"
 } finally { $sperre.ReleaseMutex() }

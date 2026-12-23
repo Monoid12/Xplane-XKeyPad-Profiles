@@ -1,0 +1,78 @@
+{
+ "name": "Felis 747-200F",
+ "icao": [
+  "B742"
+ ],
+ "dataref_vorhanden": "B742/anim/cargo_front_open",
+ "praefix": "P_B742F/SLM/",
+ "titel": "747-200F",
+ "tueren": {
+  "Bug": {
+   "art": "setzen",
+   "dataref": "B742/anim/commanded_cargo_doors",
+   "index": [
+    3
+   ],
+   "auf": 1,
+   "zu": -1,
+   "anim": "B742/anim/cargo_front_open",
+   "tempo": 0.072
+  },
+  "Seite": {
+   "art": "setzen",
+   "dataref": "B742/anim/commanded_cargo_doors",
+   "index": [
+    4
+   ],
+   "auf": 1,
+   "zu": -1,
+   "anim": "B742/anim/cargo_side_open",
+   "tempo": 0.072
+  },
+  "Fracht_vorn": {
+   "art": "setzen",
+   "dataref": "B742/anim/commanded_cargo_doors",
+   "index": [
+    0
+   ],
+   "auf": 1,
+   "zu": 0,
+   "anim": "B742/anim/cargo_1_door_open",
+   "tempo": 0.072
+  },
+  "Fracht_hinten": {
+   "art": "setzen",
+   "dataref": "B742/anim/commanded_cargo_doors",
+   "index": [
+    1
+   ],
+   "auf": 1,
+   "zu": 0,
+   "anim": "B742/anim/cargo_2_door_open",
+   "tempo": 0.072
+  },
+  "Bulk": {
+   "art": "setzen",
+   "dataref": "B742/anim/commanded_cargo_doors",
+   "index": [
+    2
+   ],
+   "auf": 1,
+   "zu": 0,
+   "anim": "B742/anim/cargo_3_door_open",
+   "tempo": 0.072
+  },
+  "L1": {
+   "art": "setzen",
+   "dataref": "B742/anim/commanded_pax_doors",
+   "index": [
+    0
+   ],
+   "auf": 1,
+   "zu": 0,
+   "anim": "B742/anim/pax_door_1_left",
+   "tempo": 0.072
+  }
+ },
+ "hinweis": "tempo: zusätzlicher Türweg je Sekunde (Anteil 0 … 1), ≈ 14 s für den ganzen Weg."
+}

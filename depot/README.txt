@@ -1,12 +1,12 @@
-P_ Profiles for X-Plane 12 – version 4.3
+P_ Profiles for X-Plane 12 – version 5.0
 Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
 
-72 aircraft, 124 profiles (62 each for Stream Deck XL and Stream Deck +)
+74 aircraft, 128 profiles (64 each for Stream Deck XL and Stream Deck +)
 
  Airliners
-  Zibo / LevelUp 737-800 Zibo, 737-600, 737-700, 737-800 (LevelUp)
+  Zibo / LevelUp 737-800 Zibo, 737-600, 737-700, 737-800, 737-900, 737-900ER (LevelUp)
   FlyJSim        737-200 TwinJet, Dash 8-400 (Q4XP)
   Felis          747-200, 747-200F
   Sparky         747-400 (freeware)
@@ -38,34 +38,50 @@ Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as 
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v4.3_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v5.0_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+
-  Optional: X-Camera, BetterPushback, SimLoad Manager, AviTab, xPilot – the installer detects them
-            and leaves out the keys of missing plugins; Discord plugin for Stream Deck;
+  Recommended: XPPython3 – for the bundled plugin P_Settings (SimLoad keys, doors for SimLoad,
+            automatic profile switch, settings window in X-Plane)
+  Optional: X-Camera, BetterPushback, SimLoad Manager (6.3.0), AviTab, xPilot – the installer
+            detects them and leaves out the keys of missing plugins; Discord plugin for Stream Deck;
             AeroACARS (German Sky Group)
 
 INSTALLATION
 1. Start the Stream Deck software once with the devices connected.
 2. Quit X-Plane.
-3. Put the folder "P_Profile" into "X-Plane 12/Resources/plugins".
-4. Start the installer in the folder:
-   macOS:   Installieren_macOS.command  (right-click › Open)
-   Windows: Installieren_Windows.bat    (double-click)
-5. Choose the language, check profiles, plugins and extras in the window, then "Install".
-6. In the Stream Deck software choose the aircraft's profile (e.g. P_A320);
-   afterwards NEXT/PREV on the XL switches both devices together.
+3. Unpack the zip archive completely.
+4. Start the installer:
+   macOS:   double-click "P_Profile Installer". On the first start allow it once:
+            System Settings › Privacy & Security › "Open Anyway"
+   Windows: double-click "Installieren_Windows.bat". If SmartScreen reports "Windows protected
+            your PC": "More info" › "Run anyway"
+5. Choose the language, check profiles, plugins, scripts and options, look at the decisions,
+   then "Install".
+6. When an aircraft loads, XL and Stream Deck + switch to its profile by themselves.
 
-Running the installer again adds further profiles. The installer backs up every file it
-replaces to Documents/P_Profile_Sicherung_<date>; your own configurations are also kept
-permanently as originals.
+The installer places the package as "X-Plane 12/Resources/plugins/P_Profile" (for updates).
+It keeps files and profiles you changed yourself (the new version is placed next to them as
+".p_neu") and never touches your own Stream Deck profiles. Everything it replaces or removes is
+backed up first to Documents/P_Profile_Sicherungen. Running it again adds profiles or changes the
+selection.
 
-RESTORE
-Start Wiederherstellen_macOS.command or Wiederherstellen_Windows.bat (X-Plane closed) and
-choose the original state before the P_ Profiles or a backup (handbook chapter 3.8).
+MOVING UP FROM VERSION 4
+The update arrives as usual via the SkunkCrafts Updater. The installer takes over the previous
+choice, removes scripts that are no longer needed (P_B742F_SLM_Tueren.lua, P_MD11F_SLM_Tueren.lua,
+P_SLM_Steuerung.lua) and replaces the old update helper. The keys ZURÜCK/TYP/VOR are gone – the
+profile switch is now automatic.
+
+UNINSTALL AND RESTORE
+Start the installer (X-Plane closed); on the start page:
+  "Uninstall …"  removes everything the P_ Profiles created and gives back replaced files of
+                 your own as the original (handbook chapter 3.7)
+  "Restore …"    brings back the state of a backup (handbook chapter 3.9)
 
 UPDATES
 The SkunkCrafts Updater finds the folder "P_Profile" in "Resources/plugins" by itself and keeps
 it up to date. With "Automatic updates", the installer window opens by itself after every
-update (handbook chapter 3.9).
+update (handbook chapter 3.10).
+
+Note: the Windows installer has not yet been tested on Windows.

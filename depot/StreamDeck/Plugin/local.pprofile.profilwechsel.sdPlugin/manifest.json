@@ -1,0 +1,45 @@
+{
+  "Name": "P_Profile Profilwechsel",
+  "Version": "5.0.0.0",
+  "Author": "P_Profile",
+  "Description": "Wechselt beim Laden eines Flugzeugs in X-Plane automatisch auf das passende P_-Profil (braucht das XPPython3-Plugin P_Steuerung).",
+  "Category": "P_Profile",
+  "CategoryIcon": "imgs/aktion",
+  "Icon": "imgs/symbol",
+  "CodePath": "bin/plugin.js",
+  "SDKVersion": 3,
+  "Nodejs": {
+    "Version": "24"
+  },
+  "UUID": "local.pprofile.profilwechsel",
+  "Software": {
+    "MinimumVersion": "7.1"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "12"
+    },
+    {
+      "Platform": "windows",
+      "MinimumVersion": "10"
+    }
+  ],
+  "Actions": [
+    {
+      "Name": "Profilwechsel",
+      "UUID": "local.pprofile.profilwechsel.info",
+      "Icon": "imgs/aktion",
+      "Tooltip": "Zeigt nur an, dass der automatische Profilwechsel installiert ist.",
+      "Controllers": [
+        "Keypad"
+      ],
+      "States": [
+        {
+          "Image": "imgs/taste"
+        }
+      ]
+    }
+  ],
+  "Profiles": []
+}

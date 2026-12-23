@@ -1,0 +1,185 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-23T06:18:27Z",
+  "modified": "2026-12-23T06:18:27Z",
+  "slm_version": "6.3.0",
+  "notes": "C172 — Airfoillabs C172 NG Analog: nur Tankwagen (bau_klein.py)"
+ },
+ "aircraft": {
+  "acf_file": "C172_NG_ANALOG.acf",
+  "icao": "C172",
+  "author": "Airfoillabs",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": -1.41
+  }
+ },
+ "points": [
+  {
+   "id": "FUEL",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "x": 1.15,
+   "z": 2.53
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-rc172",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.8,
+      "z": 2.5,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.8,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.8,
+        "z": 22.7
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-gc172",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.8,
+      "z": 2.5,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.8,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.8,
+        "z": 22.7
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-jc172",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.8,
+      "z": 2.5,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.8,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.8,
+        "z": 22.7
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "gate": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "jetway": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  }
+ }
+}

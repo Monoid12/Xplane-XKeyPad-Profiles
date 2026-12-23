@@ -1,0 +1,185 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-23T06:18:28Z",
+  "modified": "2026-12-23T06:18:28Z",
+  "slm_version": "6.3.0",
+  "notes": "C525 — TorqueSim CitationJet 525: nur Tankwagen (bau_klein.py)"
+ },
+ "aircraft": {
+  "acf_file": "CJ525.acf",
+  "icao": "C525",
+  "author": "Ulrich Oetzel, Cooper LeComp, Richmond Forsen, Steaven McKenzie",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": 1.55
+  }
+ },
+ "points": [
+  {
+   "id": "FUEL",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "x": 2.75,
+   "z": 6.24
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-rc525",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 11.6,
+      "z": 6.2,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 11.6,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 11.6,
+        "z": 27.6
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-gc525",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 11.6,
+      "z": 6.2,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 11.6,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 11.6,
+        "z": 27.6
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-jc525",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 11.6,
+      "z": 6.2,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 11.6,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 11.6,
+        "z": 27.6
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "gate": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "jetway": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  }
+ }
+}

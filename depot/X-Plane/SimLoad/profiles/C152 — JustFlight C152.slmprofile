@@ -1,0 +1,185 @@
+{
+ "format": "slmprofile",
+ "version": 1,
+ "meta": {
+  "author": "",
+  "created": "2026-12-23T06:18:27Z",
+  "modified": "2026-12-23T06:18:27Z",
+  "slm_version": "6.3.0",
+  "notes": "C152 — JustFlight C152: nur Tankwagen (bau_klein.py)"
+ },
+ "aircraft": {
+  "acf_file": "JF_C152.acf",
+  "icao": "C152",
+  "author": "JustFlight",
+  "nose_offset_ft": {
+   "x": 0.0,
+   "z": -8.2
+  }
+ },
+ "points": [
+  {
+   "id": "FUEL",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel",
+   "tag": "FUEL",
+   "x": 1.0,
+   "z": 2.13
+  }
+ ],
+ "configs": {
+  "remote": {
+   "vehicles": [
+    {
+     "uid": "v-rc152",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.3,
+      "z": 2.1,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": 21.7
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gate": {
+   "vehicles": [
+    {
+     "uid": "v-gc152",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.3,
+      "z": 2.1,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": 21.7
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "jetway": {
+   "vehicles": [
+    {
+     "uid": "v-jc152",
+     "type": "fuel",
+     "point": "FUEL",
+     "pos": {
+      "x": 9.3,
+      "z": 2.1,
+      "h": 180
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": -25.0
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": 9.3,
+        "z": 21.7
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "people": {
+  "remote": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "gate": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  },
+  "jetway": {
+   "flows": [],
+   "links": [],
+   "staff": []
+  }
+ }
+}

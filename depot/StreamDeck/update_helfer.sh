@@ -6,7 +6,8 @@
 # P_Profile ändert (SkunkCrafts Updater), alle 30 Minuten und bei der Anmeldung. Der Ordner liegt in
 # <X-Plane>/Resources/plugins/P_Profile, bei älteren Installationen noch direkt in <X-Plane>/P_Profile.
 #
-# Er startet den Installer im Update-Modus (Fenster mit den Profilen), wenn
+# Er startet den Installer (Programm aus Installer/P_Profile_Installer_macOS.zip, über installer_starten.sh) im
+# Update-Modus, wenn
 #   - im Ordner P_Profile eine NEUERE Version liegt als die zuletzt installierte (installiert.txt),
 #   - der Updater fertig ist (Version in skunkcrafts_updater.cfg = VERSION, seit einer Minute keine Änderung),
 #   - „Später“ für diese Version nicht vor weniger als 12 Stunden gewählt wurde (abgelehnt.txt),
@@ -15,8 +16,7 @@
 #
 # Aufruf: update_helfer.sh <X-Plane-Ordner>
 # Abschalten: Installer erneut starten und „Automatische Updates“ mit Nein beantworten.
-# Testmodus (nur Entwicklung): P_TEST_ZUSTAND (Zustandsordner), P_TEST_WARTEN (Sekunden zwischen den Prüfungen);
-# die übrigen P_TEST_*-Variablen reicht er an den Installer weiter.
+# Testmodus (nur Entwicklung): P_TEST_ZUSTAND (Zustandsordner), P_TEST_WARTEN (Sekunden zwischen den Prüfungen).
 
 emulate -L zsh
 autoload -Uz is-at-least
@@ -28,7 +28,7 @@ ZUSTAND="${P_TEST_ZUSTAND:-$HOME/Library/Application Support/P_Profile}"   # P_T
 WARTEN=${P_TEST_WARTEN:-30}
 zeit() { date '+%Y-%m-%d %H:%M:%S' }
 
-[[ -n "$XP" && -f "$PP/VERSION" && -f "$PP/StreamDeck/installer_macos.js" ]] || exit 0
+[[ -n "$XP" && -f "$PP/VERSION" && -f "$PP/StreamDeck/installer_starten.sh" ]] || exit 0
 
 neu=$(<"$PP/VERSION"); neu=${neu//[$'\r\n\t ']/}
 alt=$(cat "$ZUSTAND/installiert.txt" 2>/dev/null); alt=${alt//[$'\r\n\t ']/}
@@ -62,5 +62,5 @@ print $$ > "$SPERRE/pid"
 trap 'rm -rf "$SPERRE"' EXIT
 
 echo "$(zeit) Update ${alt:-–} → $neu: Installer startet"
-osascript -l JavaScript "$PP/StreamDeck/installer_macos.js" "$PP" --aktualisieren
+/bin/zsh "$PP/StreamDeck/installer_starten.sh" "$PP" --aktualisieren
 echo "$(zeit) Installer beendet (Status $?)"

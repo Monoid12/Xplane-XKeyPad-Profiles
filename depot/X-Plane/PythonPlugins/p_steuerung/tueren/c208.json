@@ -1,0 +1,22 @@
+{
+ "name": "Thranda C208 Caravan",
+ "icao": [
+  "C208"
+ ],
+ "dataref_vorhanden": "thranda/cockpit/animations/doormanip",
+ "praefix": "P_C208/SLM/",
+ "titel": "C208",
+ "tueren": {
+  "Fracht": {
+   "art": "setzen",
+   "dataref": "thranda/cockpit/animations/doormanip",
+   "index": [
+    2,
+    3
+   ],
+   "auf": 1,
+   "zu": 0
+  }
+ },
+ "hinweis": "Frachttür hinten links: oberer und unterer Flügel; Stellung in thranda/cockpit/animations/door[2|3]."
+}

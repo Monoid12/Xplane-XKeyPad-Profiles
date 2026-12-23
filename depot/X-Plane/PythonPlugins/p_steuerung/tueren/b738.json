@@ -1,0 +1,55 @@
+{
+ "name": "Zibo und LevelUp 737",
+ "icao": [
+  "B736",
+  "B737",
+  "B738",
+  "B739"
+ ],
+ "dataref_vorhanden": "737u/doors/L1",
+ "praefix": "P_B738/SLM/",
+ "titel": "737",
+ "tueren": {
+  "L1": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "laminar/B738/door/fwd_L_toggle",
+   "stellung": "737u/doors/L1"
+  },
+  "R1": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "laminar/B738/door/fwd_R_toggle",
+   "stellung": "737u/doors/R1"
+  },
+  "L2": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "laminar/B738/door/aft_L_toggle",
+   "stellung": "737u/doors/L2"
+  },
+  "R2": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "laminar/B738/door/aft_R_toggle",
+   "stellung": "737u/doors/R2"
+  },
+  "Fracht_vorn": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "laminar/B738/door/fwd_cargo_toggle",
+   "stellung": "737u/doors/Fwd_Cargo"
+  },
+  "Fracht_hinten": {
+   "art": "umschalten",
+   "modus": "rand",
+   "befehl": "laminar/B738/door/aft_cargo_toggle",
+   "stellung": "737u/doors/aft_Cargo"
+  }
+ },
+ "catering_tuer": {
+  "tuer": "R2",
+  "vor_ankunft": 12,
+  "nach_catering": 2
+ }
+}
