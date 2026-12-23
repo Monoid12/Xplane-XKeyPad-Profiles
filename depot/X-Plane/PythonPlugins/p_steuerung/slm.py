@@ -77,7 +77,8 @@ Einstiegspunkt des Profils. Ablauf (Klasse Wege unten):
   - Ohne Wegedaten, ohne zweites Profil zum Neueinlesen oder ohne Nasenangabe von SimLoad im Log bleibt das
     installierte Profil; ebenso je Fahrzeug, wenn kein Weg gefunden wird.
   P_SLM/wege_umschalten   Wege-Brücke an/aus (Grundwert an); Dataref P_SLM/wege/an (1 = an),
-                          P_SLM/wege/stand (0 aus/wartet, 1 rechnet, 2 Wege aktiv, 3 Profil unverändert).
+                          P_SLM/wege/stand (0 aus, 1 an und wartet auf den Stillstand am Stand, 2 rechnet,
+                          3 Wege aktiv, 4 Profil unverändert); Taste „STD SLM Wege“ (Routes) zeigt den Stand.
 
 Gemerkt wird die Wahl im Abschnitt „slm“ von P_Steuerung.json (beim ersten Start aus P_SLM_Steuerung.txt übernommen).
 """
@@ -882,6 +883,7 @@ class Wege:
 
     def anzeigen(self):
         self.d_an.wert = int(self.an())
+        self.d_stand.wert = 1 if self.an() else 0
 
     def umschalten(self):
         self.m["wege"] = not self.an()
@@ -891,12 +893,12 @@ class Wege:
         if self.an():
             kern.meldung("Wege über die Servicestraßen an (gilt ab dem nächsten Stillstand)", K)
         else:
-            self.d_stand.wert = 0
             kern.meldung("Wege über die Servicestraßen aus (Profil wird beim nächsten Neueinlesen wieder wie "
                          "installiert; sofort: Flugzeug neu laden oder Profil im SimLoad-Fenster neu wählen)", K)
 
     def flugzeug_gewechselt(self):
         self.zuletzt, self.still_seit = None, None
+        self.anzeigen()
 
     # ---------------------------------------------------------------- Sicherung der Profildatei
 
@@ -990,6 +992,18 @@ class Wege:
             self.still_seit = jetzt
         return jetzt - self.still_seit >= WEGE_STILL_S
 
+    def _weggefahren(self):
+        """True, wenn das Flugzeug mehr als WEGE_NEU_M von der Lage der letzten Rechnung entfernt steht."""
+        if not self.zuletzt:
+            return False
+        lat = kern.lies("sim/flightmodel/position/latitude")
+        lon = kern.lies("sim/flightmodel/position/longitude")
+        if lat is None or lon is None:
+            return False
+        _d, la, lo, _ps = self.zuletzt
+        return math.hypot(math.radians(lat - la) * W.ERDE_M,
+                          math.radians(lon - lo) * W.ERDE_M * math.cos(math.radians(lat))) >= WEGE_NEU_M
+
     def takt(self, jetzt):
         while True:
             try:
@@ -1005,6 +1019,8 @@ class Wege:
         z = self.st.zustand or {}
         v = z.get("vehicles") or {}
         datei = v.get("file")
+        if self.d_stand.wert in (3, 4) and not z.get("ops_running") and self._weggefahren():
+            self.d_stand.wert = 1                               # Wege gelten nur für den alten Platz
         if not datei or z.get("ops_running") or v.get("locked") or not self._still(jetzt):
             return
         lat = kern.lies("sim/flightmodel/position/latitude")
@@ -1022,13 +1038,13 @@ class Wege:
         _icao, acf_datei, acf_pfad = kern.flugzeug()
         nase = self._nase(acf_datei)
         if nase is None:
-            self.d_stand.wert = 3
+            self.d_stand.wert = 4
             return kern.meldung(f"Wege: SimLoad-Nasenangabe für {acf_datei} nicht im Log – Profil bleibt", K)
         if not [p for p in v.get("profiles") or [] if p.get("file") != datei]:
-            self.d_stand.wert = 3
+            self.d_stand.wert = 4
             return kern.meldung("Wege: kein zweites Profil zum Neueinlesen – Profil bleibt wie installiert", K)
         self.laeuft = True
-        self.d_stand.wert = 1
+        self.d_stand.wert = 2
         auftrag = {"datei": datei, "lat": lat, "lon": lon, "psi": psi, "nase": nase, "acf": acf_pfad}
         threading.Thread(target=self._rechnen, args=(auftrag,), name="P_SLM_Wege", daemon=True).start()
 
@@ -1037,20 +1053,20 @@ class Wege:
         datei = auftrag["datei"]
         if not ok:
             self.laeuft = False
-            self.d_stand.wert = 3
+            self.d_stand.wert = 4
             return kern.meldung(f"Wege: {text} – Profil bleibt wie installiert", K)
         v = (self.st.zustand or {}).get("vehicles") or {}
         if v.get("file") != datei or not self.st.profil_neu_einlesen():
             self._zurueck(datei)
             self.laeuft = False
             self.zuletzt = None                                 # später noch einmal versuchen
-            self.d_stand.wert = 3
+            self.d_stand.wert = 4
             return kern.meldung("Wege: Profil gerade nicht neu einlesbar (gewechselt oder gesperrt) – später erneut", K)
 
         def zurueck(_a):
             self._zurueck(datei)
             self.laeuft = False
-            self.d_stand.wert = 2
+            self.d_stand.wert = 3
             kern.meldung(f"Wege aktiv: {text}", K)
         self.st.v.senden("warte", 3, danach=zurueck)            # SimLoad hat die Datei dann gelesen
 
