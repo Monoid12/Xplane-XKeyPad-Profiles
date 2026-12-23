@@ -1,0 +1,858 @@
+"""Wege-Brücke für SimLoad: Fahrzeuge fahren über die Servicestraßen des Flughafens zum Stand und wieder weg.
+
+SimLoad kennt keine Flughafenwege. Jedes Fahrzeug erscheint am ersten Punkt seiner Anfahrt („E“) und verschwindet am
+letzten Punkt seiner Abfahrt („S“); beide stehen im Profil fest in Metern ab der Flugzeugnase, an jedem Stand gleich.
+Dieser Baustein ersetzt den weiten Teil der Wege durch Wege aus dem Wegenetz der apt.dat des Platzes:
+
+  Wegedaten (apt.dat, Bodenverkehrsnetz):
+    1201 lat lon art id           Knoten
+    1206 id1 id2 oneway|twoway    Servicestraße (oneway: nur von id1 nach id2)
+    1400 lat lon kurs typ …       Abstellplatz für Bodenfahrzeuge eines Typs (Depot)
+    1401 lat lon kurs typ|typ …   Fahrzeugziel für einen oder mehrere Typen (zählt ebenfalls als Depot)
+  Gesucht wird die apt.dat, die X-Plane für den Platz benutzt: Szenerien in der Reihenfolge von
+  Custom Scenery/scenery_packs.ini (oben = Vorrang, abgeschaltete zählen nicht), danach Global Airports.
+
+  Regeln je Fahrzeug (vom User festgelegt 2026-12-23):
+    * Nahbereich: Wegpunkte des Profils, die höchstens NAH_M vom Flugzeug (Rechteck um Rumpf und Flügel) entfernt
+      liegen, bleiben unverändert (dort gelten die abgenommenen Regeln: von hinten, nicht durchs Flugzeug, nicht
+      ineinander). Ersetzt wird nur der Teil davor (Anfahrt) bzw. danach (Abfahrt).
+    * Herkunft und Ziel: das nächste Depot des passenden Typs (TYPEN), über die Servicestraßen höchstens DEPOT_MAX_M
+      entfernt; sonst ein Straßenknoten FERN_M bis FERN_BIS_M (Weglänge) vom Stand, der am weitesten vom Flugzeug
+      liegt (gibt es dort keinen Knoten, weil die Straßenstücke lang sind: der erste Knoten jenseits davon).
+    * Anschluss: an einen Straßenknoten oder an die nächste Stelle einer Straße, höchstens ANSCHLUSS_MAX_M vom
+      ersten bzw. letzten Punkt im Nahbereich.
+    * Schleifen: SimLoad fährt zwischen den Punkten Dubins-Bögen; Weg mit Schleife (Nachbau der Editor-Rechnung,
+      schleifen()) → Straßenpunkt entfernen oder anderen Anschluss nehmen (VERSUCHE).
+    * Ersatz: Findet ein Fahrzeug keinen schleifenfreien Weg, behält nur dieses Fahrzeug seine Wege aus dem Profil.
+    * Straßen und Verbindungsstücke kommen dem Flugzeug (Umriss aus der .acf: Rumpf, Flügel, Leitwerk) nirgends
+      näher als RAND_M; nur die letzten Meter zum Nahbereich dürfen ans Flugzeug heran.
+    * Auf Straßen mit Gegenverkehr fahren die Fahrzeuge SPUR_M rechts der Mittellinie (An- und Abfahrt kreuzen sich
+      so nicht auf derselben Linie).
+
+Koordinaten: SimLoad-Profile zählen x quer (rechts +) und z längs ab der Nase (nach hinten +). SimLoad meldet im
+X-Plane-Log „nose N m ahead of the position“: die Nase liegt N m vor der Flugzeugposition (latitude/longitude).
+Weltlage eines Profilpunkts: Position + rechts·x + vorn·(N − z), vorn = (sin Kurs, cos Kurs) in (Ost, Nord).
+
+Der Baustein spricht X-Plane nicht an (läuft auch ohne Simulator, für Prüfwerkzeuge); das Plugin (slm.py) liefert
+Position, Kurs, Nase und Profil und lädt das Ergebnis in SimLoad.
+"""
+import copy
+import heapq
+import json
+import math
+import os
+import re
+
+ERDE_M = 6371008.8
+FT = 0.3048
+
+NAH_M = 30.0                 # Nahbereich um das Flugzeug: diese Profilpunkte bleiben
+RAND_M = 3.0                 # Sicherheitsabstand zum Flugzeugumriss für Straßen und Verbindungsstücke
+DEPOT_MAX_M = 800.0          # Depot nur, wenn es über die Straßen höchstens so weit entfernt ist
+FERN_M = 150.0               # ohne Depot: Punkt auf der Servicestraße in etwa dieser Weglänge vom Stand
+FERN_BIS_M = 250.0           # … gesucht zwischen FERN_M und FERN_BIS_M Weglänge
+ANSCHLUSS_MAX_M = 80.0       # Verbindungsstück Straße ↔ Nahbereich höchstens so lang
+DEPOT_ANSCHLUSS_MAX_M = 60.0 # Depot höchstens so weit neben der nächsten Straße
+ABSEITS_FAKTOR = 3.0         # Meter neben der Straße zählen bei der Wahl des Anschlusses dreifach
+SPUR_M = 2.0                 # Abstand rechts der Mittellinie auf Straßen mit Gegenverkehr
+GLAETTEN_M = 1.0             # Knicke unter diesem Abstand zur Geraden entfallen (Douglas-Peucker)
+ABSTAND_MIN_M = 12.0         # Wegpunkte auf der Straße mindestens so weit auseinander (sonst Schleifen in SimLoad)
+PLATZ_MAX_M = 8000.0         # Flughafen-Bezugspunkt höchstens so weit vom Flugzeug
+
+# SimLoad-Fahrzeugtyp → Depottypen der apt.dat (erster passender Typ zählt nicht mehr als die anderen)
+TYPEN = {
+    "fuel": ("fuel_jets", "fuel_liners"),
+    "fuel_small": ("fuel_liners", "fuel_props", "fuel_jets"),
+    "catering": ("food",),
+    "belt": ("baggage_loader",), "belt_manual": ("baggage_loader",), "loader": ("baggage_loader",),
+    "bagcart": ("baggage_train",), "uld": ("baggage_train",),
+    "gpu": ("gpu",),
+}
+OHNE = {"own_stairs"}        # gehört zum Flugzeug, fährt nicht
+
+
+# ------------------------------------------------------------------------------------------- Geometrie
+
+def _abstand_rechteck(x, z, box):
+    """Abstand eines Punkts zum Rechteck box = (xmin, xmax, zmin, zmax); 0 innerhalb."""
+    dx = max(box[0] - x, 0.0, x - box[1])
+    dz = max(box[2] - z, 0.0, z - box[3])
+    return math.hypot(dx, dz)
+
+
+def _schneidet_rechteck(a, b, box):
+    """True, wenn die Strecke a–b das Rechteck box berührt (Liang-Barsky)."""
+    (x0, z0), (x1, z1) = a, b
+    dx, dz = x1 - x0, z1 - z0
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, x0 - box[0]), (dx, box[1] - x0), (-dz, z0 - box[2]), (dz, box[3] - z0)):
+        if abs(p) < 1e-12:
+            if q < 0:
+                return False
+            continue
+        t = q / p
+        if p < 0:
+            t0 = max(t0, t)
+        else:
+            t1 = min(t1, t)
+        if t0 > t1:
+            return False
+    return True
+
+
+def _glaetten(pts, tol):
+    """Douglas-Peucker: entfernt Punkte, die weniger als tol von der Verbindungsgeraden abweichen."""
+    if len(pts) < 3:
+        return list(pts)
+    (ax, az), (bx, bz) = pts[0], pts[-1]
+    lx, lz = bx - ax, bz - az
+    l = math.hypot(lx, lz) or 1e-9
+    beste, idx = -1.0, 0
+    for i in range(1, len(pts) - 1):
+        d = abs((pts[i][0] - ax) * lz - (pts[i][1] - az) * lx) / l
+        if d > beste:
+            beste, idx = d, i
+    if beste < tol:
+        return [pts[0], pts[-1]]
+    return _glaetten(pts[:idx + 1], tol)[:-1] + _glaetten(pts[idx:], tol)
+
+
+def _ausduennen(pts, mind):
+    """Behält ersten und letzten Punkt; dazwischen nur Punkte mit mindestens mind Abstand zum zuletzt behaltenen
+    und zum letzten Punkt."""
+    if len(pts) <= 2:
+        return list(pts)
+    aus = [pts[0]]
+    for p in pts[1:-1]:
+        if math.dist(p, aus[-1]) >= mind and math.dist(p, pts[-1]) >= mind:
+            aus.append(p)
+    aus.append(pts[-1])
+    return aus
+
+
+def _rechts_versetzen(pts, gegenverkehr, spur):
+    """Versetzt eine Punktfolge (Fahrtrichtung = Reihenfolge) um spur nach rechts; gegenverkehr[i] gilt für den
+    Abschnitt i → i+1 (nur dort wird versetzt). Profil-Koordinaten: rechts von der Richtung (dx, dz) ist (−dz, dx)."""
+    n = len(pts)
+    if n < 2:
+        return list(pts)
+    normalen = []
+    for i in range(n - 1):
+        dx, dz = pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]
+        l = math.hypot(dx, dz) or 1e-9
+        s = spur if gegenverkehr[i] else 0.0
+        normalen.append((-dz / l * s, dx / l * s))
+    aus = []
+    for i, (x, z) in enumerate(pts):
+        teile = [normalen[j] for j in (i - 1, i) if 0 <= j < n - 1]
+        ox = sum(t[0] for t in teile) / len(teile)
+        oz = sum(t[1] for t in teile) / len(teile)
+        aus.append((x + ox, z + oz))
+    return aus
+
+
+class Rahmen:
+    """Umrechnung Welt (lat/lon) ↔ Profil (x, z ab der Nase) für ein Flugzeug an Position lat/lon mit Kurs psi."""
+
+    def __init__(self, lat, lon, psi_grad, nase_vor_m):
+        self.lat0, self.lon0 = lat, lon
+        self.k = math.cos(math.radians(lat))
+        p = math.radians(psi_grad)
+        self.vorn = (math.sin(p), math.cos(p))          # (Ost, Nord)
+        self.rechts = (math.cos(p), -math.sin(p))
+        self.nase = nase_vor_m
+
+    def profil(self, lat, lon):
+        e = math.radians(lon - self.lon0) * ERDE_M * self.k
+        n = math.radians(lat - self.lat0) * ERDE_M
+        return (e * self.rechts[0] + n * self.rechts[1], self.nase - (e * self.vorn[0] + n * self.vorn[1]))
+
+    def kurs_profil(self, kurs_grad, psi_grad):
+        """Weltkurs → Profilkurs (SimLoad: 0 = zur Nase hin, 90 = nach rechts)."""
+        return (kurs_grad - psi_grad) % 360.0
+
+
+# ------------------------------------------------------------------------------------------- Szenerie (apt.dat)
+
+def _kopf(zeile):
+    """ICAO aus einer Flughafen-Kopfzeile (Zeilencode 1, 16, 17), sonst None."""
+    t = zeile.split()
+    if len(t) >= 5 and t[0] in ("1", "16", "17"):
+        return t[4]
+    return None
+
+
+def aptdat_dateien(xp_ordner):
+    """apt.dat-Dateien in der Vorrangfolge von X-Plane: aktive Pakete aus scenery_packs.ini von oben nach unten,
+    Global Airports an der Stelle von *GLOBAL_AIRPORTS* (fehlt der Eintrag: am Ende)."""
+    ini = os.path.join(xp_ordner, "Custom Scenery", "scenery_packs.ini")
+    glob = os.path.join(xp_ordner, "Global Scenery", "Global Airports", "Earth nav data", "apt.dat")
+    aus, global_drin = [], False
+    try:
+        with open(ini, encoding="utf-8", errors="replace") as f:
+            zeilen = f.read().splitlines()
+    except OSError:
+        zeilen = []
+    for z in zeilen:
+        if z.startswith("SCENERY_PACK ") and not z.startswith("SCENERY_PACK_DISABLED"):
+            rel = z[len("SCENERY_PACK "):].strip()
+            if rel == "*GLOBAL_AIRPORTS*":
+                aus.append(glob)
+                global_drin = True
+                continue
+            pfad = rel if os.path.isabs(rel) else os.path.join(xp_ordner, rel)
+            apt = os.path.join(pfad, "Earth nav data", "apt.dat")
+            if os.path.isfile(apt):
+                aus.append(apt)
+    if not global_drin and os.path.isfile(glob):
+        aus.append(glob)
+    return aus
+
+
+def datei_index(pfad):
+    """{ICAO: [Byte-Lage der Kopfzeile, lat, lon]} einer apt.dat. Bezugspunkt: 1302 datum_lat/datum_lon, sonst das
+    erste Bahnende (100/101), der erste Hubschrauberplatz (102), der erste Stand (1300) oder der erste Knoten (1201)."""
+    plaetze = {}
+    icao, lage, ll = None, 0, None
+    datum = {}
+
+    def abschliessen():
+        if icao is None:
+            return
+        if "lat" in datum and "lon" in datum:
+            plaetze[icao] = [lage, datum["lat"], datum["lon"]]
+        elif ll:
+            plaetze[icao] = [lage, ll[0], ll[1]]
+
+    with open(pfad, "rb") as f:
+        pos = 0
+        for roh in f:
+            start = pos
+            pos += len(roh)
+            code = roh[:5].split(b" ", 1)[0]
+            if code in (b"1", b"16", b"17"):
+                abschliessen()
+                icao = _kopf(roh.decode("latin-1"))
+                lage, ll, datum = start, None, {}
+                continue
+            if icao is None or (ll and code != b"1302"):
+                if code != b"1302":
+                    continue
+            try:
+                t = roh.decode("latin-1").split()
+                if code == b"1302" and len(t) >= 3 and t[1] in ("datum_lat", "datum_lon"):
+                    datum[t[1][6:]] = float(t[2])
+                elif ll is None and code == b"100" and len(t) >= 11:
+                    ll = (float(t[9]), float(t[10]))
+                elif ll is None and code == b"101" and len(t) >= 6:
+                    ll = (float(t[4]), float(t[5]))
+                elif ll is None and code in (b"102", b"1300", b"1201") and len(t) >= 4:
+                    ll = (float(t[2]), float(t[3])) if code == b"102" else (float(t[1]), float(t[2]))
+            except ValueError:
+                pass
+        abschliessen()
+    return plaetze
+
+
+class Szenerie:
+    """Index aller apt.dat-Dateien (zwischengespeichert in einer JSON-Datei; neu gelesen wird nur eine Datei, deren
+    Größe oder Änderungszeit sich geändert hat). Der erste Aufbau liest Global Airports ganz (einige Sekunden): im
+    Plugin deshalb nur im Hintergrundfaden aufrufen."""
+
+    def __init__(self, xp_ordner, cache_pfad):
+        self.xp = xp_ordner
+        self.cache_pfad = cache_pfad
+        self.dateien = []
+        self.index = {}
+
+    def laden(self):
+        try:
+            with open(self.cache_pfad, encoding="utf-8") as f:
+                alt = json.load(f)
+        except (OSError, ValueError):
+            alt = {}
+        self.dateien = aptdat_dateien(self.xp)
+        neu, geaendert = {}, False
+        for d in self.dateien:
+            try:
+                st = os.stat(d)
+            except OSError:
+                continue
+            stempel = [int(st.st_mtime), st.st_size]
+            if d in alt and alt[d].get("stempel") == stempel:
+                neu[d] = alt[d]
+            else:
+                neu[d] = {"stempel": stempel, "plaetze": datei_index(d)}
+                geaendert = True
+        self.index = neu
+        if geaendert or set(alt) != set(neu):
+            tmp = self.cache_pfad + ".neu"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(neu, f)
+            os.replace(tmp, self.cache_pfad)
+        return self
+
+    def platz(self, lat, lon):
+        """(ICAO, apt.dat-Pfad, Byte-Lage) des nächsten Flughafens höchstens PLATZ_MAX_M entfernt; die Definition
+        aus der Datei mit Vorrang. None, wenn keiner in der Nähe ist."""
+        k = math.cos(math.radians(lat))
+        beste = None
+        for d in self.dateien:
+            for icao, (lage, la, lo) in self.index.get(d, {}).get("plaetze", {}).items():
+                dist = math.hypot(math.radians(la - lat) * ERDE_M, math.radians(lo - lon) * ERDE_M * k)
+                if dist <= PLATZ_MAX_M and (beste is None or dist < beste[0]):
+                    beste = (dist, icao)
+        if beste is None:
+            return None
+        for d in self.dateien:                          # Vorrangfolge: erste Datei mit diesem Platz
+            p = self.index.get(d, {}).get("plaetze", {}).get(beste[1])
+            if p:
+                return beste[1], d, p[0]
+        return None
+
+
+def platz_lesen(pfad, lage):
+    """Zeilen eines Flughafens ab seiner Kopfzeile bis zum nächsten Flughafen."""
+    zeilen = []
+    with open(pfad, "rb") as f:
+        f.seek(lage)
+        zeilen.append(f.readline().decode("latin-1"))
+        for roh in f:
+            code = roh[:5].split(b" ", 1)[0]
+            if code in (b"1", b"16", b"17", b"99"):
+                break
+            zeilen.append(roh.decode("latin-1"))
+    return zeilen
+
+
+class Netz:
+    """Servicestraßen und Depots eines Flughafens (Weltkoordinaten)."""
+
+    def __init__(self, zeilen):
+        self.knoten = {}                                # id → (lat, lon)
+        self.kanten = []                                # (id1, id2, gegenverkehr)
+        self.depots = []                                # (lat, lon, {typen})
+        for z in zeilen:
+            t = z.split()
+            if not t:
+                continue
+            try:
+                if t[0] == "1201" and len(t) >= 5:
+                    self.knoten[t[4]] = (float(t[1]), float(t[2]))
+                elif t[0] == "1206" and len(t) >= 3:
+                    self.kanten.append((t[1], t[2], len(t) < 4 or t[3] != "oneway"))
+                elif t[0] == "1400" and len(t) >= 5:
+                    self.depots.append((float(t[1]), float(t[2]), {t[4]}))
+                elif t[0] == "1401" and len(t) >= 5:
+                    self.depots.append((float(t[1]), float(t[2]), set(t[4].split("|"))))
+            except ValueError:
+                continue
+
+    def leer(self):
+        return not self.kanten
+
+
+# ------------------------------------------------------------------------------------------- Flugzeug-Rechteck
+
+def rechteck_aus_umriss(umriss):
+    """(xmin, xmax, zmin, zmax) aus einem Umriss {"rumpf": [...], "fluegel": [...]} (Profil-Koordinaten)."""
+    pts = [p for teil in (umriss.get("rumpf") or []) + (umriss.get("fluegel") or []) for p in teil]
+    if not pts:
+        return None
+    return (min(p[0] for p in pts), max(p[0] for p in pts), min(p[1] for p in pts), max(p[1] for p in pts))
+
+
+def umriss_aus_acf(acf, nase_ft):
+    """Draufsicht des Flugzeugs aus der .acf (Rumpf-Querschnitte _body/N/_geo_xyz, Flügel _wing/N) in Profil-
+    Koordinaten; Verfahren wie im Prüfwerkzeug szm_simload.umriss. nase_ft = aircraft.nose_offset_ft.z des Profils."""
+    koerper, teil, fluegel = {}, {}, {}
+    mb = re.compile(r"P _body/(\d+)/_geo_xyz/(\d+),(\d+),([02]) (\S+)")
+    mt = re.compile(r"P _body/(\d+)/_part_([xz]) (\S+)")
+    mw = re.compile(r"P _wing/(\d+)/(_Croot|_Ctip|_semilen_SEG|_sweep_design|_dihed_design|_part_x|_part_z) (\S+)")
+    try:
+        with open(acf, encoding="latin-1", errors="replace") as f:
+            for z in f:
+                if not z.startswith("P _"):
+                    continue
+                m = mb.match(z)
+                if m:
+                    koerper.setdefault(int(m[1]), {}).setdefault(int(m[2]), {}).setdefault(int(m[3]), {})[int(m[4])] = float(m[5])
+                    continue
+                m = mt.match(z) or mw.match(z)
+                if m:
+                    (teil if z.startswith("P _body") else fluegel).setdefault(int(m[1]), {})[m[2]] = float(m[3])
+    except OSError:
+        return None
+    rumpf = []
+    for k, stationen in sorted(koerper.items()):
+        px, pz = teil.get(k, {}).get("x", 0.0), teil.get(k, {}).get("z", 0.0)
+        reihe = []
+        for i in sorted(stationen):
+            pts = [p for p in stationen[i].values() if 0 in p and 2 in p]
+            if pts:
+                reihe.append((max(abs(p[0]) for p in pts), sum(p[2] for p in pts) / len(pts)))
+        if len(reihe) < 3 or max(b for b, _ in reihe) <= 0:
+            continue
+        rumpf.append([[(px - b) * FT, (pz + zz - nase_ft) * FT] for b, zz in reihe] +
+                     [[(px + b) * FT, (pz + zz - nase_ft) * FT] for b, zz in reversed(reihe)])
+    flaechen = []
+    for w in fluegel.values():
+        s = w.get("_semilen_SEG", 0.0) * math.cos(math.radians(w.get("_dihed_design", 0.0)))
+        if s < 0.3:
+            continue
+        cr, ct = w.get("_Croot", 0.0), w.get("_Ctip", 0.0)
+        x0, z0 = w.get("_part_x", 0.0), w.get("_part_z", 0.0) - nase_ft
+        seite = math.copysign(1, x0)
+        x1, zv = x0 + seite * s, z0 + s * math.tan(math.radians(w.get("_sweep_design", 0.0)))
+        flaechen.append([[x0 * FT, (z0 - cr / 4) * FT], [x1 * FT, (zv - ct / 4) * FT],
+                         [x1 * FT, (zv + 3 * ct / 4) * FT], [x0 * FT, (z0 + 3 * cr / 4) * FT]])
+    return {"rumpf": rumpf, "fluegel": flaechen} if rumpf or flaechen else None
+
+
+def rechteck_aus_profil(profil):
+    """Ersatz ohne .acf: Rechteck um die Punkte und die Standplätze aller Fahrzeuge."""
+    pts = [(p["at"].get("x", 0.0), p["at"].get("z", 0.0)) for p in profil.get("points") or [] if p.get("at")]
+    for cfg in (profil.get("configs") or {}).values():
+        pts += [(v["pos"]["x"], v["pos"]["z"]) for v in cfg.get("vehicles") or [] if v.get("pos")]
+    if not pts:
+        return None
+    return (min(p[0] for p in pts), max(p[0] for p in pts), min(0.0, min(p[1] for p in pts)), max(p[1] for p in pts))
+
+
+# ------------------------------------------------------------------------------------------- Wegesuche
+
+def _strecken_abstand(a, b, c, d):
+    """Kleinster Abstand der Strecken a–b und c–d (0, wenn sie sich schneiden)."""
+    def kreuz(o, p, q):
+        return (p[0] - o[0]) * (q[1] - o[1]) - (p[1] - o[1]) * (q[0] - o[0])
+    d1, d2, d3, d4 = kreuz(c, d, a), kreuz(c, d, b), kreuz(a, b, c), kreuz(a, b, d)
+    if ((d1 > 0) != (d2 > 0)) and ((d3 > 0) != (d4 > 0)) and d1 and d2 and d3 and d4:
+        return 0.0
+
+    def punkt_strecke(p, s, e):
+        sx, sz = e[0] - s[0], e[1] - s[1]
+        l2 = sx * sx + sz * sz
+        t = 0.0 if l2 < 1e-12 else max(0.0, min(1.0, ((p[0] - s[0]) * sx + (p[1] - s[1]) * sz) / l2))
+        return math.hypot(p[0] - s[0] - t * sx, p[1] - s[1] - t * sz)
+    return min(punkt_strecke(a, c, d), punkt_strecke(b, c, d), punkt_strecke(c, a, b), punkt_strecke(d, a, b))
+
+
+def _im_vieleck(p, poly):
+    drin = False
+    for i in range(len(poly)):
+        (x1, z1), (x2, z2) = poly[i], poly[i - 1]
+        if (z1 > p[1]) != (z2 > p[1]) and p[0] < (x2 - x1) * (p[1] - z1) / ((z2 - z1) or 1e-12) + x1:
+            drin = not drin
+    return drin
+
+
+class Strassen:
+    """Wegenetz in Profil-Koordinaten ohne Kanten, die dem Flugzeug (Umriss aus Rumpf, Flügeln und Leitwerk) näher
+    als RAND_M kommen. Depots werden einmal an ihre nahen Straßenknoten angebunden."""
+
+    def __init__(self, netz, rahmen, box, umriss=None):
+        self.box = box
+        vielecke = [list(map(tuple, t)) for t in (umriss or {}).get("rumpf", []) + (umriss or {}).get("fluegel", [])]
+        if not vielecke:                                # ohne Umriss: das Rechteck selbst ist das Hindernis
+            vielecke = [[(box[0], box[2]), (box[1], box[2]), (box[1], box[3]), (box[0], box[3])]]
+        self.vielecke = vielecke
+        self.p = {k: rahmen.profil(*ll) for k, ll in netz.knoten.items()}
+        self.vor, self.rueck = {}, {}                   # id → [(nachbar, länge, gegenverkehr)]
+        weit = (box[0] - RAND_M - 1, box[1] + RAND_M + 1, box[2] - RAND_M - 1, box[3] + RAND_M + 1)
+        for a, b, beide in netz.kanten:
+            if a not in self.p or b not in self.p:
+                continue
+            if _schneidet_rechteck(self.p[a], self.p[b], weit) and not self._frei(self.p[a], self.p[b]):
+                continue
+            l = math.dist(self.p[a], self.p[b])
+            richtungen = ((a, b), (b, a)) if beide else ((a, b),)
+            for u, v in richtungen:
+                self.vor.setdefault(u, []).append((v, l, beide))
+                self.rueck.setdefault(v, []).append((u, l, beide))
+        self.im_netz = [k for k in self.p if k in self.vor or k in self.rueck]
+        self.zwischen = []                              # Zwischenknoten der laufenden Suche
+        self.mitte = ((box[0] + box[1]) / 2, (box[2] + box[3]) / 2)
+        self.depots = []                                # (punkt, typen, [(knoten, abstand)])
+        for la, lo, typen in netz.depots:
+            punkt = rahmen.profil(la, lo)
+            if math.dist(punkt, self.mitte) > DEPOT_MAX_M + DEPOT_ANSCHLUSS_MAX_M:
+                continue
+            nahe = [(k, math.dist(self.p[k], punkt)) for k in self.im_netz]
+            nahe = [(k, d) for k, d in nahe if d <= DEPOT_ANSCHLUSS_MAX_M and self._frei(self.p[k], punkt)]
+            if nahe:
+                self.depots.append((punkt, typen, nahe))
+
+    def _frei(self, a, b, ende_frei_m=0.0):
+        """True, wenn die Strecke a–b dem Flugzeug nirgends näher als RAND_M kommt. ende_frei_m: die letzten Meter
+        vor b zählen nicht (b selbst darf am Flugzeug liegen, etwa der Standplatz eines Kontaktfahrzeugs)."""
+        if ende_frei_m > 0:
+            l = math.dist(a, b)
+            if l <= ende_frei_m:
+                return True
+            f = (l - ende_frei_m) / l
+            b = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        for poly in self.vielecke:
+            if _im_vieleck(a, poly) or _im_vieleck(b, poly):
+                return False
+            for i in range(len(poly)):
+                if _strecken_abstand(a, b, poly[i - 1], poly[i]) < RAND_M:
+                    return False
+        return True
+
+    def anschluesse(self, punkt):
+        """Anschlussstellen, von denen ein freies Verbindungsstück (≤ ANSCHLUSS_MAX_M) zu punkt führt: {id: Kosten}.
+        Neben den Straßenknoten zählt auf jeder Straße der Punkt, der punkt am nächsten liegt; er wird als
+        Zwischenknoten (id „@…“) in die Straße eingefügt und von anschluesse_entfernen() wieder herausgenommen."""
+        aus = {}
+        for k in self.im_netz:
+            p = self.p[k]
+            d = math.dist(p, punkt)
+            if d <= ANSCHLUSS_MAX_M and self._frei(p, punkt, ende_frei_m=6.0):
+                aus[k] = d * ABSEITS_FAKTOR
+        gesehen = set()
+        for a in list(self.vor):
+            for b, l, beide in list(self.vor[a]):
+                schluessel = (min(a, b), max(a, b)) if beide else (a, b)
+                if schluessel in gesehen or str(a).startswith("@") or str(b).startswith("@") or l < 1.0:
+                    continue
+                gesehen.add(schluessel)
+                (ax, az), (bx, bz) = self.p[a], self.p[b]
+                t = ((punkt[0] - ax) * (bx - ax) + (punkt[1] - az) * (bz - az)) / (l * l)
+                if t <= 0.02 or t >= 0.98:              # nahe an einem Knoten: der Knoten selbst zählt schon
+                    continue
+                q = (ax + t * (bx - ax), az + t * (bz - az))
+                d = math.dist(q, punkt)
+                if d > ANSCHLUSS_MAX_M or not self._frei(q, punkt, ende_frei_m=6.0):
+                    continue
+                kid = f"@{len(self.zwischen)}"
+                self.zwischen.append((kid, a, b, beide))
+                self.p[kid] = q
+                la, lb = l * t, l * (1 - t)
+                self.vor.setdefault(a, []).append((kid, la, beide))
+                self.rueck.setdefault(kid, []).append((a, la, beide))
+                self.vor.setdefault(kid, []).append((b, lb, beide))
+                self.rueck.setdefault(b, []).append((kid, lb, beide))
+                if beide:
+                    self.vor.setdefault(b, []).append((kid, lb, beide))
+                    self.rueck.setdefault(kid, []).append((b, lb, beide))
+                    self.vor.setdefault(kid, []).append((a, la, beide))
+                    self.rueck.setdefault(a, []).append((kid, la, beide))
+                aus[kid] = d * ABSEITS_FAKTOR
+        return aus
+
+    def anschluesse_entfernen(self):
+        """Nimmt die Zwischenknoten aus anschluesse() wieder aus dem Netz."""
+        if not self.zwischen:
+            return
+        weg = {kid for kid, *_ in self.zwischen}
+        for tab in (self.vor, self.rueck):
+            for kid in weg:
+                tab.pop(kid, None)
+            for k in list(tab):
+                tab[k] = [e for e in tab[k] if e[0] not in weg]
+        for kid in weg:
+            self.p.pop(kid, None)
+        self.zwischen = []
+
+    def _dijkstra(self, start, nachbarn):
+        dist, vorg, offen = dict(start), {k: None for k in start}, [(c, k) for k, c in start.items()]
+        heapq.heapify(offen)
+        while offen:
+            c, k = heapq.heappop(offen)
+            if c > dist.get(k, math.inf):
+                continue
+            for n, l, _ in nachbarn.get(k, ()):
+                nc = c + l
+                if nc < dist.get(n, math.inf):
+                    dist[n], vorg[n] = nc, k
+                    heapq.heappush(offen, (nc, n))
+        return dist, vorg
+
+    def _herkunft(self, dist, typ):
+        """Ziel bzw. Herkunft im Netz: (Knoten, Depot-Punkt oder None, Weglänge). Depot des Typs, sonst Fernpunkt."""
+        gesucht = set(TYPEN.get(typ, ()))
+        beste = None
+        if gesucht:
+            for punkt, typen, nahe in self.depots:
+                if not (typen & gesucht):
+                    continue
+                for k, d in nahe:
+                    if k in dist and dist[k] + d <= DEPOT_MAX_M and (beste is None or dist[k] + d < beste[2]):
+                        beste = (k, punkt, dist[k] + d)
+        if beste:
+            return beste
+        fern = [(math.dist(self.p[k], self.mitte), k) for k, kd in dist.items() if FERN_M <= kd <= FERN_BIS_M]
+        if not fern:                                    # lange Straßenstücke: erster Knoten jenseits von FERN_M
+            weiter = [(kd, k) for k, kd in dist.items() if kd > FERN_BIS_M and not str(k).startswith("@")]
+            fern = [(0.0, min(weiter)[1])] if weiter else []
+        if fern:
+            k = max(fern)[1]
+            return k, None, dist[k]
+        return None
+
+    def weg(self, punkt, typ, anfahrt, ohne=()):
+        """Weg zwischen Herkunft/Ziel und punkt (Anschluss an den Nahbereich) als Profil-Punktfolge in Fahrtrichtung:
+        Anfahrt = Herkunft … punkt (ohne punkt), Abfahrt = (ohne punkt) … Ziel. Liefert (Punkte, Depot ja/nein,
+        Anschlussknoten) oder None. ohne: Anschlussknoten, die nicht genommen werden dürfen."""
+        try:
+            return self._weg(punkt, typ, anfahrt, ohne)
+        finally:
+            self.anschluesse_entfernen()
+
+    def _weg(self, punkt, typ, anfahrt, ohne):
+        start = {k: c for k, c in self.anschluesse(punkt).items()
+                 if k not in ohne and ("@", round(self.p[k][0], 1), round(self.p[k][1], 1)) not in ohne}
+        if not start:
+            return None
+        # Anfahrt: rückwärts vom Anschluss suchen (über die Gegenrichtung der Kanten), Abfahrt: vorwärts
+        dist, vorg = self._dijkstra(start, self.rueck if anfahrt else self.vor)
+        h = self._herkunft(dist, typ)
+        if h is None:
+            return None
+        k, depot, _ = h
+        kette = []                                      # vom Herkunftsknoten bis zum Anschlussknoten
+        while k is not None:
+            kette.append(k)
+            k = vorg[k]
+        if not anfahrt:
+            kette.reverse()                             # Abfahrt: Anschluss … Zielknoten
+        pts = [self.p[k] for k in kette]
+        beide = []
+        for a, b in zip(kette, kette[1:]):
+            beide.append(any(n == b and g for n, _, g in self.vor.get(a, ())))
+        if anfahrt:
+            # kette läuft Herkunft → Anschluss; die Kanten wurden rückwärts gefunden, die Folge ist schon richtig
+            pts = _rechts_versetzen(pts, beide, SPUR_M)
+            if depot:
+                pts = [depot] + pts
+        else:
+            pts = _rechts_versetzen(pts, beide, SPUR_M)
+            if depot:
+                pts = pts + [depot]
+        pts = _ausduennen(_glaetten(pts, GLAETTEN_M), ABSTAND_MIN_M)
+        k_an = kette[-1] if anfahrt else kette[0]
+        k_an = ("@", round(self.p[k_an][0], 1), round(self.p[k_an][1], 1)) if str(k_an).startswith("@") else k_an
+        return pts, (depot is not None), k_an
+
+
+# ------------------------------------------------------------------------------------------- Schleifenprüfung
+
+# Wenderadien je Fahrzeugtyp in Metern. SimLoad nennt sie nur im Editor (Katalog des Plugins); Catering 7 m ist dort
+# abgelesen, die übrigen sind geschätzt (wie im Prüfwerkzeug entwicklung/pfad_engine.js).
+RADIUS = {"belt": 5, "belt_manual": 5, "catering": 7, "bagcart": 4, "water": 6, "lav": 6, "fuel_small": 6, "fuel": 7,
+          "gpu": 3, "stairs": 6, "pmr": 6, "cleaning": 5, "bus": 9, "loader": 8, "uld": 7}
+TAU = 2 * math.pi
+
+
+def _modt(a):
+    return a % TAU
+
+
+def _schritt(q, art, t):
+    if art == "L":
+        return (q[0] + math.sin(q[2] + t) - math.sin(q[2]), q[1] - math.cos(q[2] + t) + math.cos(q[2]), q[2] + t)
+    if art == "R":
+        return (q[0] - math.sin(q[2] - t) + math.sin(q[2]), q[1] + math.cos(q[2] - t) - math.cos(q[2]), q[2] - t)
+    return (q[0] + math.cos(q[2]) * t, q[1] + math.sin(q[2]) * t, q[2])
+
+
+def _dubins(q0, q1, rho):
+    """Kürzester Dubins-Weg wie in SimLoads Editor: (Länge, Drehung in Bogenmaß) oder None."""
+    dx, dy = q1[0] - q0[0], q1[1] - q0[1]
+    D = math.hypot(dx, dy)
+    d = D / rho
+    th = _modt(math.atan2(dy, dx)) if D > 1e-9 else 0.0
+    a, b = _modt(q0[2] - th), _modt(q1[2] - th)
+    sa, sb, ca, cb, cab, d2 = math.sin(a), math.sin(b), math.cos(a), math.cos(b), math.cos(a - b), d * d
+    kand = []
+    ps = 2 + d2 - 2 * cab + 2 * d * (sa - sb)
+    if ps >= 0:
+        t1 = math.atan2(cb - ca, d + sa - sb)
+        kand.append(("LSL", (_modt(t1 - a), math.sqrt(ps), _modt(b - t1))))
+    ps = 2 + d2 - 2 * cab + 2 * d * (sb - sa)
+    if ps >= 0:
+        t2 = math.atan2(ca - cb, d - sa + sb)
+        kand.append(("RSR", (_modt(a - t2), math.sqrt(ps), _modt(t2 - b))))
+    ps = -2 + d2 + 2 * cab + 2 * d * (sa + sb)
+    if ps >= 0:
+        p3 = math.sqrt(ps)
+        t3 = math.atan2(-ca - cb, d + sa + sb) - math.atan2(-2, p3)
+        kand.append(("LSR", (_modt(t3 - a), p3, _modt(t3 - _modt(b)))))
+    ps = -2 + d2 + 2 * cab - 2 * d * (sa + sb)
+    if ps >= 0:
+        p4 = math.sqrt(ps)
+        t4 = math.atan2(ca + cb, d - sa - sb) - math.atan2(2, p4)
+        kand.append(("RSL", (_modt(a - t4), p4, _modt(b - t4))))
+    tmp = (6 - d2 + 2 * cab + 2 * d * (sa - sb)) / 8
+    if abs(tmp) <= 1:
+        ph = math.atan2(ca - cb, d - sa + sb)
+        pp = _modt(TAU - math.acos(tmp))
+        tt = _modt(a - ph + _modt(pp / 2))
+        kand.append(("RLR", (tt, pp, _modt(a - b - tt + _modt(pp)))))
+    tmp = (6 - d2 + 2 * cab + 2 * d * (sb - sa)) / 8
+    if abs(tmp) <= 1:
+        ph2 = math.atan2(ca - cb, d + sa - sb)
+        pp2 = _modt(TAU - math.acos(tmp))
+        tt2 = _modt(-a - ph2 + pp2 / 2)
+        kand.append(("LRL", (tt2, pp2, _modt(_modt(b) - a - tt2 + _modt(pp2)))))
+    beste = None
+    for w, p in kand:
+        q = (0.0, 0.0, q0[2])
+        for k in range(3):
+            q = _schritt(q, w[k], p[k])
+        if math.hypot(q0[0] + q[0] * rho - q1[0], q0[1] + q[1] * rho - q1[1]) > 0.05 * max(1, rho):
+            continue
+        laenge = sum(p) * rho
+        if beste is None or laenge < beste[0]:
+            beste = (laenge, (p[0] + p[2]) if w[1] == "S" else sum(p))
+    return beste
+
+
+def schleifen(v, teil):
+    """Abschnittsnummern einer Anfahrt bzw. Abfahrt, in denen SimLoad eine Schleife fährt (Kurs an den Punkten wie
+    im Editor: fest am Standplatz, von Hand gesetzt oder Mittel aus ein- und ausgehender Richtung)."""
+    r = v[teil]
+    knoten, rueck = r["nodes"], [bool(s.get("reverse")) for s in r["segments"]]
+    if not knoten or len(rueck) != len(knoten):
+        return []
+    f = {"x": v["pos"]["x"], "z": v["pos"]["z"]}
+    pts = knoten + [f] if teil == "arrival" else [f] + knoten
+    n, fi = len(rueck), (len(rueck) if teil == "arrival" else 0)
+    kurse = []
+    for k, p in enumerate(pts):
+        if k == fi:
+            kurse.append(v["pos"].get("h", 0.0))
+            continue
+        if isinstance(p.get("hdg"), (int, float)):
+            kurse.append(p["hdg"])
+            continue
+        sx = sz = 0.0
+        for (ax, az, bx, bz, rv) in ([(pts[k - 1]["x"], pts[k - 1]["z"], p["x"], p["z"], rueck[k - 1])] if k > 0 else []) + \
+                ([(p["x"], p["z"], pts[k + 1]["x"], pts[k + 1]["z"], rueck[k])] if k < n else []):
+            l = math.hypot(bx - ax, bz - az)
+            if l > 1e-6:
+                s = -1 if rv else 1
+                sx += (bx - ax) / l * s
+                sz += (bz - az) / l * s
+        kurse.append((math.degrees(math.atan2(sx, -sz)) + 360) % 360)
+    rho = RADIUS.get(v.get("type"), 6)
+    aus = []
+    for i in range(n):
+        A, B, rv = pts[i], pts[i + 1], rueck[i]
+
+        def th(h):
+            return math.radians(90 - (h + (180 if rv else 0)))
+        db = _dubins((A["x"], -A["z"], th(kurse[i])), (B["x"], -B["z"], th(kurse[i + 1])), rho)
+        sehne = math.hypot(B["x"] - A["x"], B["z"] - A["z"])
+        if db is None or db[1] > 4.4 or db[0] > sehne + 2.6 * math.pi * rho:
+            aus.append(i)
+    return aus
+
+
+# ------------------------------------------------------------------------------------------- Profil umbauen
+
+VERSUCHE = 8                 # so oft wird bei Schleifen ein Punkt entfernt oder ein anderer Anschluss genommen
+
+
+def _nah(x, z, box):
+    return _abstand_rechteck(x, z, box) <= NAH_M
+
+
+def _teil_bauen(v, teil, strassen, box):
+    """Neue Anfahrt bzw. Abfahrt (route-dict) ohne Schleifen oder None. Bei einer Schleife im neuen Teil wird der
+    Straßenpunkt daran entfernt; liegt sie am Anschluss oder im Nahbereich, wird ein anderer Anschlussknoten
+    versucht."""
+    r = v.get(teil) or {}
+    knoten, abschnitte = list(r.get("nodes") or []), list(r.get("segments") or [])
+    if len(abschnitte) != len(knoten) or not v.get("pos"):
+        return None
+    ende = (v["pos"]["x"], v["pos"]["z"])
+    anfahrt = teil == "arrival"
+    if anfahrt:
+        k = 0                                           # erster Punkt im Nahbereich
+        while k < len(knoten) and not _nah(knoten[k]["x"], knoten[k]["z"], box):
+            k += 1
+        anschluss = (knoten[k]["x"], knoten[k]["z"]) if k < len(knoten) else ende
+    else:
+        k = 0                                           # Punkte im Nahbereich am Anfang der Abfahrt
+        while k < len(knoten) and _nah(knoten[k]["x"], knoten[k]["z"], box):
+            k += 1
+        anschluss = (knoten[k - 1]["x"], knoten[k - 1]["z"]) if k else ende
+    ohne = set()
+    for _ in range(VERSUCHE):
+        w = strassen.weg(anschluss, v.get("type"), anfahrt, ohne)
+        if not w:
+            return None
+        pts, depot, knoten_an = w
+        weg_pts = list(pts)
+        for _ in range(VERSUCHE):
+            neu = [{"x": round(x, 2), "z": round(z, 2)} for x, z in weg_pts]
+            if anfahrt:
+                if knoten and knoten[0].get("stop_s"):  # Wartezeit am Einstieg bleibt
+                    neu[0]["stop_s"] = knoten[0]["stop_s"]
+                probe = {"nodes": neu + knoten[k:], "segments": [{"reverse": False} for _ in neu] + abschnitte[k:]}
+                erste_neue, letzte_neue = 0, len(neu) - 1      # Abschnitt i führt von Punkt i nach i+1
+            else:
+                probe = {"nodes": knoten[:k] + neu, "segments": abschnitte[:k] + [{"reverse": False} for _ in neu]}
+                erste_neue, letzte_neue = k + 1, k + len(neu) - 1   # Abschnitt i führt zu Punkt i
+            fehler = schleifen(dict(v, **{teil: probe}), teil)
+            if not fehler:
+                return probe, depot
+            i = fehler[0]
+            # Punkt, der entfernt werden darf: Straßenpunkte, nicht Einstieg/Ausstieg (Depot oder Fernpunkt)
+            if anfahrt:
+                kandidat = i + 1 if 0 < i + 1 <= letzte_neue else (i if 0 < i <= letzte_neue else None)
+            else:
+                j = i - k                                # Index in neu für den Zielpunkt von Abschnitt i
+                kandidat = j if 0 <= j < len(neu) - 1 else None
+            if kandidat is None or len(weg_pts) <= 2:
+                break
+            del weg_pts[kandidat]
+        ohne.add(knoten_an)
+    return None
+
+
+def fahrzeug_umbauen(v, strassen, box):
+    """Neue Anfahrt und Abfahrt für ein Fahrzeug (dict aus dem Profil, wird verändert). Liefert (anfahrt, abfahrt)
+    mit je "depot", "strasse" oder "profil" (unverändert, weil kein schleifenfreier Weg gefunden wurde)."""
+    ergebnis = []
+    for teil in ("arrival", "departure"):
+        b = _teil_bauen(v, teil, strassen, box)
+        if b is None:
+            ergebnis.append("profil")
+            continue
+        v[teil], depot = b
+        ergebnis.append("depot" if depot else "strasse")
+    return tuple(ergebnis)
+
+
+def profil_umbauen(profil, netz, rahmen, box, umriss=None):
+    """Kopie des Profils mit Wegen aus dem Netz für alle Konfigurationen (remote, gate, jetway) und ein Bericht
+    {konfig: {uid: (typ, anfahrt, abfahrt)}}."""
+    neu = copy.deepcopy(profil)
+    strassen = Strassen(netz, rahmen, box, umriss)
+    bericht = {}
+    for name, cfg in (neu.get("configs") or {}).items():
+        bericht[name] = {}
+        for v in cfg.get("vehicles") or []:
+            if v.get("type") in OHNE or v.get("hidden"):
+                continue
+            bericht[name][v.get("uid")] = (v.get("type"),) + fahrzeug_umbauen(v, strassen, box)
+    return neu, bericht
+
+
+def bericht_text(bericht, konfig):
+    """Kurzfassung für das Log: „gate: 9 Depot, 2 Straße, 1 Profil“ (je Anfahrt und Abfahrt gezählt)."""
+    z = {"depot": 0, "strasse": 0, "profil": 0}
+    for _typ, an, ab in (bericht.get(konfig) or {}).values():
+        z[an] += 1
+        z[ab] += 1
+    return f"{konfig}: {z['depot']} Depot, {z['strasse']} Straße, {z['profil']} wie im Profil"
+
+
+def nase_aus_log(log_text, acf_datei):
+    """Letzte SimLoad-Angabe „Aircraft: <acf> … nose N m ahead of the position“ für diese .acf, sonst None."""
+    m = None
+    for m in re.finditer(r"\[SLM\] Aircraft: " + re.escape(acf_datei) + r" .*?nose (-?[\d.]+) m ahead", log_text):
+        pass
+    return float(m.group(1)) if m else None

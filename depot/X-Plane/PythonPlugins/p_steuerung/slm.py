@@ -63,6 +63,22 @@ wie im SimLoad-Fenster: je Schritt „Estimated: N minutes“ (Schritte pax, car
   P_SLM/dauer/gesamt      gemessene Dauer der letzten Abfertigung (Start bis „Beladung fertig“, can_view_loadsheet)
                           mit diesem Tempo und Flugzeug; gemerkt im Abschnitt „slm“ → „dauer“; ohne Messung -1.
 
+Wege-Brücke (p_steuerung/wege.py): Fahrzeuge kommen über die Servicestraßen des Flughafens statt vom festen
+Einstiegspunkt des Profils. Ablauf (Klasse Wege unten):
+  - Beim Start liest ein Hintergrundfaden den Index aller apt.dat-Dateien (zwischengespeichert in
+    Output/preferences/P_Wege_Index.json; der erste Aufbau dauert einige Sekunden).
+  - Steht das Flugzeug am Boden still (Geschwindigkeit unter 0,5 m/s seit WEGE_STILL_S, alle Triebwerke aus), läuft
+    keine Abfertigung und ist das Profil nicht gesperrt, rechnet der Faden die Wege für das aktive Profil an dieser
+    Stelle (alle drei Konfigurationen). Neu gerechnet wird, wenn sich Profil oder Lage (mehr als WEGE_NEU_M) ändern.
+  - Das Ergebnis wird in die Profildatei geschrieben, SimLoad liest sie neu ein (anderes angebotenes Profil wählen und
+    zurück), danach kommt die Originaldatei sofort wieder an ihren Platz (Sicherung vorher in
+    Output/preferences/P_Wege_Sicherung; liegt dort beim Start noch eine, wird sie zurückgespielt). Auf der Platte
+    steht also immer das installierte Profil; die Wege gelten nur in SimLoads Arbeitskopie.
+  - Ohne Wegedaten, ohne zweites Profil zum Neueinlesen oder ohne Nasenangabe von SimLoad im Log bleibt das
+    installierte Profil; ebenso je Fahrzeug, wenn kein Weg gefunden wird.
+  P_SLM/wege_umschalten   Wege-Brücke an/aus (Grundwert an); Dataref P_SLM/wege/an (1 = an),
+                          P_SLM/wege/stand (0 aus/wartet, 1 rechnet, 2 Wege aktiv, 3 Profil unverändert).
+
 Gemerkt wird die Wahl im Abschnitt „slm“ von P_Steuerung.json (beim ersten Start aus P_SLM_Steuerung.txt übernommen).
 """
 import json
@@ -71,6 +87,7 @@ import os
 import queue
 import random
 import re
+import shutil
 import threading
 import time
 import urllib.request
@@ -78,6 +95,7 @@ import urllib.request
 from XPPython3 import xp
 
 from . import kern
+from . import wege as W
 
 K = "P_SLM"
 SLM_EINST = os.path.join(kern.PREF, "simload_settings.txt")
@@ -104,6 +122,10 @@ NEUSTART_AUS_S = 2                                        # SimLoad so lange aus
 NEUSTART_WARTEN_S = 40                                    # höchstens so lange auf SimLoads Antwort danach warten
 ORT_BEFEHL = {"remote": "SimLoadManager/LocationRemote", "gate": "SimLoadManager/LocationGateNoJetway",
               "jetway": "SimLoadManager/LocationJetway"}  # SimLoad-Standplatz (state.location) → Befehl
+WEGE_STILL_S = 10                                         # so lange stillstehen, bevor die Wege gerechnet werden
+WEGE_NEU_M = 5.0                                          # ab dieser Verschiebung wird neu gerechnet
+WEGE_INDEX = os.path.join(kern.PREF, "P_Wege_Index.json")
+WEGE_SICHERUNG = os.path.join(kern.PREF, "P_Wege_Sicherung")
 HAND_FELDER = ("manual_pax", "manual_cargo", "manual_fuel", "manual_fltnum", "manual_orig", "manual_dest",
                "manual_std", "manual_sta", "manual_max_pax")
 
@@ -295,6 +317,8 @@ class Steuerung:
           lambda: self.tempo_faktor("e"))
         B("P_SLM/paxvar_umschalten", "SimLoad: Passagier-Schwankung an/aus (SimLoad startet kurz neu)",
           self.paxvar_umschalten)
+        self.wege = Wege(self)
+        B("P_SLM/wege_umschalten", "SimLoad: Wege über die Servicestraßen an/aus", self.wege.umschalten)
 
     # ---------------------------------------------------------------- gemerkte Wahl
 
@@ -606,6 +630,7 @@ class Steuerung:
     def flugzeug_gewechselt(self):
         """Nach dem Laden eines Flugzeugs: wie beim Start die feste Wahl anwenden."""
         self.erster, self.stand, self.mess_start = True, None, None
+        self.wege.flugzeug_gewechselt()
 
     # ---------------------------------------------------------------- Dauer
 
@@ -795,6 +820,7 @@ class Steuerung:
             self._neustart_takt(jetzt)
         if self.v.offen:                                        # eine Sache zur Zeit, wie bisher
             return
+        self.wege.takt(jetzt)
         if self.sofort_bis and self.zustand:
             if self.zustand.get("can_force_load") and jetzt >= self.sofort_ab:
                 return self._sofort_senden()
@@ -810,6 +836,7 @@ class Steuerung:
 
     def ende(self):
         self.wunsch_eintragen()
+        self.wege.ende()
         self.v.ende()
 
     # ---------------------------------------------------------------- für das Fenster
@@ -827,3 +854,206 @@ class Steuerung:
         self.v.aktion("select_vehicle_profile", datei)
         self.stand = None
         return True
+
+
+# ------------------------------------------------------------------------------------------- Wege-Brücke
+
+class Wege:
+    """Wege über die Servicestraßen in SimLoads Arbeitskopie des Profils bringen (siehe Kopf dieser Datei)."""
+
+    def __init__(self, st):
+        self.st = st
+        self.m = st.m
+        self.d_an = kern.Wert("P_SLM/wege/an")
+        self.d_stand = kern.Wert("P_SLM/wege/stand")
+        self.szenerie = None                                    # wird im Hintergrund geladen
+        self.ergebnisse = queue.Queue()                         # fertige Rechnungen aus dem Faden
+        self.laeuft = False                                     # eine Rechnung zur Zeit
+        self.still_seit = None
+        self.zuletzt = None                                     # (Profildatei, lat, lon, Kurs) der letzten Rechnung
+        self.anzeigen()
+        self._sicherungen_zurueck()
+        threading.Thread(target=self._index_laden, name="P_SLM_Wege", daemon=True).start()
+
+    # ---------------------------------------------------------------- an/aus
+
+    def an(self):
+        return self.m.get("wege", True) is not False
+
+    def anzeigen(self):
+        self.d_an.wert = int(self.an())
+
+    def umschalten(self):
+        self.m["wege"] = not self.an()
+        kern.merken()
+        self.anzeigen()
+        self.zuletzt = None
+        if self.an():
+            kern.meldung("Wege über die Servicestraßen an (gilt ab dem nächsten Stillstand)", K)
+        else:
+            self.d_stand.wert = 0
+            kern.meldung("Wege über die Servicestraßen aus (Profil wird beim nächsten Neueinlesen wieder wie "
+                         "installiert; sofort: Flugzeug neu laden oder Profil im SimLoad-Fenster neu wählen)", K)
+
+    def flugzeug_gewechselt(self):
+        self.zuletzt, self.still_seit = None, None
+
+    # ---------------------------------------------------------------- Sicherung der Profildatei
+
+    @staticmethod
+    def _profilpfad(datei):
+        return os.path.join(kern.SLM_ORDNER, "profiles", datei)
+
+    def _sicherungen_zurueck(self):
+        """Liegt noch eine Sicherung (X-Plane brach zwischen Schreiben und Zurückspielen ab), zurückspielen."""
+        if not os.path.isdir(WEGE_SICHERUNG):
+            return
+        for datei in os.listdir(WEGE_SICHERUNG):
+            if datei.endswith(".slmprofile"):
+                try:
+                    os.replace(os.path.join(WEGE_SICHERUNG, datei), self._profilpfad(datei))
+                    kern.meldung(f"Wege: Profil „{datei}“ aus der Sicherung zurückgespielt", K)
+                except OSError as e:
+                    kern.meldung(f"Wege: Sicherung „{datei}“ nicht zurückgespielt ({e})", K)
+
+    def _zurueck(self, datei):
+        quelle = os.path.join(WEGE_SICHERUNG, datei)
+        try:
+            os.replace(quelle, self._profilpfad(datei))
+        except OSError as e:
+            kern.meldung(f"Wege: Originalprofil „{datei}“ nicht zurückgespielt ({e})", K)
+
+    # ---------------------------------------------------------------- Hintergrund
+
+    def _index_laden(self):
+        try:
+            self.szenerie = W.Szenerie(kern.SYSTEM, WEGE_INDEX).laden()
+            self.ergebnisse.put(("meldung", f"Wege: Index von {len(self.szenerie.dateien)} apt.dat-Dateien bereit"))
+        except Exception as e:                                  # Faden darf X-Plane nie stören
+            self.ergebnisse.put(("meldung", f"Wege: apt.dat-Index nicht gelesen ({e})"))
+
+    def _rechnen(self, auftrag):
+        """Im Faden: Wege rechnen und die Profildatei (nach Sicherung) mit dem Ergebnis überschreiben."""
+        datei = auftrag["datei"]
+        try:
+            pfad = self._profilpfad(datei)
+            with open(pfad, encoding="utf-8") as f:
+                profil = json.load(f)
+            platz = self.szenerie.platz(auftrag["lat"], auftrag["lon"])
+            if not platz:
+                return self.ergebnisse.put(("fertig", auftrag, None, "kein Flughafen in der Nähe"))
+            icao, apt, lage = platz
+            netz = W.Netz(W.platz_lesen(apt, lage))
+            if netz.leer():
+                return self.ergebnisse.put(("fertig", auftrag, None, f"{icao}: keine Servicestraßen in der apt.dat"))
+            nase_ft = ((profil.get("aircraft") or {}).get("nose_offset_ft") or {}).get("z", 0.0)
+            umriss = W.umriss_aus_acf(auftrag["acf"], nase_ft)
+            box = (W.rechteck_aus_umriss(umriss) if umriss else None) or W.rechteck_aus_profil(profil)
+            if not box:
+                return self.ergebnisse.put(("fertig", auftrag, None, "Flugzeugumriss unbekannt"))
+            rahmen = W.Rahmen(auftrag["lat"], auftrag["lon"], auftrag["psi"], auftrag["nase"])
+            neu, bericht = W.profil_umbauen(profil, netz, rahmen, box, umriss)
+            os.makedirs(WEGE_SICHERUNG, exist_ok=True)
+            shutil.copy2(pfad, os.path.join(WEGE_SICHERUNG, datei))
+            tmp = pfad + ".p_wege"
+            with open(tmp, "w", encoding="utf-8") as f:
+                json.dump(neu, f, ensure_ascii=False, indent=1)
+            os.replace(tmp, pfad)
+            herkunft = os.path.basename(os.path.dirname(os.path.dirname(apt)))
+            text = f"{icao} ({herkunft}) – " + "; ".join(W.bericht_text(bericht, k) for k in sorted(bericht))
+            self.ergebnisse.put(("fertig", auftrag, True, text))
+        except Exception as e:
+            self.ergebnisse.put(("fertig", auftrag, None, f"Fehler beim Rechnen ({e})"))
+
+    # ---------------------------------------------------------------- Takt (Hauptfaden)
+
+    def _nase(self, acf_datei):
+        """SimLoads Angabe „nose N m ahead of the position“ aus den letzten 4 MB von Log.txt."""
+        try:
+            with open(os.path.join(kern.SYSTEM, "Log.txt"), "rb") as f:
+                f.seek(0, 2)
+                f.seek(max(0, f.tell() - 4 * 1024 * 1024))
+                return W.nase_aus_log(f.read().decode("utf-8", errors="replace"), acf_datei)
+        except OSError:
+            return None
+
+    def _still(self, jetzt):
+        """True, wenn das Flugzeug seit WEGE_STILL_S am Boden steht und kein Triebwerk läuft."""
+        boden = kern.lies("sim/flightmodel/failures/onground_any")
+        gs = kern.lies("sim/flightmodel/position/groundspeed")
+        n = int(kern.lies("sim/aircraft/engine/acf_num_engines") or 0)
+        laufen = any((kern.lies("sim/flightmodel/engine/ENGN_running", i) or 0) for i in range(min(n, 8)))
+        if not boden or gs is None or gs > 0.5 or laufen:
+            self.still_seit = None
+            return False
+        if self.still_seit is None:
+            self.still_seit = jetzt
+        return jetzt - self.still_seit >= WEGE_STILL_S
+
+    def takt(self, jetzt):
+        while True:
+            try:
+                e = self.ergebnisse.get_nowait()
+            except queue.Empty:
+                break
+            if e[0] == "meldung":
+                kern.meldung(e[1], K)
+            else:
+                self._fertig(*e[1:])
+        if not self.an() or self.laeuft or self.szenerie is None or self.st.neustart:
+            return
+        z = self.st.zustand or {}
+        v = z.get("vehicles") or {}
+        datei = v.get("file")
+        if not datei or z.get("ops_running") or v.get("locked") or not self._still(jetzt):
+            return
+        lat = kern.lies("sim/flightmodel/position/latitude")
+        lon = kern.lies("sim/flightmodel/position/longitude")
+        psi = kern.lies("sim/flightmodel/position/true_psi")
+        if lat is None or lon is None or psi is None:
+            return
+        if self.zuletzt:
+            d, la, lo, ps = self.zuletzt
+            weg = math.hypot(math.radians(lat - la) * W.ERDE_M,
+                             math.radians(lon - lo) * W.ERDE_M * math.cos(math.radians(lat)))
+            if d == datei and weg < WEGE_NEU_M and abs((psi - ps + 180) % 360 - 180) < 3:
+                return
+        self.zuletzt = (datei, lat, lon, psi)
+        _icao, acf_datei, acf_pfad = kern.flugzeug()
+        nase = self._nase(acf_datei)
+        if nase is None:
+            self.d_stand.wert = 3
+            return kern.meldung(f"Wege: SimLoad-Nasenangabe für {acf_datei} nicht im Log – Profil bleibt", K)
+        if not [p for p in v.get("profiles") or [] if p.get("file") != datei]:
+            self.d_stand.wert = 3
+            return kern.meldung("Wege: kein zweites Profil zum Neueinlesen – Profil bleibt wie installiert", K)
+        self.laeuft = True
+        self.d_stand.wert = 1
+        auftrag = {"datei": datei, "lat": lat, "lon": lon, "psi": psi, "nase": nase, "acf": acf_pfad}
+        threading.Thread(target=self._rechnen, args=(auftrag,), name="P_SLM_Wege", daemon=True).start()
+
+    def _fertig(self, auftrag, ok, text):
+        """Hauptfaden: Ergebnis in SimLoad einlesen lassen und das Original zurückspielen."""
+        datei = auftrag["datei"]
+        if not ok:
+            self.laeuft = False
+            self.d_stand.wert = 3
+            return kern.meldung(f"Wege: {text} – Profil bleibt wie installiert", K)
+        v = (self.st.zustand or {}).get("vehicles") or {}
+        if v.get("file") != datei or not self.st.profil_neu_einlesen():
+            self._zurueck(datei)
+            self.laeuft = False
+            self.zuletzt = None                                 # später noch einmal versuchen
+            self.d_stand.wert = 3
+            return kern.meldung("Wege: Profil gerade nicht neu einlesbar (gewechselt oder gesperrt) – später erneut", K)
+
+        def zurueck(_a):
+            self._zurueck(datei)
+            self.laeuft = False
+            self.d_stand.wert = 2
+            kern.meldung(f"Wege aktiv: {text}", K)
+        self.st.v.senden("warte", 3, danach=zurueck)            # SimLoad hat die Datei dann gelesen
+
+    def ende(self):
+        """Beim Beenden: eine noch liegende Sicherung zurückspielen."""
+        self._sicherungen_zurueck()
