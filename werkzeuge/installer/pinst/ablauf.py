@@ -295,7 +295,7 @@ class Sitzung:
         if st["xpython"]:
             for rel, q in pk.python_dateien():
                 z = self.plugins_ordner("PythonPlugins", *rel.split(os.sep))
-                self._datei_schritt(plan, "python", z, "P_Steuerung: " + rel.replace(os.sep, "/"), quelle=q,
+                self._datei_schritt(plan, "python", z, "P_Settings: " + rel.replace(os.sep, "/"), quelle=q,
                                     schluessel="PythonPlugins/" + rel.replace(os.sep, "/"))
                 ziele.add(z)
 
@@ -653,7 +653,7 @@ class Sitzung:
                 plan.append(Schritt("sd_alt", "kopie", pid, m.get("Name", pid)))
         einst = os.path.join(self.xp, "Output", "preferences", "P_Steuerung.json") if self.xp else ""
         if einst and os.path.exists(einst):
-            plan.append(Schritt("ordner", "weg", einst, T("Einstellungen von P_Steuerung", "P_Steuerung settings")))
+            plan.append(Schritt("ordner", "weg", einst, T("Einstellungen von P_Settings", "P_Settings settings")))
         cache = self.plugins_ordner("PythonPlugins", "p_steuerung", "__pycache__") if self.xp else ""
         if cache and os.path.exists(cache):
             plan.append(Schritt("ordner", "weg", cache, "__pycache__"))

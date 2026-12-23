@@ -203,9 +203,9 @@ class Fenster:
                       "replaced is backed up first.")
         else:
             titel = T("P_-Profile für X-Plane 12", "P_ Profiles for X-Plane 12")
-            unter = T("Stream-Deck-Profile, X-KeyPad-Konfigurationen, SimLoad-Profile und das Plugin P_Steuerung. "
+            unter = T("Stream-Deck-Profile, X-KeyPad-Konfigurationen, SimLoad-Profile und das Plugin P_Settings. "
                       "Eigene Dateien und Profile werden nie ungefragt überschrieben.",
-                      "Stream Deck profiles, X-KeyPad configurations, SimLoad profiles and the P_Steuerung plugin. "
+                      "Stream Deck profiles, X-KeyPad configurations, SimLoad profiles and the P_Settings plugin. "
                       "Your own files and profiles are never overwritten without asking.")
         self._leeren(titel, unter)
         raster = ttk.Frame(self.inhalt)
@@ -222,7 +222,7 @@ class Fenster:
                                                        "device connected)") if st["sd_ordner"] else
                                         T("Stream-Deck-Software nicht gefunden", "Stream Deck software not found")),
              "KGut.TLabel" if sd_text else "KWarn.TLabel", None),
-            ("XPPython3", T("installiert – Plugin P_Steuerung wird eingerichtet", "installed – P_Steuerung plugin will be set up")
+            ("XPPython3", T("installiert – Plugin P_Settings wird eingerichtet", "installed – P_Settings plugin will be set up")
              if st["xpython"] else T("fehlt: SimLoad-Tasten, Türen und automatischer Profilwechsel gehen nur mit "
                                      "XPPython3 (xppython3.readthedocs.io)", "missing: SimLoad keys, doors and automatic "
                                      "profile switching need XPPython3 (xppython3.readthedocs.io)"),
@@ -234,8 +234,8 @@ class Fenster:
         for i, (t, w, stil, kn) in enumerate(karten):
             self._karte(raster, t, w, stil, kn).grid(row=i // 2, column=i % 2, sticky="nsew", padx=6, pady=6)
         if st["vormerken"]:
-            ttk.Label(self.inhalt, text=T("Im Plugin P_Steuerung vorgemerkte Änderungen werden übernommen.",
-                                          "Changes queued in the P_Steuerung plugin will be applied."),
+            ttk.Label(self.inhalt, text=T("Im Plugin P_Settings vorgemerkte Änderungen werden übernommen.",
+                                          "Changes queued in the P_Settings plugin will be applied."),
                       style="Blass.TLabel").pack(anchor="w", pady=(10, 0))
         if self.aktualisieren:
             self._knopf(T("Jetzt aktualisieren", "Update now"), self.seite_auswahl, "Primaer.TButton", aktiv=bool(st["xp"]))
@@ -527,8 +527,8 @@ class Fenster:
             for s in erg["behalten"]:
                 self._meld("  • " + s.text)
         if art == "installieren":
-            self._meld(T("Neu in X-Plane: Menü Plugins › P_Steuerung (Einstellungen, Profile an/aus).",
-                         "New in X-Plane: menu Plugins › P_Steuerung (settings, profiles on/off)."))
+            self._meld(T("Neu in X-Plane: Menü Plugins › P_Settings (Einstellungen, Profile an/aus).",
+                         "New in X-Plane: menu Plugins › P_Settings (settings, profiles on/off)."))
         if erg.get("sicherung"):
             self._knopf(T("Sicherung zeigen", "Show backup"), lambda: orte.ordner_zeigen(erg["sicherung"]), seite="left")
         self._knopf(T("Schließen", "Close"), self.w.destroy, "Primaer.TButton")
