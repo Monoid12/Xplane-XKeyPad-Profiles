@@ -21,6 +21,7 @@ def kachel(gr):
 
 
 ziel = sys.argv[1]
+os.makedirs(os.path.dirname(os.path.abspath(ziel)), exist_ok=True)
 if ziel.endswith(".ico"):                                   # Windows: eine .ico-Datei mit allen Größen
     kachel(256).save(ziel, sizes=[(16, 16), (24, 24), (32, 32), (48, 48), (64, 64), (128, 128), (256, 256)])
     sys.exit(0)
