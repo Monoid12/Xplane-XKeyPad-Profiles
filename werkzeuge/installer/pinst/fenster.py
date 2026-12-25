@@ -328,11 +328,22 @@ class Fenster:
             vorh = st["plugins"].get(k, False)
             v = tk.BooleanVar(value=self.wahl["plugins"].get(k, vorh) and vorh)
             self.plvar[k] = v
-            cb = ttk.Checkbutton(r, text=name + ("" if vorh else T(" (nicht installiert)", " (not installed)")),
+            if k in st["mitgeliefert"]:
+                zusatz = T(" (liegt bei, optional)", " (included, optional)")
+            elif k == "bf":
+                zusatz = T(" (nur macOS)", " (macOS only)")
+            else:
+                zusatz = "" if vorh else T(" (nicht installiert)", " (not installed)")
+            cb = ttk.Checkbutton(r, text=name + zusatz,
                                  variable=v, style="F.TCheckbutton")
             cb.pack(anchor="w")
             if not vorh or k == "xpp":
                 cb.state(["disabled"])
+            if k in st["mitgeliefert"]:
+                ttk.Label(r, text=T("Fenster in X-Plane mit German Sky Group, AeroACARS, VATSIM Radar, SimBrief und Navigraph Charts; "
+                                    "ab X-Plane 12.4", "Window in X-Plane with German Sky Group, AeroACARS, VATSIM Radar, "
+                                                       "SimBrief and Navigraph Charts; X-Plane 12.4 or later"),
+                          style="FBlass.TLabel", wraplength=330, justify="left").pack(anchor="w", padx=(26, 0))
         ttk.Label(r, text=T("Lua-Skripte (FlyWithLua)", "Lua scripts (FlyWithLua)"), style="FAbschnitt.TLabel").pack(anchor="w", pady=(14, 0))
         if not st["flywithlua"]:
             ttk.Label(r, text=T("FlyWithLua ist nicht installiert.", "FlyWithLua is not installed."),
@@ -414,6 +425,7 @@ class Fenster:
         namen = {"neu": T("neu", "new"), "gleich": T("schon aktuell", "already current"),
                  "ersetzen": T("aktualisiert", "updated"), "geaendert": T("von dir geändert", "changed by you"),
                  "fremd": T("eigene Datei am Ziel", "your own file at target"),
+                 "privat": T("private Fassung, bleibt", "private version, kept"),
                  "weg": T("nicht mehr gebraucht, wird entfernt", "no longer needed, removed"),
                  "weg_geaendert": T("nicht mehr gebraucht, aber geändert", "no longer needed, but changed"),
                  "kopie": T("Kopien früherer Probeläufe", "copies from earlier trials"),

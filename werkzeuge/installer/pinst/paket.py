@@ -15,6 +15,7 @@ Paketdateien (|-getrennt, # = Kommentar):
   X-Plane/FlyWithLua/lua.txt, Scripts/     Lua-Skripte: Datei | Text DE | Text EN | Profile, die es brauchen
   X-Plane/PythonPlugins/                   XPPython3-Plugin P_Steuerung (PI_P_Steuerung.py, p_steuerung/)
   X-Plane/SimLoad/profiles/*.slmprofile    SimLoad-Profile
+  X-Plane/Plugins/<Ordner>/                mitgelieferte X-Plane-Plugins (Browser-Fenster, nur macOS)
   xPilot/P_XPilot.dll                      Plugin für den xPilot-Client
   bekannt.json                             Prüfsummen früherer Fassungen (siehe werte.py) und alte Paketdateien
 """
@@ -119,6 +120,18 @@ class Paket:
                     continue
                 q = os.path.join(ordner, d)
                 aus.append((os.path.relpath(q, wurzel), q))
+        return aus
+
+    def xplane_plugin_dateien(self, ordner):
+        """[(Pfad relativ zu Resources/plugins, Pfad im Paket)] eines mitgelieferten X-Plane-Plugins."""
+        wurzel = self.pfad("X-Plane", "Plugins")
+        aus = []
+        for o, unter, dateien in os.walk(os.path.join(wurzel, ordner)):
+            unter.sort()
+            for d in sorted(dateien):
+                if not d.startswith("."):
+                    q = os.path.join(o, d)
+                    aus.append((os.path.relpath(q, wurzel), q))
         return aus
 
     def simload_profile(self):

@@ -35,7 +35,7 @@ UEBERSPRINGEN = {"liveries", "objects", "plugins", "cockpit_objects", "sounds", 
 class Schritt:
     def __init__(self, bereich, fall, ziel, text, *, quelle=None, daten=None, schluessel=None, h=None, profil=None,
                  geraet=None, frage=False, tun=True, art_neu="neu"):
-        self.bereich = bereich          # konfig | kamera | ziffern | lua | python | simload | xpilot | sd | sd_plugin | paket
+        self.bereich = bereich          # konfig | kamera | ziffern | lua | python | simload | xplugin | xpilot | sd | sd_plugin | paket
         self.fall = fall
         self.ziel = ziel
         self.text = text
@@ -103,6 +103,11 @@ class Sitzung:
         e = {"xp": self.xp, "sd_ordner": os.path.isdir(orte.SD_PROFILE), "geraete": sd.geraete(orte.SD_PROFILE),
              "version": self.reg.daten.get("version") or "", "aus_v4": self.reg.aus_v4}
         e["plugins"] = {k: os.path.isdir(self.plugins_ordner(ordner)) for k, ordner, _p, _n in self.paket.plugins}
+        # mitgelieferte Plugins (nur macOS): wählbar, auch wenn sie noch nicht installiert sind
+        e["plugins_da"] = dict(e["plugins"])
+        e["mitgeliefert"] = {k: o for k, o, _p, _n in self.paket.plugins if orte.MAC and self.paket.xplane_plugin_dateien(o)}
+        for k in e["mitgeliefert"]:
+            e["plugins"][k] = True
         e["xpython"] = os.path.isdir(self.plugins_ordner("XPPython3"))
         e["flywithlua"] = os.path.isdir(self.plugins_ordner("FlyWithLua"))
         e["xpilot"] = orte.xpilot_ordner()
@@ -179,7 +184,7 @@ class Sitzung:
         for k, _o, _p, _n in self.paket.plugins:
             vorh = st["plugins"].get(k, False)
             gemerkt = (alt.get("plugins") or {}).get(k)
-            plugins[k] = vorh if gemerkt is None else (gemerkt and vorh)
+            plugins[k] = st["plugins_da"].get(k, False) if gemerkt is None else (gemerkt and vorh)
         lua = set(alt.get("lua") or [])
         for datei, _de, _en, fuer in self.paket.lua:
             if os.path.exists(os.path.join(self.plugins_ordner("FlyWithLua", "Scripts"), datei)) or \
@@ -225,16 +230,37 @@ class Sitzung:
                     return "geaendert" if P_KENNUNG in f.read() else "fremd"
             except OSError:
                 return "fremd"
-        if bereich in ("lua", "python", "xpilot"):
+        if bereich in ("lua", "python", "xpilot", "xplugin"):
             return "geaendert"                                # P_-Name: frühere oder geänderte Fassung von uns
         return "fremd"
+
+    def _privat(self, pfad):
+        """Enthält die Datei bzw. der Profilordner private Tasten (orte.private_kennungen)? Dann bleibt sie, wie sie ist."""
+        kennungen = orte.private_kennungen()
+        if not kennungen:
+            return False
+        dateien = [pfad] if os.path.isfile(pfad) else \
+            [os.path.join(o, d) for o, _u, ds in os.walk(pfad) for d in ds if d == "manifest.json"]
+        for p in dateien:
+            with open(p, "rb") as f:
+                inhalt = f.read()
+            if any(b'"' + k in inhalt for k in kennungen):
+                return True
+        return False
 
     def _datei_schritt(self, plan, bereich, ziel, text, quelle=None, daten=None, schluessel=None):
         if daten is None:
             with open(quelle, "rb") as f:
                 daten = f.read()
         h = werte.daten_hash(daten, ziel, self.paket.alle_praefixe())
+        if bereich == "konfig" and self._privat(ziel):
+            s = Schritt(bereich, "privat", ziel, text)
+            s.tun = False
+            plan.append(s)
+            return s
         fall = self._fall_datei(ziel, h, schluessel, bereich)
+        if fall == "gleich" and bereich == "konfig" and werte.datei_hash(ziel) != werte.daten_hash(daten, ziel):
+            fall = "ersetzen"                                 # gleiche Fassung, aber andere Plugin-Wahl
         s = Schritt(bereich, fall, ziel, text, quelle=quelle, daten=daten, schluessel=schluessel, h=h)
         if fall == "geaendert":
             s.frage, s.tun = True, False
@@ -310,14 +336,24 @@ class Sitzung:
                                     quelle=pk.pfad("X-Plane", "SimLoad", "profiles", datei), schluessel="SimLoad/" + datei)
                 ziele.add(z)
 
-        # 5. xPilot-Plugin
+        # 5. mitgelieferte X-Plane-Plugins (Browser-Fenster)
+        for k, ordner in st["mitgeliefert"].items():
+            if k in aus:
+                continue
+            for rel, q in pk.xplane_plugin_dateien(ordner):
+                z = self.plugins_ordner(*rel.split(os.sep))
+                rel = rel.replace(os.sep, "/")
+                self._datei_schritt(plan, "xplugin", z, "Plugin: " + rel, quelle=q, schluessel="Plugins/" + rel)
+                ziele.add(z)
+
+        # 6. xPilot-Plugin
         if "xp" not in aus and "fwx" not in aus and st["xpilot"]:
             z = os.path.join(st["xpilot"], "Plugins", "P_XPilot.dll")
             self._datei_schritt(plan, "xpilot", z, "xPilot: P_XPilot.dll", quelle=pk.pfad("xPilot", "P_XPilot.dll"),
                                 schluessel="xPilot/P_XPilot.dll")
             ziele.add(z)
 
-        # 6. Dateien, die nicht mehr gebraucht werden: im Register, aber nicht mehr im Plan; alte Paketdateien
+        # 7. Dateien, die nicht mehr gebraucht werden: im Register, aber nicht mehr im Plan; alte Paketdateien
         alt_kand = dict.fromkeys(p for p in self.reg.dateien if p not in ziele and self.hier(p))
         for rel in pk.bekannt["alt_dateien"]:
             for z in self._alt_ziele(rel):
@@ -338,10 +374,10 @@ class Sitzung:
                 s.frage, s.tun = True, False
             plan.append(s)
 
-        # 7. Stream Deck
+        # 8. Stream Deck
         plan += self._plan_streamdeck(wahl, aus)
 
-        # 8. Paketordner nach Resources/plugins/P_Profile (Updater, Listen für P_Steuerung)
+        # 9. Paketordner nach Resources/plugins/P_Profile (Updater, Listen für P_Steuerung)
         ziel_paket = self.plugins_ordner("P_Profile")
         if os.path.normcase(os.path.abspath(pk.ordner)) != os.path.normcase(os.path.abspath(ziel_paket)):
             plan.append(Schritt("paket", "neu" if not os.path.exists(ziel_paket) else "ersetzen", ziel_paket,
@@ -390,8 +426,10 @@ class Sitzung:
                 if pid not in vorhanden:
                     plan.append(Schritt("sd", "neu", pid, name, profil=x, geraet=geraet))
                     continue
-                fall = self._fall_profil(pid, vorhanden[pid][0], kurz)
+                fall = "privat" if self._privat(vorhanden[pid][0]) else self._fall_profil(pid, vorhanden[pid][0], kurz)
                 s = Schritt("sd", fall, pid, name, profil=x, geraet=geraet)
+                if fall == "privat":
+                    s.tun = False
                 if fall == "geaendert":
                     s.frage, s.tun = True, False
                 plan.append(s)
@@ -465,6 +503,10 @@ class Sitzung:
                     n["entfernt"] += 1
                     log(T("entfernt: ", "removed: ") + s.ziel)
                 continue
+            if s.fall == "privat":
+                n["behalten"] += 1
+                log("• " + s.text + T(" (private Fassung bleibt)", " (private version is kept)"))
+                continue
             self._datei_schreiben(s)
             if s.fall in ("geaendert", "fremd") and not s.tun:
                 n["behalten"] += 1
@@ -475,6 +517,7 @@ class Sitzung:
                 n["ersetzt"] += 1
             if s.fall != "gleich":
                 log(("✓ " if s.tun or s.fall == "neu" else "• ") + s.text)
+        self._plugin_ordner_aufraeumen()
         self._sd_ausfuehren(plan, wahl, log, n, behalten)
         for s in plan:
             if s.bereich == "paket":
@@ -497,6 +540,16 @@ class Sitzung:
         self.ergebnis = {"zahlen": n, "behalten": behalten,
                          "sicherung": self.sicherung.ordner if self.sicherung.vorhanden() else ""}
         return self.ergebnis
+
+    def _plugin_ordner_aufraeumen(self):
+        """Leere Ordner entfernter mitgelieferter Plugins löschen (os.rmdir lässt Ordner mit Inhalt stehen)."""
+        for _k, ordner, _p, _n in self.paket.plugins:
+            unter = {os.path.dirname(rel) for rel, _q in self.paket.xplane_plugin_dateien(ordner)}
+            for o in sorted(unter, key=len, reverse=True):
+                try:
+                    os.rmdir(self.plugins_ordner(*o.split(os.sep)))
+                except OSError:
+                    pass
 
     def _schreiben(self, ziel, daten):
         os.makedirs(os.path.dirname(ziel), exist_ok=True)
@@ -562,9 +615,10 @@ class Sitzung:
                     log(T("Stream Deck: in die Sicherung: ", "Stream Deck: moved to backup: ") + s.text)
             elif s.bereich == "sd":
                 ordner = sd.profil_ordner(orte.SD_PROFILE, s.ziel)
-                if s.fall == "geaendert" and not s.tun:
+                if s.fall in ("geaendert", "privat") and not s.tun:
                     sd.anmelden(ordner, s.profil.kurz, s.geraet)  # nur Anmeldung beim Plugin, Tasten bleiben
-                    behalten.append(s)
+                    if s.fall != "privat":
+                        behalten.append(s)
                     n["behalten"] += 1
                     installiert.append((s.profil.kurz, s.geraet))
                     log("• " + s.text + T(" (deine Fassung bleibt)", " (your version is kept)"))
@@ -654,6 +708,9 @@ class Sitzung:
         einst = os.path.join(self.xp, "Output", "preferences", "P_Steuerung.json") if self.xp else ""
         if einst and os.path.exists(einst):
             plan.append(Schritt("ordner", "weg", einst, T("Einstellungen von P_Settings", "P_Settings settings")))
+        lage = os.path.join(self.xp, "Output", "preferences", "browserfenster.txt") if self.xp else ""
+        if lage and os.path.exists(lage):
+            plan.append(Schritt("ordner", "weg", lage, T("Fensterlage des Browser-Fensters", "Position of the browser window")))
         cache = self.plugins_ordner("PythonPlugins", "p_steuerung", "__pycache__") if self.xp else ""
         if cache and os.path.exists(cache):
             plan.append(Schritt("ordner", "weg", cache, "__pycache__"))
@@ -690,6 +747,7 @@ class Sitzung:
                 n["entfernt"] += 1
                 log(T("entfernt: ", "removed: ") + s.text)
         # Pakete-leere Ordner aufräumen
+        self._plugin_ordner_aufraeumen()
         for o in (self.plugins_ordner("PythonPlugins", "p_steuerung", "tueren"),
                   self.plugins_ordner("PythonPlugins", "p_steuerung"),
                   self.plugins_ordner("FlyWithLua", "P_Skripte_aus")):

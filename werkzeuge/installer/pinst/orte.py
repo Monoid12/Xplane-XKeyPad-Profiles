@@ -13,6 +13,7 @@ Testmodus (nur Entwicklung): Umgebungsvariable P_TEST_WURZEL = Ordner. Dann lieg
 (home/…, Aufbau wie macOS), es wird kein Programm beendet oder gestartet, launchctl und die Windows-Aufgabenplanung
 werden nicht aufgerufen. P_TEST_XPLANE=an meldet ein laufendes X-Plane, P_TEST_SD=an eine laufende Stream-Deck-Software.
 """
+import json
 import os
 import subprocess
 import sys
@@ -59,6 +60,16 @@ def dokumente():
         except Exception:
             pass
     return os.path.join(HOME, "Documents")
+
+
+def private_kennungen():
+    """Tastennamen-Anfänge privater Funktionen (<Zustand>/privat.json, {"tasten": [...]}). Die Datei gibt es nur auf dem
+    Rechner des Autors: Konfigurationen und Stream-Deck-Profile mit solchen Tasten fasst der Installer dort nicht an."""
+    try:
+        with open(os.path.join(ZUSTAND, "privat.json"), encoding="utf-8") as f:
+            return tuple(t.encode("utf-8") for t in json.load(f).get("tasten") or [] if t)
+    except (OSError, ValueError, AttributeError):
+        return ()
 
 
 SICHERUNGEN = os.path.join(dokumente(), "P_Profile_Sicherungen")
