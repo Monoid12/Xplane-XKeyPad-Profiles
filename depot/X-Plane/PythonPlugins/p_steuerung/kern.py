@@ -118,6 +118,26 @@ def befehl(name, beschreibung, aktion, gehalten=None):
     return ref
 
 
+def mithoeren(name, aktion):
+    """Ruft aktion() auf, sobald ein vorhandener Befehl eines anderen Plugins gedrückt wird; der Befehl läuft unverändert
+    weiter. False, wenn es ihn (noch) nicht gibt."""
+    ref = xp.findCommand(name)
+    if ref is None:
+        return False
+
+    def handler(_ref, phase, _refcon):
+        try:
+            if phase == xp.CommandBegin:
+                aktion()
+        except Exception as e:                                 # ein Fehler darf X-Plane nicht anhalten
+            meldung(f"Fehler beim Mithören von {name}: {e!r}")
+        return 1
+
+    xp.registerCommandHandler(ref, handler, 1, None)
+    _befehle.append((ref, handler))
+    return True
+
+
 def befehle_abmelden():
     for ref, handler in _befehle:
         xp.unregisterCommandHandler(ref, handler, 1, None)

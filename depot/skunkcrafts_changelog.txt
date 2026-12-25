@@ -1,3 +1,11 @@
+5.2
+- All profiles – pushback: hint key on the XL home page and on the Stream Deck + pages without keys; it shows the next step required. In addition, the key to be pressed next flashes: Start, parking brake, clearance or Disconnect; the green dot on the hint key flashes too. The PUSHBACK page of the Stream Deck XL now also has the parking brake. Hints and flashing need XPPython3 and Better Pushback; without XPPython3 the hint key is left out, the other keys stay and do not flash.
+- Zibo and LevelUp 737 – Stream Deck +: new pages LICHT 1–3 with dials for the cockpit brightness.
+- FlightFactor 757/767: new parking brake key on the PEDESTAL page.
+- FlightFactor 777 – Stream Deck +: the MINS dial works again after the 777 update 020618 (all four variants).
+- SimLoad doors: the door control now also waits for the aircraft when the scenery takes long to load; before, the doors stayed closed in that case.
+- Installer: ticking or unticking a plugin later now also adapts the X-KeyPad configurations; before, the keys had no effect after ticking.
+
 5.1
 - New: routes over the airport roads (plugin P_Settings): SimLoad vehicles come from the depot of their type or over the service roads from the airport's apt.dat instead of the fixed paths of the profile, and leave over them again. They join the road only in front of or behind your own stand; within about 30 m of the aircraft the profile path stays; without road data or a suitable route the profile path applies.
 - All profiles – SimLoad page: new ROUTES key (routes on/off) showing OFF, WAIT, CALC, READY and PROFILE.

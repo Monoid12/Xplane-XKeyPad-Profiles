@@ -36,7 +36,9 @@ from . import kern
 
 K = "P_Tueren"
 ORDNER = os.path.join(os.path.dirname(__file__), "tueren")
-SUCHEN_S = 60                       # so lange nach dem Laden wird auf die Datarefs des Flugzeugs gewartet
+SUCHEN_S = 60                       # so viele Sekunden laufender Sim wartet die Suche auf die Datarefs des Flugzeugs
+SUCHEN_TAKT_MAX_S = 1               # mehr zählt ein einzelner Takt nicht: Während X-Plane Szenerie lädt, steht die
+                                    # Flugschleife oft Minuten still; diese Zeit verbraucht die Suchfrist nicht
 
 
 def tabellen():
@@ -53,7 +55,8 @@ class Tueren:
         self.tab = tabellen()
         self.gpu_quelle = gpu_quelle                    # Funktion: 1 = SimLoads GPU angeschlossen
         self.aktiv, self.aktiv_name = None, None
-        self.suchen_bis = 0.0
+        self.suchen_rest = 0.0                          # verbleibende Suchzeit nach dem Laden
+        self.suchen_letzt = None                        # Uhrzeit des vorigen Such-Takts
         self.ziel = {}                                  # modus „mitte“: laufender Auftrag je Tür (1 / -1)
         self.richtung = {}                              # art „setzen“ mit anim: +1 / -1 / 0
         self.eigen = {}                                 # eigene Datarefs (Name → kern.Wert)
@@ -83,7 +86,7 @@ class Tueren:
         self.catering_vorher, self.auf_um, self.zu_um = 0, None, None
         self.fracht_vorher, self.gpu_vorher = None, None
         self.atr = {"richtung": 0, "start": 0.0}
-        self.suchen_bis = time.monotonic() + SUCHEN_S
+        self.suchen_rest, self.suchen_letzt = float(SUCHEN_S), None
 
     def _passt(self, t, icao, datei, pfad):
         if icao not in t["icao"]:
@@ -196,7 +199,10 @@ class Tueren:
         dt = 0.0 if self.t_letzt is None else sim - self.t_letzt
         self.t_letzt = sim
         if self.aktiv is None:
-            if jetzt < self.suchen_bis:
+            if self.suchen_rest > 0:
+                if self.suchen_letzt is not None:
+                    self.suchen_rest -= min(jetzt - self.suchen_letzt, SUCHEN_TAKT_MAX_S)
+                self.suchen_letzt = jetzt
                 self._suchen()
             return
         t = self.aktiv

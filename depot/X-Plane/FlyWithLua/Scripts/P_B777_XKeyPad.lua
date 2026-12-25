@@ -128,9 +128,11 @@ if KOMMANDOS and not FF76 then
     local PAKET_MAX = 50                                  -- höchstens so viele Knopf-Kommandos auf einmal
     local WARTEN = 0.3                                    -- s, bis ein Paket am Zähler angekommen sein muss
 
-    -- Datarefs der 777 entstehen erst nach dem Laden; vorher nicht anfassen
+    -- Datarefs der 777 entstehen erst nach dem Laden; vorher nicht anfassen. NAMEN sind Pflicht, KANN nur, wenn vorhanden
+    -- (den Sync-Knopf Copilot → Kapitän gibt es seit dem 777-Update 020618 nicht mehr als Dataref).
     local NAMEN = { zaehler = "1-sim/ckpt/cptHsiMinsRotary/anim", wahl = "1-sim/ckpt/cptHsiMinsModeRotary/anim",
-                    rst = "1-sim/ckpt/cptHsiRstButton/anim", sync = "1-sim/ckpt/foToCptMinsSync/anim" }
+                    rst = "1-sim/ckpt/cptHsiRstButton/anim" }
+    local KANN = { sync = "1-sim/ckpt/foToCptMinsSync/anim" }
     local ref = nil
     local hoehe = { [0] = nil, [1] = nil }                -- nil = unbekannt
     local letzter, stellung = 0, 0
@@ -145,6 +147,9 @@ if KOMMANDOS and not FF76 then
         end
         ref = {}
         for k, n in pairs(NAMEN) do ref[k] = dataref_table(n) end
+        for k, n in pairs(KANN) do
+            if XPLMFindDataRef(n) ~= nil then ref[k] = dataref_table(n) end
+        end
         letzter = ref.zaehler[0]
         stellung = ref.wahl[0] < 0.5 and 0 or 1
         if letzter == 0 then hoehe[0], hoehe[1] = START, START end
@@ -167,7 +172,7 @@ if KOMMANDOS and not FF76 then
             end
         end
         if ref.rst[0] > 0.1 then hoehe[stellung] = nil end
-        if ref.sync[0] > 0.1 then hoehe[0], hoehe[1] = nil, nil end
+        if ref.sync and ref.sync[0] > 0.1 then hoehe[0], hoehe[1] = nil, nil end
     end
 
     local function senden()                               -- Knopf-Kommandos in Paketen, bis der Zähler am Ziel ist

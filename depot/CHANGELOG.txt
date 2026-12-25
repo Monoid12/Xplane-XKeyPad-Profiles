@@ -1,6 +1,20 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.2
+  - Alle Profile – Pushback: Hinweistaste auf der XL-Startseite und auf den tastenfreien Seiten des Stream Deck +;
+    sie zeigt den nächsten nötigen Schritt. Zusätzlich blinkt die Taste, die gerade zu drücken ist: Start,
+    Parkbremse, Freigabe oder Trennen; der grüne Punkt der Hinweistaste blinkt mit. Auf der PUSHBACK-Seite des
+    Stream Deck XL steht jetzt auch die Parkbremse. Hinweise und Blinken brauchen XPPython3 und Better Pushback;
+    ohne XPPython3 entfällt die Hinweistaste, die übrigen Tasten bleiben und blinken nicht.
+  - Zibo und LevelUp 737 – Stream Deck +: neue Seiten LICHT 1–3 mit Reglern für die Helligkeit im Cockpit.
+  - FlightFactor 757/767: neue Taste für die Parkbremse auf der Seite PEDESTAL.
+  - FlightFactor 777 – Stream Deck +: Der Regler MINS geht nach dem 777-Update 020618 wieder (alle vier Varianten).
+  - SimLoad-Türen: Die Türsteuerung wartet jetzt auch bei langem Laden der Szenerie auf das Flugzeug; vorher blieben
+    die Türen dann zu.
+  - Installer: Wer ein Plugin später an- oder abwählt, bekommt jetzt auch die X-KeyPad-Konfigurationen angepasst;
+    vorher blieben die Tasten nach dem Anhaken ohne Wirkung.
+
 Version 5.1 – 24.12.2026
   - Neu: Fahrwege über die Straßen des Flughafens (Plugin P_Settings): Die SimLoad-Fahrzeuge kommen vom Depot ihres
     Typs bzw. über die Servicestraßen aus der apt.dat des Flughafens, statt auf den festen Wegen des Profils, und
