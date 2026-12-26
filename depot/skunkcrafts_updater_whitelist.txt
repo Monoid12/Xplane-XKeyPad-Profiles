@@ -1,15 +1,15 @@
-CHANGELOG.txt|3426012306
-CHANGELOG_EN.txt|3152632385
-Handbook_P_Profiles_v5.3_EN.pdf|3222626552
-Handbuch_P_Profile_v5.3.pdf|4159719780
+CHANGELOG.txt|514842662
+CHANGELOG_EN.txt|2234681293
+Handbook_P_Profiles_v5.3.1_EN.pdf|4277497632
+Handbuch_P_Profile_v5.3.1.pdf|2685101656
 Installieren_Windows.bat|1575830430
 Installieren_Windows.ps1|1540892673
-LIESMICH.txt|3652129613
+LIESMICH.txt|340466344
 LIZENZ.txt|2502642889
 LIZENZ_Tabler_Icons.txt|151638782
-README.txt|1703266784
-VERSION|3235655755
-bekannt.json|4034722331
+README.txt|3953202647
+VERSION|1833006289
+bekannt.json|155754178
 Installer/P_Profile_Installer_macOS.zip|4041953483
 Installer/Windows/P_Profile_Installer.exe|447942
 Installer/Windows/_internal/VCRUNTIME140.dll|3434034629
@@ -6296,12 +6296,12 @@ X-Plane/FlyWithLua/Scripts/P_ToLiss_Schub.lua|3940790078
 X-Plane/FlyWithLua/Scripts/P_XPilot.lua|3896926052
 X-Plane/PythonPlugins/PI_P_Steuerung.py|2023889533
 X-Plane/PythonPlugins/p_steuerung/fenster.py|3738159089
-X-Plane/PythonPlugins/p_steuerung/hindernisse.py|1642337333
-X-Plane/PythonPlugins/p_steuerung/kern.py|2620210506
+X-Plane/PythonPlugins/p_steuerung/hindernisse.py|4011860456
+X-Plane/PythonPlugins/p_steuerung/kern.py|3042216145
 X-Plane/PythonPlugins/p_steuerung/profilwechsel.py|557854328
 X-Plane/PythonPlugins/p_steuerung/pushback.py|281771217
 X-Plane/PythonPlugins/p_steuerung/sbstudio.py|14405576
-X-Plane/PythonPlugins/p_steuerung/slm.py|318037169
+X-Plane/PythonPlugins/p_steuerung/slm.py|2617622512
 X-Plane/PythonPlugins/p_steuerung/tueren.py|2643204989
 X-Plane/PythonPlugins/p_steuerung/verwaltung.py|3645204536
 X-Plane/PythonPlugins/p_steuerung/wege.py|2152051126
@@ -6314,58 +6314,58 @@ X-Plane/PythonPlugins/p_steuerung/tueren/c208.json|74394045
 X-Plane/PythonPlugins/p_steuerung/tueren/dh8d.json|634139
 X-Plane/PythonPlugins/p_steuerung/tueren/md11f.json|1994545822
 X-Plane/PythonPlugins/p_steuerung/tueren/md11p.json|3631989650
-X-Plane/SimLoad/profiles/A20N — Standard - Toliss — 2 Treppen.slmprofile|2422364228
-X-Plane/SimLoad/profiles/A20N — Standard - Toliss.slmprofile|308481202
+X-Plane/SimLoad/profiles/A20N — Standard - Toliss — 2 Treppen.slmprofile|2518769921
+X-Plane/SimLoad/profiles/A20N — Standard - Toliss.slmprofile|1039794171
 X-Plane/SimLoad/profiles/A306 — A300-600 PAX — 2 Treppen.slmprofile|2945960925
 X-Plane/SimLoad/profiles/A306 — A300-600 PAX.slmprofile|1685714367
-X-Plane/SimLoad/profiles/A319 — Standard - Toliss — 2 Treppen.slmprofile|761130772
-X-Plane/SimLoad/profiles/A319 — Standard - Toliss.slmprofile|3176573045
+X-Plane/SimLoad/profiles/A319 — Standard - Toliss — 2 Treppen.slmprofile|2954930674
+X-Plane/SimLoad/profiles/A319 — Standard - Toliss.slmprofile|2433401007
 X-Plane/SimLoad/profiles/A320 — FF A320 ultimate — 2 Treppen.slmprofile|671029541
 X-Plane/SimLoad/profiles/A320 — FF A320 ultimate.slmprofile|2857419324
-X-Plane/SimLoad/profiles/A321 — Standard - Toliss — 2 Treppen.slmprofile|801982833
-X-Plane/SimLoad/profiles/A321 — Standard - Toliss.slmprofile|2865877445
+X-Plane/SimLoad/profiles/A321 — Standard - Toliss — 2 Treppen.slmprofile|297346711
+X-Plane/SimLoad/profiles/A321 — Standard - Toliss.slmprofile|1784284797
 X-Plane/SimLoad/profiles/A330 Laminar based - NO GPU — 2 Treppen.slmprofile|2782390278
 X-Plane/SimLoad/profiles/A330 Laminar based - NO GPU.slmprofile|2263768803
 X-Plane/SimLoad/profiles/A330 Laminar based - with GPU — 2 Treppen.slmprofile|3948110517
-X-Plane/SimLoad/profiles/A330 Laminar based - with GPU — Kopie — 2 Treppen.slmprofile|2809843935
-X-Plane/SimLoad/profiles/A330 Laminar based - with GPU — Kopie.slmprofile|2178329532
+X-Plane/SimLoad/profiles/A330 Laminar based - with GPU — Kopie — 2 Treppen.slmprofile|2432851608
+X-Plane/SimLoad/profiles/A330 Laminar based - with GPU — Kopie.slmprofile|719359022
 X-Plane/SimLoad/profiles/A330 Laminar based - with GPU.slmprofile|2900480626
 X-Plane/SimLoad/profiles/A332F Laminar based - NO GPU.slmprofile|283342923
 X-Plane/SimLoad/profiles/A333 — A330 AI — 2 Treppen.slmprofile|3651686204
 X-Plane/SimLoad/profiles/A333 — A330 AI.slmprofile|710659733
-X-Plane/SimLoad/profiles/A346 — Standard — 2 Treppen.slmprofile|3633628544
-X-Plane/SimLoad/profiles/A346 — Standard.slmprofile|1696464778
+X-Plane/SimLoad/profiles/A346 — Standard — 2 Treppen.slmprofile|2299337766
+X-Plane/SimLoad/profiles/A346 — Standard.slmprofile|2986326930
 X-Plane/SimLoad/profiles/A359 — A350-900 — 2 Treppen.slmprofile|2113217524
 X-Plane/SimLoad/profiles/A359 — A350-900.slmprofile|2470120346
 X-Plane/SimLoad/profiles/A388 — A380 — 2 Treppen.slmprofile|493225998
 X-Plane/SimLoad/profiles/A388 — A380.slmprofile|3687011945
 X-Plane/SimLoad/profiles/AT76 — DWSim ATR 72-600.slmprofile|1442652391
 X-Plane/SimLoad/profiles/B350 — Airfoillabs King Air 350.slmprofile|4255414070
-X-Plane/SimLoad/profiles/B461 — JF BAe 146-100 — 2 Treppen.slmprofile|1254010297
-X-Plane/SimLoad/profiles/B461 — JF BAe 146-100.slmprofile|4185214347
-X-Plane/SimLoad/profiles/B462 — JF BAe 146-200 — 2 Treppen.slmprofile|3812599928
-X-Plane/SimLoad/profiles/B462 — JF BAe 146-200.slmprofile|3209897877
-X-Plane/SimLoad/profiles/B463 — JF BAe 146-300 — 2 Treppen.slmprofile|564191684
-X-Plane/SimLoad/profiles/B463 — JF BAe 146-300.slmprofile|1028296715
+X-Plane/SimLoad/profiles/B461 — JF BAe 146-100 — 2 Treppen.slmprofile|2539200291
+X-Plane/SimLoad/profiles/B461 — JF BAe 146-100.slmprofile|102563468
+X-Plane/SimLoad/profiles/B462 — JF BAe 146-200 — 2 Treppen.slmprofile|1932083900
+X-Plane/SimLoad/profiles/B462 — JF BAe 146-200.slmprofile|2044379232
+X-Plane/SimLoad/profiles/B463 — JF BAe 146-300 — 2 Treppen.slmprofile|3290526115
+X-Plane/SimLoad/profiles/B463 — JF BAe 146-300.slmprofile|2661616445
 X-Plane/SimLoad/profiles/B732 — FlyJSim 737-200.slmprofile|1185813070
-X-Plane/SimLoad/profiles/B736 — LU 737-600 — 2 Treppen.slmprofile|1975379528
-X-Plane/SimLoad/profiles/B736 — LU 737-600.slmprofile|1206698553
-X-Plane/SimLoad/profiles/B737 — LU 737-700 — 2 Treppen.slmprofile|3995143618
-X-Plane/SimLoad/profiles/B737 — LU 737-700.slmprofile|3590106855
-X-Plane/SimLoad/profiles/B738 — Laminar — 2 Treppen.slmprofile|1338008234
-X-Plane/SimLoad/profiles/B738 — Laminar.slmprofile|3640734305
-X-Plane/SimLoad/profiles/B738 — Standard LU — 2 Treppen.slmprofile|583240867
-X-Plane/SimLoad/profiles/B738 — Standard LU.slmprofile|1216662230
-X-Plane/SimLoad/profiles/B738 — Standard Zibo b738 — 2 Treppen.slmprofile|3576594050
+X-Plane/SimLoad/profiles/B736 — LU 737-600 — 2 Treppen.slmprofile|97295387
+X-Plane/SimLoad/profiles/B736 — LU 737-600.slmprofile|3024313815
+X-Plane/SimLoad/profiles/B737 — LU 737-700 — 2 Treppen.slmprofile|2109059283
+X-Plane/SimLoad/profiles/B737 — LU 737-700.slmprofile|900324694
+X-Plane/SimLoad/profiles/B738 — Laminar — 2 Treppen.slmprofile|2746399343
+X-Plane/SimLoad/profiles/B738 — Laminar.slmprofile|3858089783
+X-Plane/SimLoad/profiles/B738 — Standard LU — 2 Treppen.slmprofile|1253726331
+X-Plane/SimLoad/profiles/B738 — Standard LU.slmprofile|1404145912
+X-Plane/SimLoad/profiles/B738 — Standard Zibo b738 — 2 Treppen.slmprofile|697152428
 X-Plane/SimLoad/profiles/B738 — Standard Zibo b738 — OwnStairs.slmprofile|3488689660
-X-Plane/SimLoad/profiles/B738 — Standard Zibo b738.slmprofile|255694192
-X-Plane/SimLoad/profiles/B738 — Standard Zibo — 2 Treppen.slmprofile|276034604
+X-Plane/SimLoad/profiles/B738 — Standard Zibo b738.slmprofile|2885516570
+X-Plane/SimLoad/profiles/B738 — Standard Zibo — 2 Treppen.slmprofile|3435059012
 X-Plane/SimLoad/profiles/B738 — Standard Zibo — OwnStairs.slmprofile|213979382
-X-Plane/SimLoad/profiles/B738 — Standard Zibo.slmprofile|3961534277
-X-Plane/SimLoad/profiles/B739 — LU 737-900 — 2 Treppen.slmprofile|523855562
-X-Plane/SimLoad/profiles/B739 — LU 737-900.slmprofile|565830784
-X-Plane/SimLoad/profiles/B739 — LU 737-900ER — 2 Treppen.slmprofile|4008729856
-X-Plane/SimLoad/profiles/B739 — LU 737-900ER.slmprofile|252342329
+X-Plane/SimLoad/profiles/B738 — Standard Zibo.slmprofile|4069959232
+X-Plane/SimLoad/profiles/B739 — LU 737-900 — 2 Treppen.slmprofile|2001276275
+X-Plane/SimLoad/profiles/B739 — LU 737-900.slmprofile|2232788726
+X-Plane/SimLoad/profiles/B739 — LU 737-900ER — 2 Treppen.slmprofile|3267264508
+X-Plane/SimLoad/profiles/B739 — LU 737-900ER.slmprofile|232019174
 X-Plane/SimLoad/profiles/B742 — Felis 747-200 XP12 — 2 Treppen.slmprofile|2710655131
 X-Plane/SimLoad/profiles/B742 — Felis 747-200 XP12.slmprofile|3265939458
 X-Plane/SimLoad/profiles/B742 — Felis 747-200 — 2 Treppen.slmprofile|2960669470
@@ -6379,18 +6379,18 @@ X-Plane/SimLoad/profiles/B748 — FPS 747-8I.slmprofile|1895663422
 X-Plane/SimLoad/profiles/B748 — SSG 747-8F.slmprofile|30691208
 X-Plane/SimLoad/profiles/B748 — SSG 747-8I — 2 Treppen.slmprofile|4173789027
 X-Plane/SimLoad/profiles/B748 — SSG 747-8I.slmprofile|4127665761
-X-Plane/SimLoad/profiles/B752 RF.slmprofile|1547591163
-X-Plane/SimLoad/profiles/B752 — FF 757-200.slmprofile|1649617259
-X-Plane/SimLoad/profiles/B752 — FF C-32.slmprofile|322561555
-X-Plane/SimLoad/profiles/B753 — FF 757-300.slmprofile|3047419441
-X-Plane/SimLoad/profiles/B762 — FF 767-200ER — 2 Treppen.slmprofile|1763039520
-X-Plane/SimLoad/profiles/B762 — FF 767-200ER.slmprofile|1472958154
-X-Plane/SimLoad/profiles/B763 — FF 767-300ER — 2 Treppen.slmprofile|2634707984
-X-Plane/SimLoad/profiles/B763 — FF 767-300ER.slmprofile|794903263
-X-Plane/SimLoad/profiles/B764 — FF 767-400ER — 2 Treppen.slmprofile|951716736
-X-Plane/SimLoad/profiles/B764 — FF 767-400ER.slmprofile|1833972172
-X-Plane/SimLoad/profiles/B76F — FF 767-300F.slmprofile|1319475165
-X-Plane/SimLoad/profiles/B76S — FF 767-200SF.slmprofile|385237329
+X-Plane/SimLoad/profiles/B752 RF.slmprofile|1009807370
+X-Plane/SimLoad/profiles/B752 — FF 757-200.slmprofile|292114463
+X-Plane/SimLoad/profiles/B752 — FF C-32.slmprofile|201625694
+X-Plane/SimLoad/profiles/B753 — FF 757-300.slmprofile|3667274905
+X-Plane/SimLoad/profiles/B762 — FF 767-200ER — 2 Treppen.slmprofile|2021126075
+X-Plane/SimLoad/profiles/B762 — FF 767-200ER.slmprofile|3646231408
+X-Plane/SimLoad/profiles/B763 — FF 767-300ER — 2 Treppen.slmprofile|4170140588
+X-Plane/SimLoad/profiles/B763 — FF 767-300ER.slmprofile|3292244751
+X-Plane/SimLoad/profiles/B764 — FF 767-400ER — 2 Treppen.slmprofile|121498034
+X-Plane/SimLoad/profiles/B764 — FF 767-400ER.slmprofile|1514856738
+X-Plane/SimLoad/profiles/B76F — FF 767-300F.slmprofile|20211077
+X-Plane/SimLoad/profiles/B76S — FF 767-200SF.slmprofile|628569832
 X-Plane/SimLoad/profiles/B772 — FF 777-200ER XP12 lo — 2 Treppen.slmprofile|3760570224
 X-Plane/SimLoad/profiles/B772 — FF 777-200ER XP12 lo.slmprofile|349168148
 X-Plane/SimLoad/profiles/B772 — FF 777-200ER XP12 — 2 Treppen.slmprofile|881227552
@@ -6451,4 +6451,4 @@ X-Plane/SimLoad/profiles/MD88 — Rotate MD-88.slmprofile|1480890474
 X-Plane/SimLoad/profiles/P28U — JustFlight PA28 Turbo Arrow.slmprofile|50046855
 X-Plane/SimLoad/profiles/PA34 — CIS Seneca II.slmprofile|3797299440
 xPilot/P_XPilot.dll|1605239171
-skunkcrafts_changelog.txt|2875326925
+skunkcrafts_changelog.txt|4208783648

@@ -2866,5 +2866,29 @@
     }
    ]
   }
+ },
+ "gpu": {
+  "mode": "slm",
+  "connect": [
+   {
+    "dref": "thranda/electrical/ExtPwrGPUAvailable",
+    "value": 1
+   }
+  ],
+  "disconnect": [
+   {
+    "dref": "thranda/electrical/ExtPwrGPUAvailable",
+    "value": 0
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "thranda/electrical/ExtPwrGPUAvailable",
+    "op": ">=",
+    "value": 1
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

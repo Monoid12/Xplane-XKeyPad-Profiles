@@ -1,6 +1,6 @@
 """Hindernisse rund um den Stand für die Wege-Brücke (wege.py): was SimLoad-Fahrzeuge nicht durchfahren sollen.
 
-Vier Quellen, alles in Profil-Koordinaten (x quer, z längs ab der Nase, siehe wege.Rahmen):
+Fünf Quellen, alles in Profil-Koordinaten (x quer, z längs ab der Nase, siehe wege.Rahmen):
   * Szenerie: Objekte und Fassaden aus den DSF-Kacheln der eingeschalteten Pakete (Reihenfolge und Ausschlusszonen wie
     in X-Plane). Ein Modell zählt nur dort, wo es in Fahrzeughöhe (BODEN_M bis FAHRZEUG_M) etwas hat: Dächer, Brücken
     und Vordächer lassen sich also unterfahren, aufgemalte Flächen stören nicht.
@@ -9,6 +9,8 @@ Vier Quellen, alles in Profil-Koordinaten (x quer, z längs ab der Nase, siehe w
     zählt bei der Abfertigung mit Brücke („jetway“) zusätzlich angedockt, vom Drehturm bis an die Tür. Eigene ist
     die, deren nächste Stelle den Türen des eigenen Flugzeugs näher liegt als den Türen auf jedem anderen Stand.
   * Andere Flugzeuge am Boden (VATSIM, KI): Ort, Richtung und Spannweite aus X-Planes TCAS-Zielen (liefert slm.py).
+  * Zusatzleben umgebauter Flughäfen (betrieb.txt im Paket, aufgestellt von PI_P_Betrieb): alle Einträge außer den
+    fahrenden. Die Fläche ums stehende eigene Flugzeug räumt PI_P_Betrieb selbst (BETRIEB_FREI), dort zählt nichts.
   * Andere Stände der apt.dat (1300, Größe aus 1301): „weich“, sie werden nur gemieden, wenn es anders geht.
 
 Ergebnis: Karte mit zwei Mengen gesperrter Rasterfelder (hart, weich), schon um die halbe Fahrzeugbreite verbreitert.
@@ -42,6 +44,9 @@ KEINE_BRUECKE = re.compile(r"(?i)marking|_pos_|detail|detalles|pillar|sign|vdgs|
 KEINE_WAND = re.compile(r"(?i)marking|pavement|asphalt|concrete|grass|ground|roof|bridge|canopy|cable|wire")
 # Beweglich, durchfahrbar oder nur Licht/Boden
 KEIN_HINDERNIS = re.compile(r"(?i)marshall|vdgs|safedock|(^|[/_])lights?[_.0-9]|grass|decal|shadow|marking|birds?[_.0-9]|smoke|/seagull")
+# Freiraum von PI_P_Betrieb um das eigene Flugzeug: bis Spannweite, halbe Breite, nach vorn, nach hinten (m ab Mitte);
+# je 3 m weniger als dort, damit hier nie etwas als frei gilt, was noch steht
+BETRIEB_FREI = ((18, 19, 17, 17), (36.5, 45, 47, 57), (1e9, 59, 62, 72))
 GROESSE = {"A": (15, 12), "B": (24, 25), "C": (36, 40), "D": (52, 55), "E": (65, 70), "F": (80, 76)}     # Spannweite, Länge
 
 
@@ -574,6 +579,22 @@ def tueren(x, z, h):
     return [(x + s * -d + c * -2.5, z - c * -d + s * -2.5) for d in (5.0, 12.0, 18.0)]
 
 
+def betrieb_lesen(pfad, nah):
+    """[(Modell, lat, lon, Kurs)] einer betrieb.txt im Umkreis, ohne fahrende Fahrzeuge (Kurs….obj) und Kopfzeile."""
+    aus = []
+    with open(pfad, encoding="utf-8", errors="replace") as f:
+        if not f.readline().startswith("BETRIEB 1\t"):
+            return aus
+        for z in f:
+            t = z.split("\t")
+            try:
+                if not os.path.basename(t[0]).startswith("Kurs") and float(t[4]) < 1.5 and nah(float(t[1]), float(t[2])):
+                    aus.append((t[0], float(t[1]), float(t[2]), float(t[3])))
+            except (ValueError, IndexError):
+                continue
+    return aus
+
+
 def karte_bauen(xp, rahmen, lat, lon, psi, box, zeilen, apt, modelle, flugzeuge=()):
     """Karte für den Stand. zeilen/apt: Flughafen und seine apt.dat (wege.platz_lesen); flugzeuge: [(lat, lon, Kurs,
     Spannweite)] anderer Flugzeuge am Boden. Einzelne unlesbare Dateien werden übergangen."""
@@ -610,6 +631,16 @@ def karte_bauen(xp, rahmen, lat, lon, psi, box, zeilen, apt, modelle, flugzeuge=
                 eigene[art] += [z for z in r[2][art] if len(z) == 4]
         for art in zonen:                               # Ausschlusszonen gelten nur für die Pakete darunter
             zonen[art] += eigene[art]
+    if os.path.isfile(os.path.join(xp, "Resources", "plugins", "PythonPlugins", "PI_P_Betrieb.py")):
+        halb, vorn, hinten = next(b[1:] for b in BETRIEB_FREI if box[1] - box[0] <= b[0])
+        for o in ordner:
+            try:
+                for d, a, b, h in betrieb_lesen(os.path.join(o, "betrieb.txt"), lambda la, lo: nah(la, lo, UMKREIS_M)):
+                    x, z = rahmen.profil(a, b)
+                    if abs(x - mitte[0]) > halb or not -vorn < z - mitte[1] < hinten:
+                        funde.append((o, "obj", d, a, b, h))
+            except OSError:
+                continue
     # Fassaden: die Wände, nicht die Fläche (Hallen und Durchfahrten haben offene Seiten nur selten im Umriss)
     offen, bruecken = {}, []                            # bruecken: [(Felder, Drehturm)]
 

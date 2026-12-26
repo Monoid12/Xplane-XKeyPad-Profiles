@@ -2891,5 +2891,27 @@
     }
    ]
   }
+ },
+ "gpu": {
+  "mode": "slm",
+  "connect": [
+   {
+    "cmd": "laminar/B738/gpu_toggle"
+   }
+  ],
+  "disconnect": [
+   {
+    "cmd": "laminar/B738/gpu_toggle"
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "laminar/B738/fmod/gpu_deployed",
+    "op": ">=",
+    "value": 1
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

@@ -3334,5 +3334,37 @@
    ],
    "staff": []
   }
+ },
+ "gpu": {
+  "mode": "slm",
+  "connect": [
+   {
+    "dref": "AirbusFBW/EnableExternalPower",
+    "value": 1
+   },
+   {
+    "dref": "AirbusFBW/EnableExternalPowerB",
+    "value": 1
+   }
+  ],
+  "disconnect": [
+   {
+    "dref": "AirbusFBW/EnableExternalPower",
+    "value": 0
+   },
+   {
+    "dref": "AirbusFBW/EnableExternalPowerB",
+    "value": 0
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "AirbusFBW/EnableExternalPower",
+    "op": ">=",
+    "value": 1
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

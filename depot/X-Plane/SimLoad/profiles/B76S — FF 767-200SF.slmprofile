@@ -2534,5 +2534,29 @@
     }
    ]
   }
+ },
+ "gpu": {
+  "mode": "slm",
+  "connect": [
+   {
+    "dref": "params/gpu",
+    "value": 1
+   }
+  ],
+  "disconnect": [
+   {
+    "dref": "params/gpu",
+    "value": 0
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "params/gpu",
+    "op": ">=",
+    "value": 1
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

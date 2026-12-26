@@ -1,3 +1,8 @@
+5.3.1
+- SimLoad Manager 6.3.2: ground power is connected again. Since 6.3.2 SimLoad switches it only through the profile; the entry is now in the profiles for ToLiss A319, A320, A321, A330-900 and A340-600, Zibo 737-800, LevelUp 737-600 to -900ER, FlightFactor 757 and 767 and JustFlight BAe 146.
+- A330-900 and A340-600: both connections (EXT PWR A and B) are supplied.
+- Ground power status: P_Settings and the keys know the new SimLoad step in which the ground crew returns to unplug; until then the unit counts as connected.
+
 5.3
 - ToLiss A319, A320, A321, A330-900 and A340-600 – Stream Deck +: the displays above the dials are redrawn and look like the cockpit. SPD, HDG, ALT, V/S and QNH appear as FCU and EFIS windows with amber digits and the managed dot, ND RANGE and ND MODE as rotary selectors with a pointer, brightness and loudspeaker as knobs with a scale and the value in percent. COM 1 and COM 2 show the active and standby frequency side by side. Operation is unchanged.
 - All profiles – colours per group: SIMLOAD orange, PUSHBACK pink, XPILOT turquoise – on the home page, on the pages behind it and for Nearby ATC and Messages. The PUSHBACK folder and the pushback hint key now sit next to each other in the top row.

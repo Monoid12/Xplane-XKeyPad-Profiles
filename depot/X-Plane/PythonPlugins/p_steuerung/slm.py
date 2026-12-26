@@ -54,8 +54,8 @@ Eigene Datarefs (Int) für die Anzeige am Stream Deck:
   (Prozent; + 1000 = noch nicht wirksam), P_SLM/tempo/anzeige (X, N, F gleich: 0 = 1, 1 = 2, 2 = 4, 3 = 8; + 4 = noch
   nicht wirksam; 8 = ungleich oder anderer Wert), P_SLM/paxvar/anzeige (0 aus, 1 an; + 2 = noch nicht wirksam),
   P_SLM/neustart (1 = SimLoad wird gerade für die Tempo-Wahl neu gestartet),
-  P_SLM/gpu/angeschlossen (SimLoads GPU steht angeschlossen am Flugzeug: Schritt „Ground Power“ meldet gpu.wait_apu
-  oder gpu.wait_off).
+  P_SLM/gpu/angeschlossen (SimLoads GPU steht angeschlossen am Flugzeug: Schritt „Ground Power“ meldet gpu.wait_apu,
+  gpu.agent oder gpu.wait_off).
 
 Dauer in Minuten (Int, -1 = unbekannt) für die Tempotasten. Läuft eine Abfertigung, gelten SimLoads eigene Schätzungen
 wie im SimLoad-Fenster: je Schritt „Estimated: N minutes“ (Schritte pax, cargo, fuel; erledigt = „fertig“) und
@@ -129,7 +129,7 @@ EREIGNIS = (1.0, 0.5, 0.25, 0.1)
 PRESETS = {"realistic": (1, 1.0), "fast": (2, 0.5), "veryfast": (4, 0.25)}
 TEMPO = {"x": "custom_x", "n": "custom_n", "f": "custom_f", "e": "custom_event_duration_factor"}
 NAMEN = {"x": "Passagiere X", "n": "Fracht N", "f": "Treibstoff F", "e": "Ereignisdauer"}
-GPU_DRAN = {"gpu.wait_apu", "gpu.wait_off"}
+GPU_DRAN = {"gpu.wait_apu", "gpu.agent", "gpu.wait_off"}      # agent (ab 6.3.2): Bodenpersonal kommt zurück, noch angeschlossen
 SCHRITT = {"pax": "x", "cargo": "n", "fuel": "f"}         # SimLoad-Schritt-ID → Taste
 
 SLM_SIGNATUR = "rackhamsim.simloadmanager"                # SimLoads Plugin-Signatur (Log: „Loaded: … (rackhamsim…)“)

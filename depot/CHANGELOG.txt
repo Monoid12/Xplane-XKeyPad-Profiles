@@ -1,6 +1,14 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.3.1 – 26.12.2026
+  - SimLoad Manager 6.3.2: Der Bodenstrom ist wieder angeschlossen. SimLoad schaltet ihn seit 6.3.2 nur noch über
+    das Profil; der Eintrag steht jetzt in den Profilen für ToLiss A319, A320, A321, A330-900 und A340-600, Zibo
+    737-800, LevelUp 737-600 bis -900ER, FlightFactor 757 und 767 und JustFlight BAe 146.
+  - A330-900 und A340-600: Beide Anschlüsse (EXT PWR A und B) werden versorgt.
+  - Bodenstrom-Anzeige: P_Settings und die Tasten kennen den neuen SimLoad-Schritt, in dem das Bodenpersonal zum
+    Abstecken zurückkommt; bis dahin gilt das Gerät als angeschlossen.
+
 Version 5.3 – 26.12.2026
   - ToLiss A319, A320, A321, A330-900 und A340-600 – Stream Deck +: Die Anzeigen über den Reglern sind neu gezeichnet
     und sehen aus wie im Cockpit. SPD, HDG, ALT, V/S und QNH erscheinen als FCU- bzw. EFIS-Fenster mit

@@ -1,6 +1,14 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.3.1 – 26 December 2026
+  - SimLoad Manager 6.3.2: ground power is connected again. Since 6.3.2 SimLoad switches it only through the
+    profile; the entry is now in the profiles for ToLiss A319, A320, A321, A330-900 and A340-600, Zibo 737-800,
+    LevelUp 737-600 to -900ER, FlightFactor 757 and 767 and JustFlight BAe 146.
+  - A330-900 and A340-600: both connections (EXT PWR A and B) are supplied.
+  - Ground power status: P_Settings and the keys know the new SimLoad step in which the ground crew returns to
+    unplug; until then the unit counts as connected.
+
 Version 5.3 – 26 December 2026
   - ToLiss A319, A320, A321, A330-900 and A340-600 – Stream Deck +: the displays above the dials are redrawn and look
     like the cockpit. SPD, HDG, ALT, V/S and QNH appear as FCU and EFIS windows with amber digits and the managed dot,
