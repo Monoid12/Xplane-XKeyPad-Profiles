@@ -1,11 +1,11 @@
-"""Update-Helfer: startet den Installer im Update-Modus, sobald der SkunkCrafts Updater eine neue Version in
-Resources/plugins/P_Profile abgelegt hat.
+"""Update-Helfer: startet den Installer im Update-Modus, direkt nachdem der SkunkCrafts Updater eine neue Version in
+Resources/plugins/P_Profile abgelegt hat – nie bei der Anmeldung oder später von selbst (das prüfen die Skripte).
 
 macOS   LaunchAgent com.p-profile.update (~/Library/LaunchAgents/com.p-profile.update.plist): startet
-        Zustandsordner/update_helfer.sh <X-Plane-Ordner> bei Änderungen im Ordner P_Profile, alle 30 Minuten und bei
-        der Anmeldung.
+        Zustandsordner/update_helfer.sh <X-Plane-Ordner> bei Änderungen im Ordner P_Profile (auch an VERSION und
+        skunkcrafts_updater.cfg, falls der Updater sie überschreibt statt neu anzulegen).
 Windows geplante Aufgabe „P_Profile Update“: wscript.exe update_helfer_start.vbs update_helfer.ps1 <X-Plane-Ordner>
-        bei der Anmeldung und alle 30 Minuten, ohne Fenster.
+        alle 5 Minuten, ohne Fenster (die Aufgabenplanung kann keine Ordner beobachten).
 Die Helfer-Skripte liegen im Paket unter StreamDeck/ und werden in den Zustandsordner kopiert; gleiche Namen wie in
 v4.x, damit ein Update die alte Einrichtung einfach ersetzt. Zustandsdateien der Helfer: installiert.txt (Version),
 abgelehnt.txt („Version Unixzeit“ nach „Später“), helfer.log.
@@ -47,9 +47,7 @@ def _plist(xp):
 <dict>
   <key>Label</key><string>{AGENT}</string>
   <key>ProgramArguments</key><array><string>/bin/zsh</string><string>{e(skript)}</string><string>{e(xp)}</string></array>
-  <key>WatchPaths</key><array><string>{e(pp)}</string></array>
-  <key>StartInterval</key><integer>1800</integer>
-  <key>RunAtLoad</key><true/>
+  <key>WatchPaths</key><array><string>{e(pp)}</string><string>{e(os.path.join(pp, "VERSION"))}</string><string>{e(os.path.join(pp, "skunkcrafts_updater.cfg"))}</string></array>
   <key>StandardOutPath</key><string>{e(log)}</string>
   <key>StandardErrorPath</key><string>{e(log)}</string>
 </dict>
@@ -74,8 +72,7 @@ def einrichten(paket, xp, an, aktualisieren):
         arg = f'//B //Nologo "{vbs}" "{ps1}" "{xp}"'.replace("'", "''")
         befehl = (
             f"$a = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument '{arg}';"
-            "$t = @((New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME),"
-            "(New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 30)));"
+            "$t = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(1) -RepetitionInterval (New-TimeSpan -Minutes 5);"
             "$s = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries "
             "-MultipleInstances IgnoreNew -ExecutionTimeLimit ([TimeSpan]::Zero);"
             f"if (Get-ScheduledTask -TaskName '{AUFGABE}' -ErrorAction SilentlyContinue) "
