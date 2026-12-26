@@ -1,7 +1,38 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
-Version 5.2
+Version 5.3 – 26.12.2026
+  - ToLiss A319, A320, A321, A330-900 und A340-600 – Stream Deck +: Die Anzeigen über den Reglern sind neu gezeichnet
+    und sehen aus wie im Cockpit. SPD, HDG, ALT, V/S und QNH erscheinen als FCU- bzw. EFIS-Fenster mit
+    bernsteinfarbenen Ziffern und Managed-Punkt, ND RANGE und ND MODE als Drehwahlschalter mit Zeiger, Helligkeit und
+    Lautsprecher als Drehknopf mit Skala und Prozentwert. COM 1 und COM 2 zeigen aktive und Standby-Frequenz
+    nebeneinander. Die Bedienung bleibt gleich.
+  - Alle Profile – Farben je Gruppe: SIMLOAD orange, PUSHBACK rosa, XPILOT türkis – auf der Startseite, auf den Seiten
+    dahinter und bei Nearby ATC und Messages. Der Ordner PUSHBACK und die Pushback-Hinweistaste stehen in der oberen
+    Reihe jetzt nebeneinander.
+  - P_Settings, nur Mac: Hinweis und Korrektur für das Soundpaket-Plugin „SBStudio Audio Suite“ (gefunden beim Paket
+    A339 v1.2 für den ToLiss A330-900). Es verträgt sich nicht mit XPPython3; X-Plane stürzt ab, sobald sich sein
+    Fenster öffnet. P_Settings meldet das beim Laden des Flugzeugs und korrigiert die installierte Datei auf
+    Knopfdruck; das Original bleibt daneben. Keine Korrektur des Herstellers; danach X-Plane neu starten.
+  - SimLoad Manager 6.3.1: SimLoad-Profile angepasst (Laufwege der Reinigung, großer Tankwagen). P_Settings zeigt
+    eine Warnzeile, wenn BOARDING nicht startet, mit dem Grund, hat einen Schalter „Catering und Reinigung gleichzeitig“
+    und rechnet die Restminuten genauer.
+  - SimLoad-Profile: Gepäckbänder, Container-Lader und Catering stehen jetzt an den Türen – gemessen am 3D-Modell in
+    Länge, Abstand und Höhe (ToLiss A319 bis A346, FF A320, A300, A350, A380, 757, 767, 777, 747-200, 747-8I, MD-88,
+    Embraer FPS; nur abgeleitet: Frachttore A350, Höhen 777-200, 747-200, 747-8I). Der Wasserwagen der Großraumflugzeuge steht links hinter der Tragfläche statt am Heck.
+  - SimLoad-Profile: zweiter Tankwagen links bei A330, A340, A350, A380, 747 und 777 (nur Optik, die Tankzeit bleibt;
+    nicht A330-200F, die Frachter 747-200F und 747-8F hatten ihn schon).
+  - SimLoad-Türen: ToLiss, FlightFactor 777 und Rotate MD-88 öffnen ihre Türen jetzt zur Abfertigung.
+  - Fahrwege über die Straßen: Führt die Servicestraße unter dem Heck durch, werden ihre freien Enden genutzt; vorher
+    fuhren Wasser- und Catering-Wagen dort quer über das Vorfeld.
+  - Fahrwege um Hindernisse (neu): Die Fahrzeuge umfahren jetzt Gebäude und Objekte der Szenerie, Fluggastbrücken (die
+    der Nachbarstände und die eigene, auch angedockt) und geparkte Flugzeuge anderer (VATSIM, KI) und meiden andere
+    Stände. Parkt vor der Abfertigung jemand neben dir ein, werden die Wege neu gerechnet. Steht etwas sehr dicht am
+    eigenen Stand, kann ein Fahrzeug es noch streifen.
+  - Automatische Updates: Das Fenster erscheint nur noch direkt nach einem Update im SkunkCrafts Updater, nicht mehr bei
+    der Anmeldung oder alle 30 Minuten; „Später“ gilt für die ganze Version.
+
+Version 5.2 – 25.12.2026
   - Alle Profile – Pushback: Hinweistaste auf der XL-Startseite und auf den tastenfreien Seiten des Stream Deck +;
     sie zeigt den nächsten nötigen Schritt. Zusätzlich blinkt die Taste, die gerade zu drücken ist: Start,
     Parkbremse, Freigabe oder Trennen; der grüne Punkt der Hinweistaste blinkt mit. Auf der PUSHBACK-Seite des

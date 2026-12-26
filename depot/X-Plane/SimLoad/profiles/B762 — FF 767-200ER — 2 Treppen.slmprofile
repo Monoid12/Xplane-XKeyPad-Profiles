@@ -7,7 +7,8 @@
   "modified": "2026-12-05T06:33:24Z",
   "slm_version": "6.2.3",
   "notes": "Aus dem Profil der ToLiss A330-900 (bau_767.py, Lagen über gemessene Türen umgerechnet). Variante 2 Treppen: Treppe an Tür 1 und an der hinteren Tür L4.",
-  "hoehen_angepasst": true
+  "hoehen_angepasst": true,
+  "positionen": 1
  },
  "aircraft": {
   "acf_file": "767-200ER_xp12.acf",
@@ -57,7 +58,7 @@
    },
    "override": {
     "x": 1.9,
-    "z": 9.762
+    "z": 8.97
    }
   },
   {
@@ -128,7 +129,7 @@
    "label": "Door R2",
    "tag": "R2",
    "x": 1.8,
-   "z": 36.839
+   "z": 36.3
   },
   {
    "id": "L4",
@@ -455,15 +456,21 @@
        }
       ]
      },
-     "flag": null
+     "flag": null,
+     "crew_path": [
+      {
+       "x": -12.6,
+       "z": 2.9
+      }
+     ]
     },
     {
      "uid": "v-191e8d",
      "type": "belt",
-     "point": "CFWD",
+     "point": "CAFT",
      "pos": {
       "h": 268,
-      "x": 6.5,
+      "x": 4.86,
       "z": 33.35
      },
      "hidden": false,
@@ -535,16 +542,16 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 2.57
+     "lift_m": 2.66
     },
     {
      "uid": "v-8cfe52",
      "type": "belt",
-     "point": "CAFT",
+     "point": "CFWD",
      "pos": {
       "h": 272.5,
-      "x": 7,
-      "z": 9.89
+      "x": 4.92,
+      "z": 9.16
      },
      "hidden": false,
      "phases": [
@@ -618,15 +625,15 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 2.15
+     "lift_m": 2.38
     },
     {
      "uid": "v-073985",
      "type": "bagcart",
-     "point": "CFWD",
+     "point": "CAFT",
      "pos": {
-      "x": 12.6,
-      "z": 34.57,
+      "x": 10.96,
+      "z": 33.67,
       "h": 178.0
      },
      "hidden": false,
@@ -652,7 +659,7 @@
         "z": -4.53
        },
        {
-        "x": 12.0,
+        "x": 10.36,
         "z": 16.17,
         "hdg": 178.0,
         "auto": true
@@ -705,10 +712,10 @@
     {
      "uid": "v-4a8293",
      "type": "bagcart",
-     "point": "CAFT",
+     "point": "CFWD",
      "pos": {
-      "x": 12.8,
-      "z": 11.13,
+      "x": 10.72,
+      "z": 10.4,
       "h": 182.5
      },
      "hidden": false,
@@ -736,7 +743,7 @@
         "z": -8.27
        },
        {
-        "x": 13.6,
+        "x": 11.52,
         "z": -7.17,
         "hdg": 182.5,
         "auto": true
@@ -1406,7 +1413,13 @@
        }
       ]
      },
-     "flag": null
+     "flag": null,
+     "crew_path": [
+      {
+       "x": -12.3,
+       "z": 1.6
+      }
+     ]
     },
     {
      "uid": "v-dbd603",
@@ -1414,8 +1427,8 @@
      "point": "CFWD",
      "pos": {
       "h": 269.6,
-      "x": 7,
-      "z": 9.68
+      "x": 4.93,
+      "z": 8.94
      },
      "hidden": false,
      "phases": [
@@ -1430,11 +1443,11 @@
       "nodes": [
        {
         "x": 52.0,
-        "z": 9.58
+        "z": 8.84
        },
        {
         "x": 19.0,
-        "z": 9.58
+        "z": 8.84
        }
       ],
       "segments": [
@@ -1450,15 +1463,15 @@
       "nodes": [
        {
         "x": 36.0,
-        "z": 9.48
+        "z": 8.74
        },
        {
         "x": 40.0,
-        "z": 1.48
+        "z": 0.74
        },
        {
         "x": 44.0,
-        "z": 11.48
+        "z": 10.74
        },
        {
         "x": 44.0,
@@ -1481,7 +1494,7 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 2.15
+     "lift_m": 2.38
     },
     {
      "uid": "v-e37c78",
@@ -1489,7 +1502,7 @@
      "point": "CAFT",
      "pos": {
       "h": 273.6,
-      "x": 6.5,
+      "x": 4.85,
       "z": 33.79
      },
      "hidden": false,
@@ -1556,7 +1569,7 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 2.57
+     "lift_m": 2.66
     },
     {
      "uid": "v-48d730",
@@ -1648,8 +1661,8 @@
      "type": "bagcart",
      "point": "R1",
      "pos": {
-      "x": 13.0,
-      "z": 10.79,
+      "x": 10.93,
+      "z": 10.05,
       "h": 179.60000000000002
      },
      "hidden": false,
@@ -1675,7 +1688,7 @@
         "z": -18.11
        },
        {
-        "x": 12.9,
+        "x": 10.83,
         "z": -4.71,
         "hdg": 179.60000000000002,
         "auto": true
@@ -1721,7 +1734,7 @@
      "type": "bagcart",
      "point": "CAFT",
      "pos": {
-      "x": 12.2,
+      "x": 10.55,
       "z": 34.91,
       "h": 183.60000000000002
      },
@@ -2197,8 +2210,8 @@
      "point": "CFWD",
      "pos": {
       "h": 270,
-      "x": 7,
-      "z": 9.68
+      "x": 4.93,
+      "z": 8.97
      },
      "hidden": false,
      "phases": [
@@ -2213,11 +2226,11 @@
       "nodes": [
        {
         "x": 52.0,
-        "z": 9.68
+        "z": 8.97
        },
        {
         "x": 19.0,
-        "z": 9.68
+        "z": 8.97
        }
       ],
       "segments": [
@@ -2233,15 +2246,15 @@
       "nodes": [
        {
         "x": 36.0,
-        "z": 9.68
+        "z": 8.97
        },
        {
         "x": 40.0,
-        "z": 1.68
+        "z": 0.97
        },
        {
         "x": 44.0,
-        "z": 11.68
+        "z": 10.97
        },
        {
         "x": 44.0,
@@ -2264,7 +2277,7 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 2.15
+     "lift_m": 2.38
     },
     {
      "uid": "v-eae213",
@@ -2272,7 +2285,7 @@
      "point": "CAFT",
      "pos": {
       "h": 274.5,
-      "x": 6.5,
+      "x": 4.85,
       "z": 33.79
      },
      "hidden": false,
@@ -2339,7 +2352,7 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 2.57
+     "lift_m": 2.66
     },
     {
      "uid": "v-5aaf46",
@@ -2431,8 +2444,8 @@
      "type": "bagcart",
      "point": "R1",
      "pos": {
-      "x": 13.0,
-      "z": 10.83,
+      "x": 10.93,
+      "z": 10.12,
       "h": 180.0
      },
      "hidden": false,
@@ -2458,7 +2471,7 @@
         "z": -18.57
        },
        {
-        "x": 13.0,
+        "x": 10.93,
         "z": -4.67,
         "hdg": 180.0,
         "auto": true
@@ -2503,7 +2516,7 @@
      "type": "bagcart",
      "point": "CAFT",
      "pos": {
-      "x": 12.2,
+      "x": 10.55,
       "z": 34.95,
       "h": 184.5
      },
@@ -2723,9 +2736,9 @@
      "type": "water",
      "point": "L1",
      "pos": {
-      "h": 145.2,
-      "x": 2.4,
-      "z": 40.25
+      "x": -6.4,
+      "z": 34.8,
+      "h": 90
      },
      "hidden": false,
      "phases": [
@@ -2738,20 +2751,16 @@
      "arrival": {
       "nodes": [
        {
-        "x": 34.0,
-        "z": -50.85
+        "x": -20,
+        "z": 84.9
        },
        {
-        "x": 34.0,
-        "z": 62.35
+        "x": -20,
+        "z": 42.3
        },
        {
-        "x": 23.3,
-        "z": 70.35
-       },
-       {
-        "x": 29.0,
-        "z": 78.55
+        "x": -12.5,
+        "z": 34.8
        }
       ],
       "segments": [
@@ -2763,30 +2772,27 @@
        },
        {
         "reverse": false
-       },
-       {
-        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": 9.2,
-        "z": 50.15
+        "x": -22,
+        "z": 34.8
        },
        {
-        "x": 37.0,
-        "z": 58.15
+        "x": -15,
+        "z": 42.3
        },
        {
-        "x": 37.0,
-        "z": 86.45
+        "x": -15,
+        "z": 84.9
        }
       ],
       "segments": [
        {
-        "reverse": false
+        "reverse": true
        },
        {
         "reverse": false
@@ -2796,8 +2802,7 @@
        }
       ]
      },
-     "flag": null,
-     "lift_m": 3.5
+     "flag": null
     },
     {
      "uid": "v-eb1fcc",

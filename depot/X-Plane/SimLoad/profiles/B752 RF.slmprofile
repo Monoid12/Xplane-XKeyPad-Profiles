@@ -6,7 +6,8 @@
   "created": "2026-11-28T08:26:34Z",
   "modified": "2026-11-28T11:09:54Z",
   "slm_version": "6.2.3",
-  "notes": "757-RF Frachter: nur Crew-Treppe L1, Fracht, GPU, Tanken. MDC aus fuselage.obj (anim/doorC) vermessen."
+  "notes": "757-RF Frachter: nur Crew-Treppe L1, Fracht, GPU, Tanken. MDC aus fuselage.obj (anim/doorC) vermessen.",
+  "positionen": 1
  },
  "aircraft": {
   "acf_file": "757-RF_xp12.acf",
@@ -639,7 +640,7 @@
      "point": "CAFT",
      "pos": {
       "h": 270,
-      "x": 4.3,
+      "x": 5.11,
       "z": 31.0
      },
      "hidden": false,
@@ -706,7 +707,7 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 1.77
+     "lift_m": 2.05
     },
     {
      "uid": "v-f96882",
@@ -869,7 +870,7 @@
      "type": "uld",
      "point": "CAFT",
      "pos": {
-      "x": 10.6,
+      "x": 11.41,
       "z": 35.0,
       "h": 180.0
      },
@@ -894,7 +895,7 @@
         "z": 10.8
        },
        {
-        "x": 10.6,
+        "x": 11.41,
         "z": 15.5,
         "hdg": 180.0,
         "auto": true
@@ -1180,7 +1181,7 @@
      "point": "CAFT",
      "pos": {
       "h": 270,
-      "x": 4.3,
+      "x": 5.11,
       "z": 31.0
      },
      "hidden": false,
@@ -1247,7 +1248,7 @@
       ]
      },
      "flag": "realigned",
-     "lift_m": 1.77
+     "lift_m": 2.05
     },
     {
      "uid": "v-32be63",
@@ -1410,7 +1411,7 @@
      "type": "uld",
      "point": "CAFT",
      "pos": {
-      "x": 10.6,
+      "x": 11.41,
       "z": 35.0,
       "h": 180.0
      },
@@ -1435,7 +1436,7 @@
         "z": 10.8
        },
        {
-        "x": 10.6,
+        "x": 11.41,
         "z": 15.5,
         "hdg": 180.0,
         "auto": true

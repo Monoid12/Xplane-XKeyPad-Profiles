@@ -1,7 +1,37 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
-Version 5.2
+Version 5.3 – 26 December 2026
+  - ToLiss A319, A320, A321, A330-900 and A340-600 – Stream Deck +: the displays above the dials are redrawn and look
+    like the cockpit. SPD, HDG, ALT, V/S and QNH appear as FCU and EFIS windows with amber digits and the managed dot,
+    ND RANGE and ND MODE as rotary selectors with a pointer, brightness and loudspeaker as knobs with a scale and the
+    value in percent. COM 1 and COM 2 show the active and standby frequency side by side. Operation is unchanged.
+  - All profiles – colours per group: SIMLOAD orange, PUSHBACK pink, XPILOT turquoise – on the home page, on the pages
+    behind it and for Nearby ATC and Messages. The PUSHBACK folder and the pushback hint key now sit next to each
+    other in the top row.
+  - P_Settings, Mac only: notice and correction for the sound pack plugin “SBStudio Audio Suite” (found with the pack
+    A339 v1.2 for the ToLiss A330-900). It conflicts with XPPython3; X-Plane crashes as soon as its window opens.
+    P_Settings reports this when the aircraft loads and corrects the installed file at the press of a button; the
+    original stays next to it. Not a fix by the manufacturer; restart X-Plane afterwards.
+  - SimLoad Manager 6.3.1: SimLoad profiles adapted (walking routes of the cleaning crew, large fuel truck).
+    P_Settings shows a warning line with the reason when BOARDING does not start, has a switch for catering and cleaning
+    at the same time and calculates the remaining minutes more precisely.
+  - SimLoad profiles: belts, container loaders and catering trucks now stand at the doors – measured on the 3D model in
+    length, distance and height (ToLiss A319 to A346, FF A320, A300, A350, A380, 757, 767, 777, 747-200, 747-8I, MD-88,
+    Embraer FPS; derived only: cargo doors A350, heights 777-200, 747-200, 747-8I). The water truck of the widebodies stands on the left behind the wing instead of at the tail.
+  - SimLoad profiles: second fuel truck on the left for A330, A340, A350, A380, 747 and 777 (visual only, the fuelling
+    time stays the same; not the A330-200F, the 747-200F and 747-8F freighters already had it).
+  - SimLoad doors: ToLiss, FlightFactor 777 and Rotate MD-88 now open their doors for the turnaround.
+  - Routes over the airport roads: if the service road passes under the tail, its free ends are used; before, water and
+    catering trucks drove across the apron there.
+  - Routes around obstacles (new): vehicles now drive around scenery buildings and objects, jet bridges (those of
+    neighbouring stands and your own, also when docked) and parked aircraft of others (VATSIM, AI), and avoid other
+    stands. If someone parks next to you before the turnaround starts, the routes are calculated again. If something
+    stands very close to your own stand, a vehicle may still touch it.
+  - Automatic updates: the window only appears right after an update in the SkunkCrafts Updater, no longer at login or
+    every 30 minutes; “Later” applies to the whole version.
+
+Version 5.2 – 25 December 2026
   - All profiles – pushback: hint key on the XL home page and on the Stream Deck + pages without keys; it shows the
     next step required. In addition, the key to be pressed next flashes: Start, parking brake, clearance or
     Disconnect; the green dot on the hint key flashes too. The PUSHBACK page of the Stream Deck XL now also has the

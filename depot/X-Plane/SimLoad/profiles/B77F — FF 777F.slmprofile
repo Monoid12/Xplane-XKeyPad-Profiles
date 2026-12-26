@@ -6,7 +6,8 @@
   "created": "2026-12-22T12:22:32Z",
   "modified": "2026-12-22T12:22:32Z",
   "slm_version": "6.1.1",
-  "notes": "Frachter aus B772 FF 777-200ER XP12 + Hauptdeck-Loader aus FPS 747-8F (bau_777f.py); hintere Tore nach 3D-Modell; Türen öffnen nicht automatisch."
+  "notes": "Frachter aus B772 FF 777-200ER XP12 + Hauptdeck-Loader aus FPS 747-8F (bau_777f.py); hintere Tore nach 3D-Modell; Türen öffnen nicht automatisch.",
+  "positionen": 1
  },
  "aircraft": {
   "acf_file": "777-F_xp12.acf",
@@ -28,6 +29,12 @@
    "at": {
     "x": -2.7401519302008004,
     "z": 6.2087762557272
+   },
+   "door": {
+    "set_dref": "1-sim/anim/doorL1",
+    "set_index": 0,
+    "open_value": 1,
+    "close_value": 0
    }
   },
   {
@@ -40,6 +47,12 @@
    "at": {
     "x": 1.6764000000000001,
     "z": 11.612879534875201
+   },
+   "door": {
+    "set_dref": "1-sim/anim/doorFwd",
+    "set_index": 0,
+    "open_value": 1,
+    "close_value": 0
    }
   },
   {
@@ -52,6 +65,12 @@
    "at": {
     "x": 1.6764000000000001,
     "z": 41.8490409302496
+   },
+   "door": {
+    "set_dref": "1-sim/anim/doorAft",
+    "set_index": 0,
+    "open_value": 1,
+    "close_value": 0
    }
   },
   {
@@ -88,7 +107,22 @@
     "z": 41.3308818604992
    },
    "label": "Side cargo door",
-   "tag": "MDS"
+   "tag": "MDS",
+   "door": {
+    "set_dref": "1-sim/anim/doorCargo",
+    "set_index": 0,
+    "open_value": 1,
+    "close_value": 0
+   }
+  },
+  {
+   "id": "FUEL2",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel left",
+   "tag": "FUL2",
+   "x": -14.7,
+   "z": 30.21
   }
  ],
  "configs": {
@@ -725,6 +759,92 @@
       ]
      },
      "max_carts": 4
+    },
+    {
+     "uid": "v-1888e3l",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -16.5,
+      "z": 30.21,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -37,
+        "z": 102.11
+       },
+       {
+        "x": -37,
+        "z": 64.11
+       },
+       {
+        "x": -16.5,
+        "z": 54.11
+       },
+       {
+        "x": -16.5,
+        "z": 41.21
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 62.11
+       },
+       {
+        "x": -27,
+        "z": 51.61
+       },
+       {
+        "x": -38,
+        "z": 62.11
+       },
+       {
+        "x": -38,
+        "z": 102.11
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1397,6 +1517,92 @@
       ]
      },
      "max_carts": 4
+    },
+    {
+     "uid": "v-56504cl",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -16.5,
+      "z": 30.71,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -37,
+        "z": 102.11
+       },
+       {
+        "x": -37,
+        "z": 64.11
+       },
+       {
+        "x": -16.5,
+        "z": 54.11
+       },
+       {
+        "x": -16.5,
+        "z": 41.71
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 62.11
+       },
+       {
+        "x": -27,
+        "z": 51.61
+       },
+       {
+        "x": -38,
+        "z": 62.11
+       },
+       {
+        "x": -38,
+        "z": 102.11
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     }
     }
    ]
   },
@@ -1982,6 +2188,92 @@
       ]
      },
      "max_carts": 4
+    },
+    {
+     "uid": "v-826608l",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -16.5,
+      "z": 30.21,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -37,
+        "z": 102.11
+       },
+       {
+        "x": -37,
+        "z": 64.11
+       },
+       {
+        "x": -16.5,
+        "z": 54.11
+       },
+       {
+        "x": -16.5,
+        "z": 41.21
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 62.11
+       },
+       {
+        "x": -27,
+        "z": 51.61
+       },
+       {
+        "x": -38,
+        "z": 62.11
+       },
+       {
+        "x": -38,
+        "z": 102.11
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     }
     }
    ]
   }

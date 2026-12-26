@@ -6,7 +6,8 @@
   "created": "2026-12-22T12:22:34Z",
   "modified": "2026-12-22T12:22:34Z",
   "slm_version": "5.0.9",
-  "notes": "Aus Vorlage A319 — Standard - Toliss (XPlane-Settings, an den Punkten der .acf ausgerichtet)."
+  "notes": "Aus Vorlage A319 — Standard - Toliss (XPlane-Settings, an den Punkten der .acf ausgerichtet).",
+  "positionen": 1
  },
  "aircraft": {
   "acf_file": "Rotate-MD-80.acf",
@@ -29,6 +30,12 @@
    "at": {
     "x": -2.250000017136,
     "z": 4.0999997407512
+   },
+   "door": {
+    "open_cmd": "Rotate/md80/doors/main_cabin_door_open",
+    "close_cmd": "Rotate/md80/doors/main_cabin_door_close",
+    "state_dref": "Rotate/md80/doors/main_cabin_door_ratio",
+    "state_open_min": 0.98
    }
   },
   {
@@ -41,6 +48,12 @@
    "at": {
     "x": 1.000000007616,
     "z": 10.1999994964296
+   },
+   "door": {
+    "open_cmd": "Rotate/md80/doors/load_door_open",
+    "close_cmd": "Rotate/md80/doors/load_door_close",
+    "state_dref": "Rotate/md80/doors/load_door_ratio",
+    "state_open_min": 0.98
    }
   },
   {
@@ -53,6 +66,12 @@
    "at": {
     "x": 1.000000007616,
     "z": 16.9999995482184
+   },
+   "door": {
+    "open_cmd": "Rotate/md80/doors/load_door_open",
+    "close_cmd": "Rotate/md80/doors/load_door_close",
+    "state_dref": "Rotate/md80/doors/load_door_ratio",
+    "state_open_min": 0.98
    }
   },
   {
@@ -328,7 +347,7 @@
        }
       ]
      },
-     "lift_m": 2.5
+     "lift_m": 1.59
     },
     {
      "uid": "v-e20cb2",
@@ -388,7 +407,7 @@
        }
       ]
      },
-     "lift_m": 2.5
+     "lift_m": 1.73
     },
     {
      "uid": "v-3bcf8c",
@@ -1069,7 +1088,7 @@
        }
       ]
      },
-     "lift_m": 2.5
+     "lift_m": 1.59
     },
     {
      "uid": "v-b9b7fc",
@@ -1143,7 +1162,7 @@
        }
       ]
      },
-     "lift_m": 2.5
+     "lift_m": 1.73
     },
     {
      "uid": "v-307c09",
@@ -1847,7 +1866,7 @@
        }
       ]
      },
-     "lift_m": 2.5
+     "lift_m": 1.59
     },
     {
      "uid": "v-fbfeff",
@@ -1921,7 +1940,7 @@
        }
       ]
      },
-     "lift_m": 2.5
+     "lift_m": 1.73
     },
     {
      "uid": "v-9e7f65",

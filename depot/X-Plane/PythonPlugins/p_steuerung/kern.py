@@ -17,7 +17,7 @@ import os
 
 from XPPython3 import xp
 
-VERSION = "5.0"
+VERSION = "5.3"
 NAME = "P_Settings"                                           # sichtbarer Name (Menü, Fenstertitel, Plugin-Verwaltung)
 SYSTEM = xp.getSystemPath()                                   # X-Plane-Hauptordner, mit Trenner am Ende
 PREF = os.path.join(SYSTEM, "Output", "preferences")

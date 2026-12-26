@@ -2,15 +2,17 @@
 # P_-Profile für X-Plane 12 – Update-Helfer (macOS)
 #
 # Vom Installer als LaunchAgent com.p-profile.update eingerichtet (~/Library/LaunchAgents/com.p-profile.update.plist)
-# und nach ~/Library/Application Support/P_Profile/update_helfer.sh kopiert. launchd startet ihn, wenn sich der Ordner
-# P_Profile ändert (SkunkCrafts Updater), alle 30 Minuten und bei der Anmeldung. Der Ordner liegt in
+# und nach ~/Library/Application Support/P_Profile/update_helfer.sh kopiert. launchd startet ihn nur, wenn sich der Ordner
+# P_Profile ändert (SkunkCrafts Updater). Der Ordner liegt in
 # <X-Plane>/Resources/plugins/P_Profile, bei älteren Installationen noch direkt in <X-Plane>/P_Profile.
 #
 # Er startet den Installer (Programm aus Installer/P_Profile_Installer_macOS.zip, über installer_starten.sh) im
 # Update-Modus, wenn
 #   - im Ordner P_Profile eine NEUERE Version liegt als die zuletzt installierte (installiert.txt),
 #   - der Updater fertig ist (Version in skunkcrafts_updater.cfg = VERSION, seit einer Minute keine Änderung),
-#   - „Später“ für diese Version nicht vor weniger als 12 Stunden gewählt wurde (abgelehnt.txt),
+#   - sie gerade eben geladen wurde (VERSION höchstens FRISCH_MIN Minuten alt): Das Fenster geht nur im Anschluss an
+#     ein Update im SkunkCrafts Updater auf, nie bei der Anmeldung oder später von selbst,
+#   - „Später“ für diese Version nicht gewählt wurde (abgelehnt.txt),
 #   - nicht schon ein Lauf aktiv ist (Sperre lauf.lock mit Prozessnummer).
 # Wartet X-Plane noch, übernimmt das der Installer. Protokoll: helfer.log im selben Ordner.
 #
@@ -26,6 +28,7 @@ PP="$XP/Resources/plugins/P_Profile"
 [[ -d "$PP" ]] || PP="$XP/P_Profile"
 ZUSTAND="${P_TEST_ZUSTAND:-$HOME/Library/Application Support/P_Profile}"   # P_TEST_*: nur Entwicklung
 WARTEN=${P_TEST_WARTEN:-30}
+FRISCH_MIN=20
 zeit() { date '+%Y-%m-%d %H:%M:%S' }
 
 [[ -n "$XP" && -f "$PP/VERSION" && -f "$PP/StreamDeck/installer_starten.sh" ]] || exit 0
@@ -36,17 +39,20 @@ alt=$(cat "$ZUSTAND/installiert.txt" 2>/dev/null); alt=${alt//[$'\r\n\t ']/}
 # nur aufwärts: liegt die installierte Version gleich hoch oder höher (z. B. per ZIP neuer installiert), nichts tun
 if [[ -n "$alt" ]] && is-at-least "$neu" "$alt"; then exit 0; fi
 
-# „Später“ für diese Version: frühestens nach 12 Stunden erneut fragen
+# nur direkt nach dem Laden durch den Updater
+[[ -n $(find "$PP/VERSION" -mmin -$FRISCH_MIN 2>/dev/null) ]] || exit 0
+
+# „Später“ für diese Version: nicht erneut fragen (der Installer lässt sich jederzeit von Hand starten)
 if [[ -f "$ZUSTAND/abgelehnt.txt" ]]; then
   read -r av at < "$ZUSTAND/abgelehnt.txt"
-  if [[ "$av" == "$neu" && "$at" == <-> ]] && (( $(date +%s) - at < 43200 )); then exit 0; fi
+  if [[ "$av" == "$neu" ]]; then exit 0; fi
 fi
 
 # Updater fertig? Version in der cfg = VERSION und seit einer Minute keine Datei im Ordner geändert (max. 10 Minuten warten)
 for i in {1..20}; do
   cfg=$(grep '^version|' "$PP/skunkcrafts_updater.cfg" 2>/dev/null | cut -d'|' -f2 | tr -d '\r ')
   if [[ "$cfg" == "$neu" && -z $(find "$PP" -mmin -1 -print -quit 2>/dev/null) ]]; then break; fi
-  if (( i == 20 )); then echo "$(zeit) Update $alt → $neu: Updater noch nicht fertig – nächster Versuch später"; exit 0; fi
+  if (( i == 20 )); then echo "$(zeit) Update $alt → $neu: Updater nicht fertig geworden – kein Fenster"; exit 0; fi
   sleep $WARTEN
 done
 

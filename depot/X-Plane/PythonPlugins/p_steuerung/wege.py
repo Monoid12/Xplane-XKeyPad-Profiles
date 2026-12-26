@@ -36,6 +36,10 @@ Dieser Baustein ersetzt den weiten Teil der Wege durch Wege aus dem Wegenetz der
     * Ersatz: Findet ein Fahrzeug keinen schleifenfreien Weg, behält nur dieses Fahrzeug seine Wege aus dem Profil.
     * Straßen und Verbindungsstücke kommen dem Flugzeug (Umriss aus der .acf: Rumpf, Flügel, Leitwerk) nirgends
       näher als RAND_M; nur die letzten Meter zum Nahbereich dürfen ans Flugzeug heran.
+    * Hindernisse (User 2026-12-26; Karte aus hindernisse.py): Straßen und Verbindungsstücke durch Szenerieobjekte
+      oder andere Flugzeuge am Boden kosten STRAFE_HART je Meter zusätzlich, Wege über andere Stände STRAFE_WEICH.
+      Bleibt trotzdem ein Rest, werden weitere Anschlüsse versucht und der Weg mit den wenigsten Metern durch
+      Hindernisse genommen; ist der Profilweg darin besser, bleibt er.
     * Auf Straßen mit Gegenverkehr fahren die Fahrzeuge SPUR_M rechts der Mittellinie (An- und Abfahrt kreuzen sich
       so nicht auf derselben Linie).
 
@@ -52,6 +56,7 @@ import json
 import math
 import os
 import re
+import time
 
 ERDE_M = 6371008.8
 FT = 0.3048
@@ -65,6 +70,7 @@ ANSCHLUSS_MAX_M = 80.0       # Verbindungsstück Straße ↔ Nahbereich höchste
 DEPOT_ANSCHLUSS_MAX_M = 60.0 # Depot höchstens so weit neben der nächsten Straße
 ABSEITS_FAKTOR = 3.0         # Meter neben der Straße zählen bei der Wahl des Anschlusses dreifach
 SPUR_M = 2.0                 # Abstand rechts der Mittellinie auf Straßen mit Gegenverkehr
+STUECK_MIN_M = 10.0          # freies Ende einer am Flugzeug gesperrten Straße nur ab dieser Länge
 GLAETTEN_M = 1.0             # Knicke unter diesem Abstand zur Geraden entfallen (Douglas-Peucker)
 ABSTAND_MIN_M = 12.0         # Wegpunkte auf der Straße mindestens so weit auseinander (sonst Schleifen in SimLoad)
 GRENZE_NASE_M = 130.0        # SimLoad verwirft Wege zu weit vom Flugzeug („placement.issue.bounds“, Grenze nicht
@@ -73,17 +79,26 @@ GRENZE_MITTE_M = 140.0       # dokumentiert; EDDH 23.12.: 136 m ab Nase/149 m ab
 PLATZ_MAX_M = 8000.0
 BAND_M = 8.0                 # Anschluss quer höchstens so weit außerhalb des Flugzeug-Rechtecks (vor/hinter dem Stand)
 FAHRZEUG_RAND_M = 1.0        # Abstand der Verbindungsstücke zu abgestellten Fahrzeugen
+STRAFE_HART = 40.0           # Umweg in Metern, den ein Meter durch ein Hindernis wert ist
+STRAFE_WEICH = 3.0           # … ein Meter über einen anderen Stand
+H_FELD_M = 0.5               # Feldgröße der Hinderniskarte (hindernisse.FELD_M)
+RASTER_M = 2.0               # Zellen der Umwegsuche über das freie Vorfeld
+RASTER_BIS_M = 110.0         # … so weit um den Stand
+RASTER_WEG_M = 6.0           # … so weit darf ein Weg dabei noch dicht am eigenen Flugzeug liegen
+KURZ = (0.75, 0.55, 0.4)     # letzter Punkt vor dem Halt so viel näher ans Flugzeug, wenn dort etwas im Weg steht
+HART_FREI_M = 1.0            # so viele Meter Berührung gelten noch als frei (Rasterfehler)
 WARTEN_S = 60                # Halt am ersten Abfahrtspunkt, wenn ein gleichzeitig abfahrendes Fahrzeug im Weg steht
 # SimLoad-Phasen → Stufe der Abfertigung. Tanken, Catering, Reinigung und Einsteigen laufen in SimLoad gleichzeitig
 # (Log 2026-12-23: „phase boarding on“, „phase catering on“, „phase refuelling on“ nacheinander ohne „off“ dazwischen).
 PHASE_STUFE = {"arrival": 0, "deboarding": 1, "refuelling": 2, "catering": 2, "cleaning": 2, "boarding": 2,
                "departure": 3}
 # Maße der SimLoad-Fahrzeuge in Metern: vor dem Bezugspunkt, dahinter, Breite (aus den vehicles/*.obj; Züge mit drei
-# Wagen geschätzt; wie im Prüfwerkzeug entwicklung/wegesuche.py)
+# Wagen geschätzt; wie im Prüfwerkzeug entwicklung/wegesuche.py). fuel_small gibt es seit SimLoad 6.3.1 nicht mehr:
+# SimLoad stellt dafür den großen Tankwagen hin.
 MASSE = {"belt": (7.8, 3.4, 2.0), "belt_manual": (5.5, 2.4, 1.3), "loader": (4.9, 4.4, 5.1), "catering": (4.1, 3.7, 2.8),
          "stairs": (5.7, 5.2, 2.4), "bus": (7.0, 7.1, 3.6), "gpu": (1.0, 1.8, 1.6), "lav": (3.4, 3.7, 2.8),
-         "water": (3.4, 3.7, 2.8), "cleaning": (4.1, 3.7, 2.8), "pmr": (4.1, 3.7, 2.8), "fuel": (4.5, 4.5, 2.6),
-         "fuel_small": (3.5, 3.5, 2.4), "bagcart": (1.7, 12.0, 2.2), "uld": (1.7, 12.0, 2.6)}         # Flughafen-Bezugspunkt höchstens so weit vom Flugzeug
+         "water": (3.4, 3.7, 2.8), "cleaning": (4.1, 3.7, 2.8), "pmr": (4.1, 3.7, 2.8), "fuel": (4.4, 4.4, 2.9),
+         "fuel_small": (4.4, 4.4, 2.9), "bagcart": (1.7, 12.0, 2.2), "uld": (1.7, 12.0, 2.6)}         # Flughafen-Bezugspunkt höchstens so weit vom Flugzeug
 
 # SimLoad-Fahrzeugtyp → Depottypen der apt.dat (erster passender Typ zählt nicht mehr als die anderen)
 TYPEN = {
@@ -521,14 +536,19 @@ def _strecke_trifft(a, b, poly, rand=0.0):
 
 
 class Strassen:
-    """Wegenetz in Profil-Koordinaten ohne Kanten, die dem Flugzeug (Umriss aus Rumpf, Flügeln und Leitwerk) näher
-    als RAND_M kommen. Depots werden einmal an ihre nahen Straßenknoten angebunden."""
+    """Wegenetz in Profil-Koordinaten ohne die Straßenteile, die dem Flugzeug (Umriss aus Rumpf, Flügeln und Leitwerk)
+    näher als RAND_M kommen; die freien Enden einer solchen Straße bleiben nutzbar (_freie_enden). Depots werden einmal an ihre nahen Straßenknoten angebunden."""
 
-    def __init__(self, netz, rahmen, box, umriss=None):
+    def __init__(self, netz, rahmen, box, umriss=None, karte=None):
         self.box = box
+        self.karte = karte                              # hindernisse.Karte oder None
+        self.strafen = {}                               # (a, b) → Strafmeter der Straße, erst bei Bedarf gerechnet
         self.parkend = {}                               # uid → Grundfläche der abgestellten Fahrzeuge (je Konfiguration)
         self.eigen = None                               # uid des Fahrzeugs, für das gerade gesucht wird
         self.zeitpunkt = 0                              # Stufe, zu der es ankommt bzw. abfährt (PHASE_STUFE)
+        self.raster = False                             # Anschluss an die Straße über das freie Vorfeld suchen
+        self.raster_merk = (None, None)                 # letztes Ergebnis von anschluesse_raster()
+        self.gesperrt = None                            # Rasterzellen am eigenen Flugzeug
         self.warten_erlaubt = False                     # Abfahrt: gleichzeitig abfahrende Fahrzeuge nicht als Hindernis
         vielecke = [list(map(tuple, t)) for t in (umriss or {}).get("rumpf", []) + (umriss or {}).get("fluegel", [])]
         if not vielecke:                                # ohne Umriss: das Rechteck selbst ist das Hindernis
@@ -541,12 +561,14 @@ class Strassen:
             if a not in self.p or b not in self.p:
                 continue
             if _schneidet_rechteck(self.p[a], self.p[b], weit) and not self._frei(self.p[a], self.p[b]):
-                continue
-            l = math.dist(self.p[a], self.p[b])
-            richtungen = ((a, b), (b, a)) if beide else ((a, b),)
-            for u, v in richtungen:
-                self.vor.setdefault(u, []).append((v, l, beide))
-                self.rueck.setdefault(v, []).append((u, l, beide))
+                stuecke = self._freie_enden(a, b)       # die Straße führt am oder unter dem Flugzeug durch
+            else:
+                stuecke = [(a, b)]
+            for s, e in stuecke:
+                l = math.dist(self.p[s], self.p[e])
+                for u, v in ((s, e), (e, s)) if beide else ((s, e),):
+                    self.vor.setdefault(u, []).append((v, l, beide))
+                    self.rueck.setdefault(v, []).append((u, l, beide))
         self.im_netz = [k for k in self.p if k in self.vor or k in self.rueck]
         self.zwischen = []                              # Zwischenknoten der laufenden Suche
         self.mitte = ((box[0] + box[1]) / 2, (box[2] + box[3]) / 2)
@@ -559,6 +581,29 @@ class Strassen:
             nahe = [(k, d) for k, d in nahe if d <= DEPOT_ANSCHLUSS_MAX_M and self._frei(self.p[k], punkt)]
             if nahe:
                 self.depots.append((punkt, typen, nahe))
+
+    def _freie_enden(self, a, b):
+        """Straße a–b, die dem Flugzeug zu nahe kommt (z. B. hinter dem Stand unter dem Heck durch): die freien Teile
+        an beiden Enden als Stücke [(a, Schnitt), (Schnitt, b)]; der Teil am Flugzeug bleibt gesperrt."""
+        pa, pb = self.p[a], self.p[b]
+        l = math.dist(pa, pb)
+        aus = []
+        for ende in (0, 1):
+            fest, ziel = (pa, pb) if ende == 0 else (pb, pa)
+            weit = 0.0
+            while weit + 1.0 < l:                       # meterweise vom Ende bis kurz vor das Flugzeug
+                f0, f1 = weit / l, (weit + 1.0) / l
+                q0 = (fest[0] + (ziel[0] - fest[0]) * f0, fest[1] + (ziel[1] - fest[1]) * f0)
+                q1 = (fest[0] + (ziel[0] - fest[0]) * f1, fest[1] + (ziel[1] - fest[1]) * f1)
+                if not self._frei(q0, q1):
+                    break
+                weit += 1.0
+            if weit < STUECK_MIN_M:
+                continue
+            kid = f"{a}|{b}|{ende}"
+            self.p[kid] = (fest[0] + (ziel[0] - fest[0]) * weit / l, fest[1] + (ziel[1] - fest[1]) * weit / l)
+            aus.append((a, kid) if ende == 0 else (kid, b))
+        return aus
 
     def _frei(self, a, b, ende_frei_m=0.0):
         """True, wenn die Strecke a–b dem Flugzeug nirgends näher als RAND_M kommt. ende_frei_m: die letzten Meter
@@ -586,7 +631,7 @@ class Strassen:
             p = self.p[k]
             d = math.dist(p, punkt)
             if d <= ANSCHLUSS_MAX_M and self._verbindung_ok(p, punkt):
-                aus[k] = d * ABSEITS_FAKTOR
+                aus[k] = d * ABSEITS_FAKTOR + self._strafe(p, punkt)
         gesehen = set()
         for a in list(self.vor):
             for b, l, beide in list(self.vor[a]):
@@ -603,21 +648,21 @@ class Strassen:
                 d = math.dist(q, punkt)
                 if d > ANSCHLUSS_MAX_M or not self._verbindung_ok(q, punkt):
                     continue
-                kid = f"@{len(self.zwischen)}"
-                self.zwischen.append((kid, a, b, beide))
-                self.p[kid] = q
-                la, lb = l * t, l * (1 - t)
-                self.vor.setdefault(a, []).append((kid, la, beide))
-                self.rueck.setdefault(kid, []).append((a, la, beide))
-                self.vor.setdefault(kid, []).append((b, lb, beide))
-                self.rueck.setdefault(b, []).append((kid, lb, beide))
-                if beide:
-                    self.vor.setdefault(b, []).append((kid, lb, beide))
-                    self.rueck.setdefault(kid, []).append((b, lb, beide))
-                    self.vor.setdefault(kid, []).append((a, la, beide))
-                    self.rueck.setdefault(a, []).append((kid, la, beide))
-                aus[kid] = d * ABSEITS_FAKTOR
+                kid = self._zwischenknoten(a, b, l, beide, t)
+                aus[kid] = d * ABSEITS_FAKTOR + self._strafe(q, punkt)
         return aus
+
+    def _zwischenknoten(self, a, b, l, beide, t):
+        """Fügt auf der Straße a–b (Länge l) an der Stelle t einen Knoten „@…“ ein (bis anschluesse_entfernen)."""
+        (ax, az), (bx, bz) = self.p[a], self.p[b]
+        kid = f"@{len(self.zwischen)}"
+        self.zwischen.append((kid, a, b, beide))
+        self.p[kid] = (ax + t * (bx - ax), az + t * (bz - az))
+        la, lb = l * t, l * (1 - t)
+        for u, v, m in ((a, kid, la), (kid, b, lb)) + (((b, kid, lb), (kid, a, la)) if beide else ()):
+            self.vor.setdefault(u, []).append((v, m, beide))
+            self.rueck.setdefault(v, []).append((u, m, beide))
+        return kid
 
     def _ins_band(self, ax, bx, t):
         """Lage t (0…1) auf der Kante ax→bx auf den Teil beschränken, der quer im Band vor/hinter dem eigenen Stand
@@ -645,6 +690,111 @@ class Strassen:
                 return False
         return True
 
+    def _am_flugzeug(self):
+        """Rasterzellen, die dem eigenen Flugzeug näher als RAND_M liegen (einmal je Stand)."""
+        if self.gesperrt is None:
+            n = int(RASTER_BIS_M / RASTER_M)
+            weit = (self.box[0] - RAND_M, self.box[1] + RAND_M, self.box[2] - RAND_M, self.box[3] + RAND_M)
+            ci, cj = (round(m / RASTER_M) for m in self.mitte)
+            self.gesperrt = set()
+            for i in range(ci - n, ci + n + 1):
+                for j in range(cj - n, cj + n + 1):
+                    q = (i * RASTER_M, j * RASTER_M)
+                    if weit[0] <= q[0] <= weit[1] and weit[2] <= q[1] <= weit[3] and not self._frei(q, (q[0] + 0.01, q[1])):
+                        self.gesperrt.add((i, j))
+        return self.gesperrt
+
+    def _parkende(self):
+        """Grundflächen der Fahrzeuge, die zu dieser Zeit im Weg stehen (wie in _verbindung_ok)."""
+        return [poly for uid, (poly, von, bis) in self.parkend.items() if uid != self.eigen
+                and von <= self.zeitpunkt <= bis and not (self.warten_erlaubt and bis == self.zeitpunkt)]
+
+    def anschluesse_raster(self, punkt):
+        """Wie anschluesse(), aber um Hindernisse herum: ({Straßenknoten: Kosten}, Funktion Straßenknoten → Punkte von
+        punkt zum Knoten). Auf jeder Straße zählt neben den Knoten die am günstigsten erreichbare Stelle. Sucht auf einem Raster über das freie Vorfeld; Hindernisse kosten dort wie auf der Straße."""
+        merk = (punkt, self.eigen, self.zeitpunkt, self.warten_erlaubt, id(self.karte.hart))
+        if merk == self.raster_merk[0]:                 # weitere Versuche am selben Punkt
+            return self.raster_merk[1][0](), self.raster_merk[1][1]
+        z = RASTER_M
+        zu = set(self._am_flugzeug())
+        parkend = self._parkende()
+        for poly in parkend:
+            xs, zs = [q[0] for q in poly], [q[1] for q in poly]
+            for i in range(int((min(xs) - 2) / z) - 1, int((max(xs) + 2) / z) + 2):
+                for j in range(int((min(zs) - 2) / z) - 1, int((max(zs) + 2) / z) + 2):
+                    q = (i * z, j * z)
+                    if _strecke_trifft(q, (q[0] + 0.01, q[1]), poly, FAHRZEUG_RAND_M):
+                        zu.add((i, j))
+        hart, weich, feld = self.karte.hart, self.karte.weich, H_FELD_M
+        n = RASTER_BIS_M / z
+        ci, cj = self.mitte[0] / z, self.mitte[1] / z
+        s = (round(punkt[0] / z), round(punkt[1] / z))
+        kosten, vorg, offen, fertig = {s: 0.0}, {s: None}, [(0.0, s)], set()
+        while offen:
+            c, q = heapq.heappop(offen)
+            if q in fertig:
+                continue
+            fertig.add(q)
+            if len(fertig) % 400 == 0:
+                time.sleep(0.002)                       # X-Plane rechnet im selben Prozess
+            for di, dj, l in ((1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0),
+                              (1, 1, 1.414), (1, -1, 1.414), (-1, 1, 1.414), (-1, -1, 1.414)):
+                e = (q[0] + di, q[1] + dj)
+                if e in fertig or abs(e[0] - ci) > n or abs(e[1] - cj) > n:
+                    continue
+                if e in zu and (q not in zu or math.dist(e, s) * z > RASTER_WEG_M):
+                    continue                            # am Flugzeug nur das kurze Stück vom Halt weg
+                f = (round(e[0] * z / feld), round(e[1] * z / feld))
+                nc = c + l * z * (ABSEITS_FAKTOR + (STRAFE_HART if f in hart else STRAFE_WEICH if f in weich else 0.0))
+                if nc < kosten.get(e, math.inf):
+                    kosten[e], vorg[e] = nc, q
+                    heapq.heappush(offen, (nc, e))
+
+        def sicht(a, b):
+            return self.karte.treffer(a, b)[0] == 0 and self._frei(a, b, 6.0) and \
+                not any(_strecke_trifft(a, b, poly, FAHRZEUG_RAND_M) for poly in parkend)
+
+        def anschliessen():
+            start = {}
+            for k in self.im_netz:
+                q = (round(self.p[k][0] / z), round(self.p[k][1] / z))
+                if q in kosten:
+                    start[k] = kosten[q]
+            gesehen = set()
+            for a in list(self.vor):
+                for b, l, beide in list(self.vor[a]):
+                    s = (min(a, b), max(a, b)) if beide else (a, b)
+                    if s in gesehen or str(a).startswith("@") or str(b).startswith("@") or l < 2 * ABSTAND_MIN_M:
+                        continue
+                    gesehen.add(s)
+                    (ax, az), (bx, bz) = self.p[a], self.p[b]
+                    n, best = int(l / 4.0), None
+                    for i in range(1, n):
+                        q = (round((ax + (bx - ax) * i / n) / z), round((az + (bz - az) * i / n) / z))
+                        if q in kosten and (best is None or kosten[q] < best[0]):
+                            best = (kosten[q], i / n)
+                    if best:
+                        start[self._zwischenknoten(a, b, l, beide, best[1])] = best[0]
+            return start
+
+        def weg(k):
+            q, kette = (round(self.p[k][0] / z), round(self.p[k][1] / z)), []
+            while q is not None:
+                kette.append((q[0] * z, q[1] * z))
+                q = vorg[q]
+            kette = [self.p[k]] + kette[1:-1] + [punkt]
+            kette.reverse()                             # punkt … Straßenknoten, dann Ecken abkürzen
+            aus, i = [], 0
+            while i < len(kette) - 1:
+                j = len(kette) - 1
+                while j > i + 1 and not sicht(kette[i], kette[j]):
+                    j -= 1
+                aus.append(kette[j])
+                i = j
+            return aus
+        self.raster_merk = (merk, (anschliessen, weg))
+        return anschliessen(), weg
+
     def anschluesse_entfernen(self):
         """Nimmt die Zwischenknoten aus anschluesse() wieder aus dem Netz."""
         if not self.zwischen:
@@ -659,17 +809,53 @@ class Strassen:
             self.p.pop(kid, None)
         self.zwischen = []
 
+    def _strafe(self, a, b):
+        """Strafmeter für die Strecke a–b durch Hindernisse und über andere Stände."""
+        if self.karte is None:
+            return 0.0
+        hart, weich = self.karte.treffer(a, b)
+        return hart * STRAFE_HART + weich * STRAFE_WEICH
+
+    def _kante(self, a, b):
+        s = (a, b) if str(a) < str(b) else (b, a)
+        w = self.strafen.get(s)
+        if w is None:
+            w = self._strafe(self.p[a], self.p[b])
+            if not (str(a).startswith("@") or str(b).startswith("@")):     # Zwischenknoten gelten nur für eine Suche
+                self.strafen[s] = w
+        return w
+
+    def unterm_flugzeug(self, pts):
+        """Meter einer Punktfolge im Umriss des eigenen Flugzeugs."""
+        m = 0.0
+        for a, b in zip(pts, pts[1:]):
+            n = max(1, int(math.dist(a, b)))
+            for i in range(n):
+                q = (a[0] + (b[0] - a[0]) * (i + 0.5) / n, a[1] + (b[1] - a[1]) * (i + 0.5) / n)
+                if any(_im_vieleck(q, poly) for poly in self.vielecke):
+                    m += math.dist(a, b) / n
+        return m
+
+    def schaden(self, pts):
+        """(Meter durch Hindernisse, Meter über andere Stände) einer Punktfolge; bis HART_FREI_M gilt als frei."""
+        if self.karte is None or len(pts) < 2:
+            return 0.0, 0.0
+        hart, weich = self.karte.linie(pts)
+        return (hart if hart > HART_FREI_M else 0.0), weich
+
     def _dijkstra(self, start, nachbarn):
-        dist, vorg, offen = dict(start), {k: None for k in start}, [(c, k) for k, c in start.items()]
+        """({Knoten: Weglänge}, Vorgänger) des günstigsten Wegs; günstig = Länge + Strafmeter, die Länge zählt allein."""
+        kosten, vorg, offen = dict(start), {k: None for k in start}, [(c, k) for k, c in start.items()]
+        dist = {k: math.dist(self.p[k], self.ziel) * ABSEITS_FAKTOR for k in start}
         heapq.heapify(offen)
         while offen:
             c, k = heapq.heappop(offen)
-            if c > dist.get(k, math.inf):
+            if c > kosten.get(k, math.inf):
                 continue
             for n, l, _ in nachbarn.get(k, ()):
-                nc = c + l
-                if nc < dist.get(n, math.inf):
-                    dist[n], vorg[n] = nc, k
+                nc = c + l + self._kante(k, n)
+                if nc < kosten.get(n, math.inf):
+                    kosten[n], dist[n], vorg[n] = nc, dist[k] + l, k
                     heapq.heappush(offen, (nc, n))
         return dist, vorg
 
@@ -705,10 +891,12 @@ class Strassen:
             self.anschluesse_entfernen()
 
     def _weg(self, punkt, typ, anfahrt, ohne):
-        start = {k: c for k, c in self.anschluesse(punkt).items()
+        kosten, umweg = self.anschluesse_raster(punkt) if self.raster else (self.anschluesse(punkt), None)
+        start = {k: c for k, c in kosten.items()
                  if k not in ohne and ("@", round(self.p[k][0], 1), round(self.p[k][1], 1)) not in ohne}
         if not start:
             return None
+        self.ziel = punkt
         # Anfahrt: rückwärts vom Anschluss suchen (über die Gegenrichtung der Kanten), Abfahrt: vorwärts
         dist, vorg = self._dijkstra(start, self.rueck if anfahrt else self.vor)
         h = self._herkunft(dist, typ)
@@ -730,10 +918,14 @@ class Strassen:
             pts = _rechts_versetzen(pts, beide, SPUR_M)
             if depot:
                 pts = [depot] + pts
+            if umweg:
+                pts = pts[:-1] + umweg(kette[-1])[::-1]
         else:
             pts = _rechts_versetzen(pts, beide, SPUR_M)
             if depot:
                 pts = pts + [depot]
+            if umweg:
+                pts = umweg(kette[0]) + pts[1:]
         pts = _abschneiden(pts, self.mitte, anfahrt)
         if not pts:
             return None
@@ -747,7 +939,7 @@ class Strassen:
 
 # Wenderadien je Fahrzeugtyp in Metern. SimLoad nennt sie nur im Editor (Katalog des Plugins); Catering 7 m ist dort
 # abgelesen, die übrigen sind geschätzt (wie im Prüfwerkzeug entwicklung/pfad_engine.js).
-RADIUS = {"belt": 5, "belt_manual": 5, "catering": 7, "bagcart": 4, "water": 6, "lav": 6, "fuel_small": 6, "fuel": 7,
+RADIUS = {"belt": 5, "belt_manual": 5, "catering": 7, "bagcart": 4, "water": 6, "lav": 6, "fuel_small": 7, "fuel": 7,
           "gpu": 3, "stairs": 6, "pmr": 6, "cleaning": 5, "bus": 9, "loader": 8, "uld": 7}
 TAU = 2 * math.pi
 
@@ -889,7 +1081,7 @@ def _teil_bauen(v, teil, strassen, box):
 def _teil_bauen_einmal(v, teil, strassen, box):
     """Neue Anfahrt bzw. Abfahrt (route-dict) ohne Schleifen oder None. Zuerst mit allen Profilpunkten im
     Nahbereich; führt das zu Schleifen (etwa weil der Profilweg seitlich wegführt, die Straße aber vor dem Stand
-    liegt), wird früher angeschlossen: bei der Abfahrt nach weniger Nahbereichspunkten (mindestens dem ersten, dem
+    liegt), wird früher angeschlossen (steht dort noch etwas im Weg, zusätzlich mit kürzerem letztem Stück, KURZ): bei der Abfahrt nach weniger Nahbereichspunkten (mindestens dem ersten, dem
     Wegsetzen vom Flugzeug), bei der Anfahrt an einen späteren (mindestens den letzten vor dem Halt)."""
     r = v.get(teil) or {}
     knoten, abschnitte = list(r.get("nodes") or []), list(r.get("segments") or [])
@@ -905,11 +1097,48 @@ def _teil_bauen_einmal(v, teil, strassen, box):
         while k < len(knoten) and _nah(knoten[k]["x"], knoten[k]["z"], box):
             k += 1
         schnitte = range(k, min(k, 1) - 1, -1)
-    for kk in schnitte:
-        b = _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, kk)
-        if b is not None:
-            return b
-    return None
+    beste = None
+    versuche = [(knoten, abschnitte, kk) for kk in schnitte]
+    if strassen.karte is not None and knoten:           # nur der Punkt am Halt, näher herangerückt
+        i = len(knoten) - 1 if teil == "arrival" else 0
+        for f in KURZ:
+            n = dict(knoten[i], x=round(v["pos"]["x"] + (knoten[i]["x"] - v["pos"]["x"]) * f, 2),
+                     z=round(v["pos"]["z"] + (knoten[i]["z"] - v["pos"]["z"]) * f, 2))
+            versuche.append(([n], [abschnitte[i]], 0 if teil == "arrival" else 1))
+    for kn, ab, kk in versuche:
+        b = _teil_bauen_ab(v, teil, strassen, kn, ab, kk)
+        if b is None:
+            continue
+        s = strassen.schaden(_punkte(v, b[0], teil))
+        if beste is None or s[0] < beste[0]:
+            beste = (s[0], b)
+        if s[0] == 0:
+            break
+    if strassen.karte is not None and (beste is None or beste[0]) and strassen.schaden(_punkte(v, r, teil))[0]:
+        strassen.raster = True                          # um die Hindernisse herum über das freie Vorfeld
+        rumpf = strassen.unterm_flugzeug(_punkte(v, r, teil)) + 1       # nicht mehr als im Profil unterm Flugzeug durch
+        try:
+            for kn, ab, kk in versuche:
+                b = _teil_bauen_ab(v, teil, strassen, kn, ab, kk)
+                if b and strassen.unterm_flugzeug(_punkte(v, b[0], teil)) > rumpf:
+                    b = None
+                s = strassen.schaden(_punkte(v, b[0], teil))[0] if b else math.inf
+                if b and (beste is None or s < beste[0]):
+                    beste = (s, b)
+                if s == 0:
+                    break
+        finally:
+            strassen.raster = False
+    if beste is None or beste[0] and strassen.schaden(_punkte(v, r, teil))[0] <= beste[0]:
+        return None                                     # kein Weg, oder der Profilweg streift weniger
+    return beste[1]
+
+
+def _punkte(v, r, teil):
+    """Fahrlinie eines Wegs als Punktfolge ohne die Punkte dicht am Flugzeug, die ohnehin feststehen."""
+    pts = [(n["x"], n["z"]) for n in r.get("nodes") or []]
+    ende = (v["pos"]["x"], v["pos"]["z"])
+    return pts + [ende] if teil == "arrival" else [ende] + pts
 
 
 def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
@@ -922,11 +1151,11 @@ def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
         anschluss = (knoten[k]["x"], knoten[k]["z"]) if k < len(knoten) else ende
     else:
         anschluss = (knoten[k - 1]["x"], knoten[k - 1]["z"]) if k else ende
-    ohne = set()
+    ohne, beste = set(), None
     for _ in range(VERSUCHE):
         w = strassen.weg(anschluss, v.get("type"), anfahrt, ohne)
         if not w:
-            return None
+            break
         pts, depot, knoten_an = w
         weg_pts = list(pts)
         for _ in range(VERSUCHE):
@@ -941,7 +1170,13 @@ def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
                 erste_neue, letzte_neue = k + 1, k + len(neu) - 1   # Abschnitt i führt zu Punkt i
             fehler = schleifen(dict(v, **{teil: probe}), teil)
             if not fehler:
-                return probe, depot
+                s = strassen.schaden(_punkte(v, probe, teil))
+                s = s[0] * STRAFE_HART + s[1] * STRAFE_WEICH, s[0]
+                if beste is None or s[0] < beste[0]:
+                    beste = (s[0], (probe, depot))
+                if s[1] == 0:                           # frei von Hindernissen
+                    return beste[1]
+                break
             i = fehler[0]
             # Punkt, der entfernt werden darf: Straßenpunkte, nicht Einstieg/Ausstieg (Depot oder Fernpunkt)
             if anfahrt:
@@ -953,7 +1188,7 @@ def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
                 break
             del weg_pts[kandidat]
         ohne.add(knoten_an)
-    return None
+    return beste[1] if beste else None
 
 
 def fahrzeug_umbauen(v, strassen, box):
@@ -976,14 +1211,17 @@ def _stufen(v):
     return (min(s), max(s)) if s else (0, 3)
 
 
-def profil_umbauen(profil, netz, rahmen, box, umriss=None):
+def profil_umbauen(profil, netz, rahmen, box, umriss=None, karte=None):
     """Kopie des Profils mit Wegen aus dem Netz für alle Konfigurationen (remote, gate, jetway) und ein Bericht
     {konfig: {uid: (typ, anfahrt, abfahrt)}}."""
     neu = copy.deepcopy(profil)
-    strassen = Strassen(netz, rahmen, box, umriss)
+    strassen = Strassen(netz, rahmen, box, umriss, karte)
     bericht = {}
     for name, cfg in (neu.get("configs") or {}).items():
         bericht[name] = {}
+        if karte is not None:                           # eigene Brücke je nach Abfertigungsart
+            karte.konfig(name)
+            strassen.strafen = {}
         strassen.parkend = {v.get("uid"): (fahrzeug_rechteck(v["pos"]["x"], v["pos"]["z"], v["pos"].get("h", 0.0),
                                                              v.get("type")),) + _stufen(v)
                             for v in cfg.get("vehicles") or [] if v.get("pos") and not v.get("hidden")}
@@ -993,6 +1231,18 @@ def profil_umbauen(profil, netz, rahmen, box, umriss=None):
             strassen.eigen = v.get("uid")
             bericht[name][v.get("uid")] = (v.get("type"),) + fahrzeug_umbauen(v, strassen, box)
     return neu, bericht
+
+
+def hindernis_meter(profil, konfig, karte):
+    """Meter aller Wege einer Konfiguration durch Hindernisse (für Log und Prüfwerkzeug)."""
+    summe = 0.0
+    karte.konfig(konfig)
+    for v in ((profil.get("configs") or {}).get(konfig) or {}).get("vehicles") or []:
+        if v.get("hidden") or v.get("type") in OHNE or not v.get("pos"):
+            continue
+        for teil in ("arrival", "departure"):
+            summe += karte.linie(_punkte(v, v.get(teil) or {}, teil))[0]
+    return summe
 
 
 def bericht_text(bericht, konfig):

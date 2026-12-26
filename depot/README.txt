@@ -1,4 +1,4 @@
-P_ Profiles for X-Plane 12 – version 5.2
+P_ Profiles for X-Plane 12 – version 5.3
 Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
@@ -38,13 +38,13 @@ Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as 
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v5.2_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v5.3_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+
   Recommended: XPPython3 – for the bundled plugin P_Settings (SimLoad keys, doors for SimLoad,
             automatic profile switch, settings window in X-Plane)
-  Optional: X-Camera, BetterPushback, SimLoad Manager (6.3.0), AviTab, xPilot – the installer
+  Optional: X-Camera, BetterPushback, SimLoad Manager (6.3.1), AviTab, xPilot – the installer
             detects them and leaves out the keys of missing plugins; Discord plugin for Stream Deck;
             AeroACARS (German Sky Group)
 

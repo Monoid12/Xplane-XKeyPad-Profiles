@@ -11,19 +11,20 @@ Bausteine:
   p_steuerung/profilwechsel.py  Profilkürzel des geladenen Flugzeugs für den automatischen Stream-Deck-Profilwechsel
   p_steuerung/fenster.py     Einstellungsfenster
   p_steuerung/pushback.py    nötiger Schritt bei BetterPushback als Dataref P_BP/hinweis (Taste „STD BP Hinweis“)
+  p_steuerung/sbstudio.py    Mac: Absturz durch das Plugin SBStudio Audio Suite erkennen, melden, auf Knopfdruck beheben
 Alle Befehle und Datarefs entstehen in XPluginStart, also bevor ein Flugzeug lädt (X-KeyPad braucht sie beim Laden).
 Änderungen am Plugin wirken nach einem X-Plane-Neustart.
 """
 from XPPython3 import xp
 
-from p_steuerung import kern, slm, tueren, fenster, profilwechsel, pushback
+from p_steuerung import kern, slm, tueren, fenster, profilwechsel, pushback, sbstudio
 
 TAKT_S = 0.1                                            # Flugschleife alle 0,1 s
 
 
 class PythonInterface:
     def __init__(self):
-        self.slm = self.tueren = self.fenster = self.profil = self.pushback = None
+        self.slm = self.tueren = self.fenster = self.profil = self.pushback = self.sbstudio = None
         self.menue = None
         self.schleife = None
         self.flugzeug = None
@@ -34,6 +35,8 @@ class PythonInterface:
         self.profil = profilwechsel.Profilwechsel()
         self.pushback = pushback.Hinweis()
         self.fenster = fenster.Fenster(self.slm, self.profil, self.menue_texte)
+        self.slm.hinweis_zeigen = self.fenster.zeigen
+        self.sbstudio = self.fenster.sbstudio = sbstudio.Pruefung(self.fenster.zeigen)
         kern.befehl("P_Steuerung/fenster", f"{kern.NAME}: open the settings window", self.fenster.zeigen)
         self.menue = xp.createMenu(kern.NAME, None, 0, self.menue_wahl, None)
         xp.appendMenuItem(self.menue, "", "fenster")                 # Text setzt menue_texte (Sprache)
@@ -71,6 +74,7 @@ class PythonInterface:
             self.tueren.flugzeug_gewechselt()
             self.profil.flugzeug_gewechselt()
             self.pushback.flugzeug_gewechselt()
+            self.sbstudio.flugzeug_gewechselt()
 
     def menue_texte(self):
         """Menüeintrag in der gewählten Sprache (beim Start und nach dem Umschalten im Fenster)."""
@@ -85,6 +89,7 @@ class PythonInterface:
             self.slm.takt()
             self.tueren.takt()
             self.pushback.takt()
+            self.sbstudio.takt()
         except Exception as e:
             kern.meldung(f"Fehler im Takt: {e!r}")
         return TAKT_S

@@ -6,7 +6,8 @@
   "created": "2026-10-28T15:04:55Z",
   "modified": "2026-11-18T16:38:49Z",
   "slm_version": "6.1.1",
-  "notes": "Variante 2 Treppen (L1 + L2), Außenstand mit zwei Bussen; Container-Loader."
+  "notes": "Variante 2 Treppen (L1 + L2), Außenstand mit zwei Bussen; Container-Loader.",
+  "positionen": 1
  },
  "aircraft": {
   "acf_file": "A330.acf",
@@ -156,6 +157,15 @@
    "tag": "R2",
    "x": 1.8,
    "z": 50.9
+  },
+  {
+   "id": "FUEL2",
+   "src": "profile",
+   "kind": "svc",
+   "label": "Fuel left",
+   "tag": "FUL2",
+   "x": -14.7,
+   "z": 29.9
   }
  ],
  "configs": {
@@ -427,7 +437,13 @@
        }
       ]
      },
-     "flag": null
+     "flag": null,
+     "crew_path": [
+      {
+       "x": -11.9,
+       "z": 2.4
+      }
+     ]
     },
     {
      "uid": "v-977623",
@@ -859,11 +875,11 @@
     {
      "uid": "v-2e6e4e",
      "type": "water",
-     "point": "R1",
+     "point": "L1",
      "pos": {
-      "h": 145.7,
-      "x": 2.7,
-      "z": 57.2
+      "x": -6.4,
+      "z": 41.5,
+      "h": 90
      },
      "hidden": false,
      "phases": [
@@ -876,23 +892,16 @@
      "arrival": {
       "nodes": [
        {
-        "hdg": 268,
-        "stop_s": 5,
-        "x": 81.5,
-        "z": -15.8
+        "x": -20,
+        "z": 91.6
        },
        {
-        "x": 36.1,
-        "z": -14.2
+        "x": -20,
+        "z": 49.0
        },
        {
-        "hdg": 185.5,
-        "x": 34.3,
-        "z": 43
-       },
-       {
-        "x": 10.2,
-        "z": 68.8
+        "x": -12.5,
+        "z": 41.5
        }
       ],
       "segments": [
@@ -904,31 +913,27 @@
        },
        {
         "reverse": false
-       },
-       {
-        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "hdg": 51.30000000000001,
-        "x": 38.4,
-        "z": 49.1
+        "x": -22,
+        "z": 41.5
        },
        {
-        "x": 41.7,
-        "z": -11.4
+        "x": -15,
+        "z": 49.0
        },
        {
-        "x": 81,
-        "z": -12.4
+        "x": -15,
+        "z": 91.6
        }
       ],
       "segments": [
        {
-        "reverse": false
+        "reverse": true
        },
        {
         "reverse": false
@@ -938,8 +943,7 @@
        }
       ]
      },
-     "flag": null,
-     "lift_m": 3.5
+     "flag": null
     },
     {
      "uid": "v-1888e3",
@@ -1113,6 +1117,93 @@
        }
       ],
       "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "flag": null
+    },
+    {
+     "uid": "v-1888e3l",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -16.5,
+      "z": 29.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -37,
+        "z": 102.05
+       },
+       {
+        "x": -37,
+        "z": 64.05
+       },
+       {
+        "x": -16.5,
+        "z": 54.05
+       },
+       {
+        "x": -16.5,
+        "z": 40.9
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 62.05
+       },
+       {
+        "x": -27,
+        "z": 51.55
+       },
+       {
+        "x": -38,
+        "z": 62.05
+       },
+       {
+        "x": -38,
+        "z": 102.05
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
        {
         "reverse": false
        },
@@ -1300,7 +1391,13 @@
        }
       ]
      },
-     "flag": null
+     "flag": null,
+     "crew_path": [
+      {
+       "x": -12.0,
+       "z": 2.3
+      }
+     ]
     },
     {
      "uid": "v-9acb83",
@@ -1869,9 +1966,9 @@
      "type": "water",
      "point": "L1",
      "pos": {
-      "h": 144.89999999999998,
-      "x": 2.7,
-      "z": 57.2
+      "x": -6.4,
+      "z": 41.5,
+      "h": 90
      },
      "hidden": false,
      "phases": [
@@ -1884,20 +1981,16 @@
      "arrival": {
       "nodes": [
        {
-        "x": 31.1,
-        "z": -35.0
+        "x": -20,
+        "z": 91.6
        },
        {
-        "x": 31.1,
-        "z": 76.6
+        "x": -20,
+        "z": 49.0
        },
        {
-        "x": 21.9,
-        "z": 84.6
-       },
-       {
-        "x": 27.7,
-        "z": 92.7
+        "x": -12.5,
+        "z": 41.5
        }
       ],
       "segments": [
@@ -1909,30 +2002,27 @@
        },
        {
         "reverse": false
-       },
-       {
-        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": 9.6,
-        "z": 67.0
+        "x": -22,
+        "z": 41.5
        },
        {
-        "x": 34.1,
-        "z": 75.0
+        "x": -15,
+        "z": 49.0
        },
        {
-        "x": 34.1,
-        "z": 97.8
+        "x": -15,
+        "z": 91.6
        }
       ],
       "segments": [
        {
-        "reverse": false
+        "reverse": true
        },
        {
         "reverse": false
@@ -1942,8 +2032,7 @@
        }
       ]
      },
-     "flag": null,
-     "lift_m": 3.5
+     "flag": null
     },
     {
      "uid": "v-56504c",
@@ -2012,6 +2101,93 @@
        }
       ],
       "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "flag": null
+    },
+    {
+     "uid": "v-56504cl",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -16.5,
+      "z": 30.4,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -37,
+        "z": 102.05
+       },
+       {
+        "x": -37,
+        "z": 64.05
+       },
+       {
+        "x": -16.5,
+        "z": 54.05
+       },
+       {
+        "x": -16.5,
+        "z": 41.4
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 62.05
+       },
+       {
+        "x": -27,
+        "z": 51.55
+       },
+       {
+        "x": -38,
+        "z": 62.05
+       },
+       {
+        "x": -38,
+        "z": 102.05
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
        {
         "reverse": false
        },
@@ -2629,9 +2805,9 @@
      "type": "water",
      "point": "L1",
      "pos": {
-      "h": 145.2,
-      "x": 2.7,
-      "z": 57.2
+      "x": -6.4,
+      "z": 41.5,
+      "h": 90
      },
      "hidden": false,
      "phases": [
@@ -2644,20 +2820,16 @@
      "arrival": {
       "nodes": [
        {
-        "x": 31.1,
-        "z": -35.0
+        "x": -20,
+        "z": 91.6
        },
        {
-        "x": 31.1,
-        "z": 76.7
+        "x": -20,
+        "z": 49.0
        },
        {
-        "x": 21.8,
-        "z": 84.7
-       },
-       {
-        "x": 27.5,
-        "z": 92.9
+        "x": -12.5,
+        "z": 41.5
        }
       ],
       "segments": [
@@ -2669,30 +2841,27 @@
        },
        {
         "reverse": false
-       },
-       {
-        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": 9.5,
-        "z": 67.1
+        "x": -22,
+        "z": 41.5
        },
        {
-        "x": 34.1,
-        "z": 75.1
+        "x": -15,
+        "z": 49.0
        },
        {
-        "x": 34.1,
-        "z": 97.8
+        "x": -15,
+        "z": 91.6
        }
       ],
       "segments": [
        {
-        "reverse": false
+        "reverse": true
        },
        {
         "reverse": false
@@ -2702,8 +2871,7 @@
        }
       ]
      },
-     "flag": null,
-     "lift_m": 3.5
+     "flag": null
     },
     {
      "uid": "v-826608",
@@ -2772,6 +2940,93 @@
        }
       ],
       "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "flag": null
+    },
+    {
+     "uid": "v-826608l",
+     "type": "fuel",
+     "point": "FUEL2",
+     "pos": {
+      "x": -16.5,
+      "z": 29.9,
+      "h": 0
+     },
+     "hidden": false,
+     "phases": [
+      "refuelling"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -37,
+        "z": 102.05
+       },
+       {
+        "x": -37,
+        "z": 64.05
+       },
+       {
+        "x": -16.5,
+        "z": 54.05
+       },
+       {
+        "x": -16.5,
+        "z": 40.9
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.5,
+        "z": 62.05
+       },
+       {
+        "x": -27,
+        "z": 51.55
+       },
+       {
+        "x": -38,
+        "z": 62.05
+       },
+       {
+        "x": -38,
+        "z": 102.05
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
        {
         "reverse": false
        },

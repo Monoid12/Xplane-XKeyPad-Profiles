@@ -18,6 +18,11 @@ Befehle (X-KeyPad-Konfigurationen aller Flugzeuge nennen sie; ohne sie verwirft 
   P_SLM/tempo_x_weiter | tempo_n_weiter | tempo_f_weiter   Tempo Passagiere X, Fracht N, Treibstoff F einzeln
   P_SLM/ereignis_weiter    Dauer der Zufallsereignisse 100 % → 50 % → 25 % → 10 % → 100 %
   P_SLM/paxvar_umschalten  Passagier-Schwankung (pax_variability_enabled) an/aus
+  P_SLM/turnaround_umschalten  Catering und Reinigung gleichzeitig (ta_simultaneous, ab SimLoad 6.3.1) an/aus
+
+Boarding-Taste (SimLoadManager/StartLoading): Der Befehl bleibt bei SimLoad; das Plugin hört nur mit. Läuft START_PRUEFEN_S
+nach dem Druck keine Abfertigung, nennt es den Grund (Fahrzeuge nicht installiert, kein Flug geladen …) im
+Einstellungsfenster, im Log und in P_SLM/start_hinweis (Text, leer = nichts zu melden).
 
 Treppen- und Fracht-Variante: Gegenstück nach der Namensregel (Endung „ — 2 Treppen“ bzw. „ — Fracht“). Gewählt wird
 nur, wenn SimLoad das Gegenstück für dieses Flugzeug anbietet (vehicles.profiles) und das Profil nicht gesperrt ist
@@ -31,7 +36,8 @@ network“, auch vor dem Start einer Abfertigung) und liest beides nur aus Outpu
 wenn SimLoad startet. Die Wahl wird deshalb in diese Datei geschrieben; danach schaltet das Plugin nur SimLoad aus
 und wieder ein (XPLMDisablePlugin/XPLMEnablePlugin), SimLoad lädt dabei sein Skript neu und liest die Datei (im Sim
 geprüft 2026-12-23). X-Plane läuft weiter. Ablauf:
-  - Nicht während einer laufenden Abfertigung (ops_running) und nicht während eines Neustarts: die Taste ändert dann
+  - Nicht während einer laufenden Abfertigung (abfertigung_laeuft(): ops_running, oder busy ohne fertiges Ladeblatt;
+    im Crew-Briefing und Catering meldet SimLoad 6.3.1 nur busy) und nicht während eines Neustarts: die Taste ändert dann
     nichts und meldet es. Zum Ändern mitten in der Abfertigung erst abbrechen (SimLoadManager/Reset).
   - Mehrere Tastendrücke werden gesammelt: neu gestartet wird erst NEUSTART_RUHE_S Sekunden nach dem letzten Druck.
   - SimLoad vergisst beim Neustart den geladenen Flug. Das Plugin merkt sich vorher Standplatz, eigene Treppe und
@@ -55,8 +61,11 @@ Dauer in Minuten (Int, -1 = unbekannt) für die Tempotasten. Läuft eine Abferti
 wie im SimLoad-Fenster: je Schritt „Estimated: N minutes“ (Schritte pax, cargo, fuel; erledigt = „fertig“) und
 „Total Estimated“ (total_eta, auf volle Minuten aufgerundet, Text „~N min“). Sonst:
   P_SLM/dauer/x | n | f   Einsteigen, Fracht, Tanken, gerechnet aus SimLoads Handbuch-Raten mit dem gewählten Tempo
-                          (gerechnet wird mit der Wahl, auch solange der Neustart von SimLoad noch aussteht): je Tür 12 Pax/min (Türen = Punkte mit Treppe im aktiven Ort des Profils, mindestens 1),
-                          je Band 180 kg/min, Tanken 45 s + 1134 kg/min; jeweils geteilt durch X, N, F. Ohne Flugdaten,
+                          (gerechnet wird mit der Wahl, auch solange der Neustart von SimLoad noch aussteht): je Tür 12 Pax/min
+                          (Türen = Punkte mit Treppe im aktiven Ort des Profils, an der Fluggastbrücke zusätzlich die
+                          vorderste linke Tür, mindestens 1) und danach die Passagierzählung (120 s ÷ X, mindestens 30 s),
+                          je Band 180 kg/min und danach 1,5 min Schließen der Frachträume, Tanken 45 s + 1134 kg/min;
+                          die Raten jeweils mal X, N, F. Ohne Flugdaten,
                           ohne Band (nur Container-Lader: Containerzahl unbekannt) oder ohne Profil: -1;
                           0 = unter einer halben Minute (Anzeige „<1“).
   P_SLM/dauer/<x|n|f|gesamt>_text   dieselben Werte als Text für die Tastenzeile („7 min“, „<1 min“, „–“)
@@ -70,6 +79,9 @@ Einstiegspunkt des Profils. Ablauf (Klasse Wege unten):
   - Steht das Flugzeug am Boden still (Geschwindigkeit unter 0,5 m/s seit WEGE_STILL_S, alle Triebwerke aus), läuft
     keine Abfertigung und ist das Profil nicht gesperrt, rechnet der Faden die Wege für das aktive Profil an dieser
     Stelle (alle drei Konfigurationen). Neu gerechnet wird, wenn sich Profil oder Lage (mehr als WEGE_NEU_M) ändern.
+  - Die Wege umfahren Szenerieobjekte, Fluggastbrücken (die eigene auch angedockt) und stehende Flugzeuge anderer (VATSIM, KI) und meiden andere Stände
+    (p_steuerung/hindernisse.py; vermessene Modelle liegen in Output/preferences/P_Wege_Modelle). Parkt vor der
+    Abfertigung ein Nachbar neu ein oder rollt ab, wird frühestens WEGE_VERKEHR_S nach der letzten Rechnung neu gerechnet.
   - Das Ergebnis wird in die Profildatei geschrieben, SimLoad liest sie neu ein (anderes angebotenes Profil wählen und
     zurück), danach kommt die Originaldatei sofort wieder an ihren Platz (Sicherung vorher in
     Output/preferences/P_Wege_Sicherung; liegt dort beim Start noch eine, wird sie zurückgespielt). Auf der Platte
@@ -96,6 +108,7 @@ import urllib.request
 from XPPython3 import xp
 
 from . import kern
+from . import hindernisse as H
 from . import wege as W
 
 K = "P_SLM"
@@ -108,6 +121,8 @@ PAX_KG = 80
 ZUFALL_ZWEI = 0.7
 ABFRAGE_S = 2
 SOFORT_MAX = 3
+START_PRUEFEN_S = 4                           # so lange nach der Boarding-Taste, bis geprüft wird, ob es losging
+START_HINWEIS_S = 60                          # so lange bleibt der Grund im Fenster stehen
 
 FAKTOREN = (1, 2, 4, 8)
 EREIGNIS = (1.0, 0.5, 0.25, 0.1)
@@ -125,6 +140,8 @@ ORT_BEFEHL = {"remote": "SimLoadManager/LocationRemote", "gate": "SimLoadManager
               "jetway": "SimLoadManager/LocationJetway"}  # SimLoad-Standplatz (state.location) → Befehl
 WEGE_STILL_S = 10                                         # so lange stillstehen, bevor die Wege gerechnet werden
 WEGE_NEU_M = 5.0                                          # ab dieser Verschiebung wird neu gerechnet
+WEGE_VERKEHR_S = 120                                      # neu geparkte Nachbarn: frühestens so lange nach der letzten Rechnung
+WEGE_MODELLE = os.path.join(kern.PREF, "P_Wege_Modelle")   # vermessene Szenerie-Modelle (hindernisse.py)
 WEGE_INDEX = os.path.join(kern.PREF, "P_Wege_Index.json")
 WEGE_SICHERUNG = os.path.join(kern.PREF, "P_Wege_Sicherung")
 HAND_FELDER = ("manual_pax", "manual_cargo", "manual_fuel", "manual_fltnum", "manual_orig", "manual_dest",
@@ -281,7 +298,10 @@ class Steuerung:
         self.d = {n: kern.Wert("P_SLM/" + n) for n in (
             "bereit", "simbrief/laeuft", "keile/liegen", "treppen/ist_1", "treppen/ist_2", "treppen/ist_zufall",
             "tempo/anzeige", "tempo/x", "tempo/n", "tempo/f", "tempo/ereignis", "paxvar/anzeige", "gpu/angeschlossen",
-            "neustart")}
+            "neustart", "turnaround/anzeige")}
+        self.start_hinweis = kern.Text("P_SLM/start_hinweis", "")
+        self.start_pruefen, self.start_hinweis_bis, self.start_mithoeren = None, 0.0, False
+        self.hinweis_zeigen = None                              # setzt das Plugin: öffnet das Einstellungsfenster
         for n in ("dauer/x", "dauer/n", "dauer/f", "dauer/gesamt"):
             self.d[n] = kern.Wert("P_SLM/" + n, int, -1)
             self.d[n + "_text"] = kern.Text("P_SLM/" + n + "_text", "–")
@@ -318,6 +338,8 @@ class Steuerung:
           lambda: self.tempo_faktor("e"))
         B("P_SLM/paxvar_umschalten", "SimLoad: Passagier-Schwankung an/aus (SimLoad startet kurz neu)",
           self.paxvar_umschalten)
+        B("P_SLM/turnaround_umschalten", "SimLoad: Catering und Reinigung gleichzeitig an/aus (SimLoad startet kurz neu)",
+          self.turnaround_umschalten)
         self.wege = Wege(self)
         B("P_SLM/wege_umschalten", "SimLoad: Wege über die Servicestraßen an/aus", self.wege.umschalten)
 
@@ -355,6 +377,8 @@ class Steuerung:
                 neu[s] = _zahl_text(t[k])
         if self.m.get("paxvar") in ("true", "false"):
             neu["pax_variability_enabled"] = self.m["paxvar"]
+        if self.m.get("turnaround") in ("true", "false"):
+            neu["ta_simultaneous"] = self.m["turnaround"]
         if neu:
             slm_eintragen(neu)
 
@@ -370,6 +394,7 @@ class Steuerung:
         t = self.tempo_von(w)
         self.geladen = {k: t[k] for k in TEMPO}
         self.geladen["paxvar"] = w.get("pax_variability_enabled", "")
+        self.geladen["turnaround"] = w.get("ta_simultaneous", "false")
 
     def anzeige_tempo_paxvar(self):
         w = einstellungen()
@@ -384,12 +409,19 @@ class Steuerung:
             self.d["tempo/anzeige"].wert = 8
         p = self.m.get("paxvar") or w.get("pax_variability_enabled") or "true"
         self.d["paxvar/anzeige"].wert = (1 if p == "true" else 0) + (2 if p != self.geladen["paxvar"] else 0)
+        g = "true" if self.turnaround() else "false"
+        self.d["turnaround/anzeige"].wert = (1 if g == "true" else 0) + (2 if g != self.geladen["turnaround"] else 0)
+
+    def abfertigung_laeuft(self):
+        """Läuft eine Abfertigung? Im Crew-Briefing und Catering meldet SimLoad 6.3.1 nur busy, ops_running erst später."""
+        z = self.zustand or {}
+        return bool(z.get("ops_running") or (z.get("busy") and not z.get("can_view_loadsheet")))
 
     def gesperrt(self):
         """Grund, warum Tempo und Passagier-Schwankung gerade nicht geändert werden, oder None."""
         if self.neustart and self.neustart["phase"] != "ruhe":
             return "SimLoad startet gerade neu – gleich noch einmal drücken"
-        if self.zustand and self.zustand.get("ops_running"):
+        if self.abfertigung_laeuft():
             return "Abfertigung läuft – erst abbrechen (Reset), dann wählen"
         return None
 
@@ -444,6 +476,64 @@ class Steuerung:
                      "(SimLoad startet gleich kurz neu)", K)
         self.neustart_vormerken()
 
+    def turnaround(self):
+        return (self.m.get("turnaround") or einstellungen().get("ta_simultaneous") or "false") == "true"
+
+    def turnaround_umschalten(self):
+        grund = self.gesperrt()
+        if grund:
+            return kern.meldung(f"Catering und Reinigung gleichzeitig nicht geändert: {grund}", K)
+        self.m["turnaround"] = "false" if self.turnaround() else "true"
+        kern.merken()
+        self.wunsch_eintragen()
+        self.anzeige_tempo_paxvar()
+        kern.meldung(f"Catering und Reinigung gleichzeitig {'an' if self.m['turnaround'] == 'true' else 'aus'} "
+                     "eingetragen (SimLoad startet gleich kurz neu)", K)
+        self.neustart_vormerken()
+
+    # ---------------------------------------------------------------- Boarding-Taste: Grund nennen, wenn nichts passiert
+
+    def _start_gedrueckt(self):
+        self.start_hinweis.text = ""
+        if self.abfertigung_laeuft():                           # läuft schon: SimLoad ignoriert den Druck zu Recht
+            return
+        self.start_pruefen, self.stand = time.monotonic() + START_PRUEFEN_S, None
+
+    def start_grund(self):
+        """Grund (englisch, deutsch), warum SimLoad die Abfertigung nicht startet, oder None."""
+        z = self.zustand
+        if not z:
+            return "SimLoad is not responding.", "SimLoad antwortet nicht."
+        if self.abfertigung_laeuft():
+            return None
+        if z.get("packs_required"):
+            return ("SimLoad’s ground vehicles are not installed yet. Open the SimLoad window, install them there "
+                    "(banner at the top) and wait until the download has finished.",
+                    "Die Bodenfahrzeuge von SimLoad sind noch nicht installiert. SimLoad-Fenster öffnen, dort "
+                    "installieren (Banner oben) und warten, bis der Download fertig ist.")
+        if not z.get("has_data"):
+            return ("No flight loaded in SimLoad. Load the SimBrief plan first.",
+                    "In SimLoad ist kein Flug geladen. Zuerst den SimBrief-Plan laden.")
+        if z.get("can_view_loadsheet"):
+            return ("This flight is already loaded.", "Dieser Flug ist schon beladen.")
+        if not z.get("can_start"):
+            return ("SimLoad does not allow the start at the moment. The SimLoad window shows why.",
+                    "SimLoad lässt den Start gerade nicht zu. Den Grund zeigt das SimLoad-Fenster.")
+        return None
+
+    def _start_takt(self, jetzt):
+        if self.start_hinweis.text and jetzt > self.start_hinweis_bis:
+            self.start_hinweis.text = ""
+        if self.start_pruefen is None or jetzt < self.start_pruefen:
+            return
+        self.start_pruefen = None
+        grund = self.start_grund()
+        if grund:
+            self.start_hinweis.text, self.start_hinweis_bis = kern.t(*grund), jetzt + START_HINWEIS_S
+            kern.meldung(f"Boarding nicht gestartet: {grund[1]}", K)
+            if self.hinweis_zeigen:
+                self.hinweis_zeigen()
+
     # ---------------------------------------------------------------- SimLoad neu starten (Tempo, Passagier-Schwankung)
 
     def neustart_vormerken(self):
@@ -460,7 +550,7 @@ class Steuerung:
         pid = xp.findPluginBySignature(SLM_SIGNATUR)
         if n["phase"] == "ruhe":
             z = self.zustand or {}
-            if z.get("ops_running") or pid < 0:
+            if self.abfertigung_laeuft() or pid < 0:
                 self.neustart = None
                 return kern.meldung("SimLoad nicht neu gestartet (Abfertigung läuft oder SimLoad fehlt) – Wahl gilt "
                                     "ab dem nächsten Start", K)
@@ -660,12 +750,13 @@ class Steuerung:
         cfg = ((prof or {}).get("configs") or {}).get(v.get("config") or z.get("location") or "") or {}
         fz = cfg.get("vehicles") or []
         if prof is not None:
-            tueren = max(1, len({x.get("point") for x in fz if x.get("type") in ("stairs", "own_stairs")}))
+            tueren = self._tueren(prof, fz, z)
             pax = f.get("pax_total") or 0
-            aus["x"] = round(pax / (12.0 * tueren * t["x"]))
+            aus["x"] = round(pax / (12.0 * tueren * t["x"]) + max(0.5, 2.0 / t["x"])) if pax else 0
             baender = sum(1 for x in fz if x.get("type") in ("belt", "belt_manual"))
             if baender:
-                aus["n"] = round((f.get("cargo_total") or 0) / (180.0 * baender * t["n"]))
+                fracht = f.get("cargo_total") or 0
+                aus["n"] = round(fracht / (180.0 * baender * t["n"]) + 1.5) if fracht else 0
             sprit = max(0.0, (f.get("fuel_total") or 0) - ((z.get("topup") or {}).get("current") or 0))
             aus["f"] = round(0.75 + sprit / (1134.0 * t["f"])) if sprit > 0 else 0
         texte = {k: minuten_text(int(w)) for k, w in aus.items()}
@@ -685,7 +776,7 @@ class Steuerung:
                     elif tr.get("key") == "eta.lt_minute":
                         aus[k], texte[k] = 0, minuten_text(0)
         eta = z.get("total_eta")
-        if z.get("ops_running") and isinstance(eta, (int, float)) and eta > 0:
+        if self.abfertigung_laeuft() and isinstance(eta, (int, float)) and eta > 0:
             aus["gesamt"] = int(math.ceil(eta / 60.0))
             texte["gesamt"] = f"~{aus['gesamt']} min"
         else:
@@ -696,6 +787,19 @@ class Steuerung:
             self.d["dauer/" + k].wert = int(w)
             self.d["dauer/" + k + "_text"].text = texte[k]
 
+    @staticmethod
+    def _tueren(prof, fz, z):
+        """Türen, durch die eingestiegen wird: Treppen; an der Fluggastbrücke zusätzlich die vorderste linke Tür."""
+        punkte = {x.get("point") for x in fz if x.get("type") in ("stairs", "own_stairs") and not x.get("hidden")}
+        if z.get("location") == "jetway" and not z.get("own_stairs"):
+            links = []
+            for p in prof.get("points") or []:
+                o = p.get("override") or p.get("at") or p
+                if p.get("kind") == "door" and (o.get("x") or 0) < 0 and o.get("z") is not None:
+                    links.append((o["z"], p.get("id")))
+            punkte.add(min(links)[1] if links else "L1")
+        return max(1, len(punkte))
+
     def _dauer_schluessel(self):
         t = self.tempo_wunsch(einstellungen())
         return f"{kern.flugzeug()[1]}|{_zahl_text(t['x'])}-{_zahl_text(t['n'])}-{_zahl_text(t['f'])}"
@@ -704,7 +808,7 @@ class Steuerung:
         """Start: Abfertigung läuft (ops_running); Ende: Ladeblatt verfügbar (can_view_loadsheet). Gemessen wird mit den
         Werten, mit denen SimLoad in dieser Sitzung arbeitet (self.geladen), damit der Wert zur Tempostufe passt."""
         z = self.zustand or {}
-        if z.get("ops_running") and not z.get("can_view_loadsheet") and self.mess_start is None:
+        if self.abfertigung_laeuft() and not z.get("can_view_loadsheet") and self.mess_start is None:
             self.mess_start = time.monotonic()
         elif self.mess_start is not None and z.get("can_view_loadsheet"):
             minuten = round((time.monotonic() - self.mess_start) / 60.0)
@@ -714,7 +818,7 @@ class Steuerung:
             self.m.setdefault("dauer", {})[schluessel] = minuten
             kern.merken()
             kern.meldung(f"Abfertigung in {minuten} min (Tempo {schluessel.split('|')[1]})", K)
-        elif not z.get("ops_running"):
+        elif not self.abfertigung_laeuft():
             self.mess_start = None
 
     # ---------------------------------------------------------------- Tasten
@@ -755,7 +859,7 @@ class Steuerung:
     def simbrief_gepaeck(self):
         if self.simbrief_laeuft:
             return
-        if self.zustand and self.zustand.get("ops_running"):
+        if self.abfertigung_laeuft():
             return kern.meldung("Abfertigung läuft – SimBrief + Gepäck nicht geladen", K)
         sid = einstellungen().get("simbrief_id")
         if not sid:
@@ -817,6 +921,9 @@ class Steuerung:
             if danach:
                 danach(antwort)
         jetzt = time.monotonic()
+        if not self.start_mithoeren:                            # SimLoads Befehl gibt es erst, wenn SimLoad geladen ist
+            self.start_mithoeren = kern.mithoeren("SimLoadManager/StartLoading", self._start_gedrueckt)
+        self._start_takt(jetzt)
         if self.neustart:                                       # läuft auch, während Anfragen offen sind
             self._neustart_takt(jetzt)
         if self.v.offen:                                        # eine Sache zur Zeit, wie bisher
@@ -872,6 +979,8 @@ class Wege:
         self.laeuft = False                                     # eine Rechnung zur Zeit
         self.still_seit = None
         self.zuletzt = None                                     # (Profildatei, lat, lon, Kurs) der letzten Rechnung
+        self.nachbarn, self.gerechnet, self.geschaut = set(), 0.0, 0.0      # geparkte Flugzeuge dabei; Zeitpunkte
+        self.modelle = H.Modelle(WEGE_MODELLE)
         self.anzeigen()
         self._sicherungen_zurueck()
         threading.Thread(target=self._index_laden, name="P_SLM_Wege", daemon=True).start()
@@ -954,7 +1063,13 @@ class Wege:
             if not box:
                 return self.ergebnisse.put(("fertig", auftrag, None, "Flugzeugumriss unbekannt"))
             rahmen = W.Rahmen(auftrag["lat"], auftrag["lon"], auftrag["psi"], auftrag["nase"])
-            neu, bericht = W.profil_umbauen(profil, netz, rahmen, box, umriss)
+            try:                                                # ohne Karte fahren die Fahrzeuge wie bisher
+                karte = H.karte_bauen(kern.SYSTEM, rahmen, auftrag["lat"], auftrag["lon"], auftrag["psi"], box,
+                                      W.platz_lesen(apt, lage), apt, self.modelle, auftrag["verkehr"])
+            except Exception as e:
+                karte = None
+                self.ergebnisse.put(("meldung", f"Wege: Hindernisse nicht gelesen ({e})"))
+            neu, bericht = W.profil_umbauen(profil, netz, rahmen, box, umriss, karte)
             os.makedirs(WEGE_SICHERUNG, exist_ok=True)
             shutil.copy2(pfad, os.path.join(WEGE_SICHERUNG, datei))
             tmp = pfad + ".p_wege"
@@ -963,6 +1078,11 @@ class Wege:
             os.replace(tmp, pfad)
             herkunft = os.path.basename(os.path.dirname(os.path.dirname(apt)))
             text = f"{icao} ({herkunft}) – " + "; ".join(W.bericht_text(bericht, k) for k in sorted(bericht))
+            if karte:
+                z = karte.zahl
+                text += (f"; umfahren: {z['objekte']} Objekte, {z['fassaden']} Fassaden, {z['flugzeuge']} Flugzeuge, "
+                         f"{z['bruecken']} Fluggastbrücken (davon {z['eigene']} eigene), "
+                         f"{z['staende']} andere Stände ({z['sekunden']} s)")
             self.ergebnisse.put(("fertig", auftrag, True, text))
         except Exception as e:
             self.ergebnisse.put(("fertig", auftrag, None, f"Fehler beim Rechnen ({e})"))
@@ -978,6 +1098,28 @@ class Wege:
                 return W.nase_aus_log(f.read().decode("utf-8", errors="replace"), acf_datei)
         except OSError:
             return None
+
+    def _verkehr(self, lat, lon):
+        """[(lat, lon, Kurs, Spannweite)] stehender Flugzeuge am Boden in der Nähe (VATSIM, KI): X-Planes TCAS-Ziele.
+        Platz 0 ist das eigene Flugzeug. Als „am Boden“ gilt auch, wer auf Höhe des eigenen Flugzeugs steht."""
+        aus, b = [], "sim/cockpit2/tcas/targets/"
+        n = int(kern.lies("sim/cockpit2/tcas/indicators/tcas_num_acf") or 0)
+        hoehe = kern.lies(b + "position/ele", 0) or 0.0
+        for i in range(1, min(n, 64)):
+            la, lo = kern.lies(b + "position/lat", i), kern.lies(b + "position/lon", i)
+            if la is None or lo is None or la != la or lo != lo:
+                continue
+            if math.hypot((la - lat) * 111320, (lo - lon) * 111320 * math.cos(math.radians(lat))) > H.UMKREIS_M + 40:
+                continue
+            boden = kern.lies(b + "position/weight_on_wheels", i) or abs((kern.lies(b + "position/ele", i) or 0.0) - hoehe) < 12
+            if boden and (kern.lies(b + "position/V_msc", i) or 0.0) < 0.5:
+                aus.append((la, lo, kern.lies(b + "position/psi", i) or 0.0, kern.lies(b + "wake/wing_span_m", i) or 36.0))
+        return aus
+
+    @staticmethod
+    def _merkmal(verkehr):
+        """Lage der Nachbarn auf etwa 10 m genau, um neu geparkte oder abgerollte zu erkennen."""
+        return {(round(la, 4), round(lo, 4)) for la, lo, *_ in verkehr}
 
     def _still(self, jetzt):
         """True, wenn das Flugzeug seit WEGE_STILL_S am Boden steht und kein Triebwerk läuft."""
@@ -1019,10 +1161,10 @@ class Wege:
         z = self.st.zustand or {}
         v = z.get("vehicles") or {}
         datei = v.get("file")
-        if self.d_stand.wert in (3, 4) and not z.get("ops_running") and (
+        if self.d_stand.wert in (3, 4) and not self.st.abfertigung_laeuft() and (
                 self._weggefahren() or (self.zuletzt and datei and datei != self.zuletzt[0])):
             self.d_stand.wert = 1                               # Wege gelten nur für den alten Platz und dieses Profil
-        if not datei or z.get("ops_running") or v.get("locked") or not self._still(jetzt):
+        if not datei or self.st.abfertigung_laeuft() or v.get("locked") or not self._still(jetzt):
             return
         lat = kern.lies("sim/flightmodel/position/latitude")
         lon = kern.lies("sim/flightmodel/position/longitude")
@@ -1034,7 +1176,12 @@ class Wege:
             weg = math.hypot(math.radians(lat - la) * W.ERDE_M,
                              math.radians(lon - lo) * W.ERDE_M * math.cos(math.radians(lat)))
             if d == datei and weg < WEGE_NEU_M and abs((psi - ps + 180) % 360 - 180) < 3:
-                return
+                if self.d_stand.wert != 3 or jetzt - max(self.gerechnet + WEGE_VERKEHR_S, self.geschaut + 10) < 0:
+                    return
+                self.geschaut = jetzt
+                if self._merkmal(self._verkehr(lat, lon)) == self.nachbarn:
+                    return
+                kern.meldung("Wege: Nachbarflugzeuge haben sich geändert, Wege werden neu gerechnet", K)
         self.zuletzt = (datei, lat, lon, psi)
         _icao, acf_datei, acf_pfad = kern.flugzeug()
         nase = self._nase(acf_datei)
@@ -1046,7 +1193,9 @@ class Wege:
             return kern.meldung("Wege: kein zweites Profil zum Neueinlesen – Profil bleibt wie installiert", K)
         self.laeuft = True
         self.d_stand.wert = 2
-        auftrag = {"datei": datei, "lat": lat, "lon": lon, "psi": psi, "nase": nase, "acf": acf_pfad}
+        verkehr = self._verkehr(lat, lon)
+        self.nachbarn, self.gerechnet = self._merkmal(verkehr), jetzt
+        auftrag = {"verkehr": verkehr, "datei": datei, "lat": lat, "lon": lon, "psi": psi, "nase": nase, "acf": acf_pfad}
         threading.Thread(target=self._rechnen, args=(auftrag,), name="P_SLM_Wege", daemon=True).start()
 
     def _fertig(self, auftrag, ok, text):

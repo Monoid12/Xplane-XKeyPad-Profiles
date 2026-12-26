@@ -47,6 +47,7 @@ class Fenster:
         self.slm = steuerung
         self.profil = profil
         self.sprache_geaendert = sprache_geaendert   # Rückruf: Menütext neu setzen
+        self.sbstudio = None                    # sbstudio.Pruefung, setzt PI_P_Steuerung
         self.win = None
         self.filter = ""
         self.frage = None                       # (Text, Aktion) für die Rückfrage bei Pflicht-Skripten
@@ -77,6 +78,12 @@ class Fenster:
                 n += 1
         try:
             self._sprache()
+            self._sbstudio()
+            if self.slm.start_hinweis.text:
+                imgui.push_text_wrap_pos(BREITE - 30)
+                imgui.text_colored(T("Boarding not started: ", "Boarding nicht gestartet: ") + self.slm.start_hinweis.text,
+                                   *WARNUNG)
+                imgui.pop_text_wrap_pos()
             if self.frage:
                 self._frage()
             with imgui.begin_tab_bar("reiter") as leiste:
@@ -107,6 +114,37 @@ class Fenster:
                 self.sprache_geaendert()
         imgui.separator()
 
+    def _sbstudio(self):
+        """Hinweis über den Reitern, wenn das Soundpaket des Flugzeugs X-Plane zum Absturz bringen kann (nur Mac)."""
+        p = self.sbstudio
+        if p is None or not p.stand:
+            return
+        imgui.push_text_wrap_pos(BREITE - 30)
+        if p.stand == "betroffen":
+            imgui.text_colored(T("Sound pack “SBStudio Audio Suite”: do NOT open its window yet, X-Plane would crash.",
+                                 "Soundpaket „SBStudio Audio Suite“: dessen Fenster noch NICHT öffnen, X-Plane würde "
+                                 "abstürzen."), *WARNUNG)
+            imgui.text_colored(T("Its Mac plugin conflicts with XPPython3. The button corrects your installed file "
+                                 "SBStudioAudioSuite.xpl and signs it locally; the original stays next to it "
+                                 "(.original). Not an official fix by the manufacturer. Then restart X-Plane.",
+                                 "Sein Mac-Plugin verträgt sich nicht mit XPPython3. Der Knopf korrigiert deine "
+                                 "installierte Datei SBStudioAudioSuite.xpl und signiert sie lokal; das Original bleibt "
+                                 "daneben (.original). Keine offizielle Korrektur des Herstellers. Danach X-Plane neu "
+                                 "starten."), *LEISE)
+        elif p.stand == "behoben":
+            imgui.text_colored(T("SBStudio Audio Suite corrected. Restart X-Plane before opening its window.",
+                                 "SBStudio Audio Suite korrigiert. X-Plane neu starten, bevor du dessen Fenster öffnest."),
+                               *AKZENT)
+        else:
+            imgui.text_colored(T("SBStudio Audio Suite could not be corrected; the file is unchanged. Do not open its "
+                                 "window. Reason: ",
+                                 "SBStudio Audio Suite ließ sich nicht korrigieren; die Datei ist unverändert. Dessen "
+                                 "Fenster nicht öffnen. Grund: ") + p.grund, *WARNUNG)
+        imgui.pop_text_wrap_pos()
+        if p.stand == "betroffen" and imgui.button(T("Correct now", "Jetzt korrigieren") + "##sbstudio"):
+            p.jetzt_beheben()
+        imgui.separator()
+
     @staticmethod
     def _hinweis(text):
         imgui.push_text_wrap_pos(BREITE - 30)
@@ -134,7 +172,7 @@ class Fenster:
         self._ueberschrift(T("Speed (SimLoad restarts briefly to apply it)", "Tempo (SimLoad startet dafür kurz neu)"))
         if d["neustart"].wert == 1:
             imgui.text_colored(T("SimLoad is restarting …", "SimLoad startet neu …"), *WARNUNG)
-        elif (s.zustand or {}).get("ops_running"):
+        elif s.abfertigung_laeuft():
             imgui.text_colored(T("Ground operation running: abort it first (Reset), then choose.",
                                  "Abfertigung läuft: erst abbrechen (Reset), dann wählen."), *WARNUNG)
         t = s.tempo_wunsch(slm.einstellungen())
@@ -160,14 +198,20 @@ class Fenster:
         imgui.text_colored(T(f"Last measured turnaround at this speed: {_min(g)}",
                              f"Zuletzt gemessene Abfertigung mit diesem Tempo: {_min(g)}"), *LEISE)
         self._hinweis(T("Minutes per part: calculated from SimLoad's rates (12 pax/min per door, 180 kg/min per belt, "
-                        "1134 kg/min refuelling) with the loaded flight; “–” = no flight loaded or container loader only.",
+                        "1134 kg/min refuelling) incl. passenger count and closing the holds, with the loaded flight; “–” = no flight loaded or container loader only.",
                         "Minuten je Teil: aus SimLoads Raten (12 Pax/min je Tür, 180 kg/min je Band, 1134 kg/min Tanken) "
+                        "samt Passagierzählung und Schließen der Frachträume, "
                         "mit dem geladenen Flug gerechnet; „–“ = kein Flug geladen oder nur Container-Lader."))
         an = s.paxvar()
         geaendert, neu = imgui.checkbox(T("Passenger variation (no-shows and standbys)",
                                           "Passagier-Schwankung (No-Shows und Standbys)") + "##paxvar", an)
         if geaendert and neu != an:
             s.paxvar_umschalten()
+        an = s.turnaround()
+        geaendert, neu = imgui.checkbox(T("Turnaround: catering and cleaning at the same time",
+                                          "Turnaround: Catering und Reinigung gleichzeitig") + "##turnaround", an)
+        if geaendert and neu != an:
+            s.turnaround_umschalten()
 
         self._ueberschrift(T("Stairs", "Treppen"))
         wahl = s.treppen_wahl()
