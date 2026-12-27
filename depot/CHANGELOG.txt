@@ -1,6 +1,23 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.3.3 – 27.12.2026
+  - Zibo 737-800 und LevelUp 737 – Stream Deck +: Die Anzeigen über den Reglern sehen jetzt aus wie im Cockpit.
+    IAS/MACH, HEADING, ALTITUDE, VERT SPEED und COURSE erscheinen als MCP-Fenster mit weißen Ziffern; IAS/MACH
+    bleibt bei VNAV dunkel und VERT SPEED außerhalb von V/S, wie im Flugzeug. BARO und MINS stehen grün wie im
+    PFD, bei STD mit „STD“ und der Vorwahl darunter. MODE und RANGE zeigen einen Drehwahlschalter mit Zeiger, die
+    Lichter einen Drehknopf mit Skala, COM und NAV gelbe Frequenzfenster. Die Bedienung bleibt gleich.
+  - Zibo 737-800 und LevelUp 737 – Wischer: WIPER L und R zeigen die vier Stellungen PARK, INT, LOW und HIGH statt
+    nur OFF und ON.
+  - ToLiss A319 bis A346 – Stream Deck +: QNH bleibt nach dem Umschalten von STD sichtbar; vorher blieb das
+    Fenster leer. Der Strich über LVL/CH beginnt und endet an derselben Stelle wie im Cockpit.
+  - Fahrwege über die Straßen: Die Wege werden schneller gerechnet und je Flughafen und Stand gemerkt. Die Taste
+    ROUTES blinkt orange, solange gerechnet wird, und leuchtet grün, wenn die Wege fertig sind.
+  - SimLoad-Profile: Der Tankwagen steht bei Zibo 737-800 und LevelUp 737-600 bis -900ER näher an der Tragfläche.
+    Toiletten- und Wasserwagen der 737 stehen rückwärts am Anschluss hinten links.
+    Außenstand mit Bus: Die Treppen fahren vor den Bussen an und nicht mehr durch sie hindurch; die Busse haben
+    mehr Platz zum Wenden.
+
 Version 5.3.2 – 27.12.2026
   - Installer, alle Profile: Fehlte ein Zusatz-Plugin (zum Beispiel xPilot, Better Pushback, X-Camera oder AviTab),
     konnte X-KeyPad das Fenster „Error(s) in the Stream Deck configuration files“ mit „Unable to find command:

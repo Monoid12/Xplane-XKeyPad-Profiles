@@ -117,6 +117,74 @@
   "remote": {
    "vehicles": [
     {
+     "uid": "v-8fec81",
+     "type": "stairs",
+     "point": "L1",
+     "pos": {
+      "h": 90,
+      "x": -5.0,
+      "z": 5.0
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -49.3,
+        "z": -3.0
+       },
+       {
+        "x": -21.0,
+        "z": -3.0,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -17.0,
+        "z": 7.0,
+        "hdg": 30
+       },
+       {
+        "x": -23.0,
+        "z": -4.0,
+        "hdg": 270
+       },
+       {
+        "x": -49.3,
+        "z": -4.0,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "flag": null,
+     "lift_m": 2.8
+    },
+    {
      "uid": "v-601b53",
      "type": "bus",
      "point": "L1",
@@ -134,11 +202,13 @@
       "nodes": [
        {
         "x": -58.4,
-        "z": -11.6
+        "z": -9.9,
+        "hdg": 90
        },
        {
-        "x": -26.9,
-        "z": -8.6
+        "x": -39.4,
+        "z": -9.9,
+        "hdg": 90
        }
       ],
       "segments": [
@@ -153,13 +223,13 @@
      "departure": {
       "nodes": [
        {
-        "x": -33.9,
-        "z": 16.6,
+        "x": -39.4,
+        "z": 22.1,
         "hdg": 270
        },
        {
         "x": -62,
-        "z": 16.6,
+        "z": 22.1,
         "hdg": 270
        }
       ],
@@ -173,64 +243,6 @@
       ]
      },
      "flag": null
-    },
-    {
-     "uid": "v-8fec81",
-     "type": "stairs",
-     "point": "L1",
-     "pos": {
-      "h": 90,
-      "x": -5.0,
-      "z": 5.0
-     },
-     "hidden": false,
-     "slow": {
-      "radius_m": 6,
-      "speed_pct": 30
-     },
-     "arrival": {
-      "nodes": [
-       {
-        "x": -44.5,
-        "z": -29.0
-       },
-       {
-        "x": -20.5,
-        "z": 4.5
-       }
-      ],
-      "segments": [
-       {
-        "reverse": false
-       },
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "departure": {
-      "nodes": [
-       {
-        "x": -32.5,
-        "z": -1.0
-       },
-       {
-        "hdg": 0,
-        "x": -59.5,
-        "z": 4.0
-       }
-      ],
-      "segments": [
-       {
-        "reverse": true
-       },
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "flag": null,
-     "lift_m": 2.8
     },
     {
      "uid": "v-3e072c",

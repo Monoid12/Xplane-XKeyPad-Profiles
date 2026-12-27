@@ -178,6 +178,140 @@
   "remote": {
    "vehicles": [
     {
+     "uid": "v-4f357b",
+     "type": "stairs",
+     "point": "L1",
+     "pos": {
+      "h": 90,
+      "x": -5.5,
+      "z": 5.01
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -49.3,
+        "z": -2.99
+       },
+       {
+        "x": -21.5,
+        "z": -2.99,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -11.5,
+        "z": 9.01,
+        "hdg": 30
+       },
+       {
+        "x": -23.5,
+        "z": -3.99,
+        "hdg": 270
+       },
+       {
+        "x": -49.3,
+        "z": -3.99,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3
+    },
+    {
+     "uid": "v-d3e322",
+     "type": "stairs",
+     "point": "DR2",
+     "pos": {
+      "h": 90,
+      "x": -4.8,
+      "z": 26.25
+     },
+     "hidden": false,
+     "phases": [
+      "deboarding",
+      "boarding"
+     ],
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -49.3,
+        "z": 26.25
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -16.8,
+        "z": 32.25,
+        "hdg": 0
+       },
+       {
+        "x": -34.8,
+        "z": 26.25,
+        "hdg": 270
+       },
+       {
+        "x": -49.3,
+        "z": 26.25,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "lift_m": 3
+    },
+    {
      "uid": "v-c0f2c1",
      "type": "bus",
      "point": "L1",
@@ -198,12 +332,14 @@
      "arrival": {
       "nodes": [
        {
-        "x": -58.5,
-        "z": -11.49
+        "x": -58.4,
+        "z": -9.99,
+        "hdg": 90
        },
        {
-        "x": -27.0,
-        "z": -8.49
+        "x": -39.5,
+        "z": -9.99,
+        "hdg": 90
        }
       ],
       "segments": [
@@ -218,13 +354,13 @@
      "departure": {
       "nodes": [
        {
-        "x": -34.0,
-        "z": 16.51,
+        "x": -39.5,
+        "z": 22.01,
         "hdg": 270
        },
        {
         "x": -62,
-        "z": 16.51,
+        "z": 22.01,
         "hdg": 270
        }
       ],
@@ -273,13 +409,13 @@
      "departure": {
       "nodes": [
        {
-        "x": -36.5,
-        "z": 28.75,
+        "x": -42.0,
+        "z": 23.25,
         "hdg": 270
        },
        {
         "x": -62,
-        "z": 28.75,
+        "z": 23.25,
         "hdg": 270
        }
       ],
@@ -292,112 +428,6 @@
        }
       ]
      }
-    },
-    {
-     "uid": "v-4f357b",
-     "type": "stairs",
-     "point": "L1",
-     "pos": {
-      "h": 90,
-      "x": -5.5,
-      "z": 5.01
-     },
-     "hidden": false,
-     "phases": [
-      "deboarding",
-      "boarding"
-     ],
-     "slow": {
-      "radius_m": 6,
-      "speed_pct": 30
-     },
-     "arrival": {
-      "nodes": [
-       {
-        "x": -34.3,
-        "z": 5.11
-       }
-      ],
-      "segments": [
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "departure": {
-      "nodes": [
-       {
-        "x": -22.0,
-        "z": -1.49
-       },
-       {
-        "x": -48.5,
-        "z": 4.51
-       }
-      ],
-      "segments": [
-       {
-        "reverse": true
-       },
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "lift_m": 3
-    },
-    {
-     "uid": "v-d3e322",
-     "type": "stairs",
-     "point": "DR2",
-     "pos": {
-      "h": 90,
-      "x": -4.8,
-      "z": 26.25
-     },
-     "hidden": false,
-     "phases": [
-      "deboarding",
-      "boarding"
-     ],
-     "slow": {
-      "radius_m": 6,
-      "speed_pct": 30
-     },
-     "arrival": {
-      "nodes": [
-       {
-        "x": -49.3,
-        "z": 26.25
-       }
-      ],
-      "segments": [
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "departure": {
-      "nodes": [
-       {
-        "x": -21.6,
-        "z": 23.25
-       },
-       {
-        "x": -48.4,
-        "z": 28.25
-       }
-      ],
-      "segments": [
-       {
-        "reverse": true
-       },
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "lift_m": 3
     },
     {
      "uid": "v-559802",
@@ -547,14 +577,14 @@
      "arrival": {
       "nodes": [
        {
-        "x": 13.5,
+        "x": 17.94,
         "z": 69.22,
         "hdg": 0,
         "stop_s": 20
        },
        {
-        "x": 13.5,
-        "z": 15.68,
+        "x": 17.94,
+        "z": 13.68,
         "hdg": 0
        },
        {
@@ -584,17 +614,17 @@
         "stop_s": 15
        },
        {
-        "x": 18,
+        "x": 23.94,
         "z": 8.68,
         "hdg": 270
        },
        {
-        "x": 12,
+        "x": 17.94,
         "z": 14.68,
         "hdg": 180
        },
        {
-        "x": 12,
+        "x": 17.94,
         "z": 69.22,
         "hdg": 180
        }
@@ -759,8 +789,8 @@
      "type": "fuel",
      "point": "FUEL",
      "pos": {
-      "x": 16.5,
-      "z": 7.33,
+      "x": 12.64,
+      "z": 11.95,
       "h": 180
      },
      "hidden": false,
@@ -774,7 +804,7 @@
      "arrival": {
       "nodes": [
        {
-        "x": 16.5,
+        "x": 12.64,
         "z": -30.0,
         "hdg": 180
        }
@@ -788,7 +818,7 @@
      "departure": {
       "nodes": [
        {
-        "x": 16.5,
+        "x": 12.64,
         "z": -30.0,
         "hdg": 180
        }
@@ -911,9 +941,9 @@
      "type": "water",
      "point": "FUEL",
      "pos": {
-      "x": -5.6,
-      "z": 22.02,
-      "h": 90
+      "x": -5.9,
+      "z": 29.25,
+      "h": 270
      },
      "hidden": false,
      "phases": [
@@ -926,19 +956,19 @@
      "arrival": {
       "nodes": [
        {
-        "x": -20,
-        "z": 75.0,
+        "x": -9,
+        "z": 75,
         "hdg": 0
        },
        {
-        "x": -20,
-        "z": 29.52,
+        "x": -9,
+        "z": 37.75,
         "hdg": 0
        },
        {
-        "x": -12.5,
-        "z": 22.02,
-        "hdg": 90
+        "x": -17.5,
+        "z": 29.25,
+        "hdg": 270
        }
       ],
       "segments": [
@@ -949,32 +979,24 @@
         "reverse": false
        },
        {
-        "reverse": false
+        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": -22,
-        "z": 22.02,
-        "hdg": 90
+        "x": -16,
+        "z": 29.25,
+        "hdg": 270
        },
        {
-        "x": -15,
-        "z": 29.52,
-        "hdg": 180
-       },
-       {
-        "x": -15,
-        "z": 75.0,
-        "hdg": 180
+        "x": -62,
+        "z": 29.25,
+        "hdg": 270
        }
       ],
       "segments": [
-       {
-        "reverse": true
-       },
        {
         "reverse": false
        },
@@ -989,9 +1011,9 @@
      "type": "lav",
      "point": "NLG",
      "pos": {
-      "x": -4,
-      "z": 38.12,
-      "h": 0
+      "x": -5.9,
+      "z": 23.0,
+      "h": 270
      },
      "hidden": false,
      "phases": [
@@ -1004,28 +1026,52 @@
      "arrival": {
       "nodes": [
        {
-        "x": -4,
-        "z": 69.22,
+        "x": -21,
+        "z": 75,
         "hdg": 0
+       },
+       {
+        "x": -21,
+        "z": 32.0,
+        "hdg": 0
+       },
+       {
+        "x": -30,
+        "z": 23.0,
+        "hdg": 270
        }
       ],
       "segments": [
        {
         "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": -4,
-        "z": 69.22,
-        "hdg": 0
+        "x": -18,
+        "z": 23.0,
+        "hdg": 270
+       },
+       {
+        "x": -62,
+        "z": 23.0,
+        "hdg": 270
        }
       ],
       "segments": [
        {
-        "reverse": true
+        "reverse": false
+       },
+       {
+        "reverse": false
        }
       ]
      }
@@ -1182,14 +1228,14 @@
      "arrival": {
       "nodes": [
        {
-        "x": 13.5,
+        "x": 17.94,
         "z": 69.22,
         "hdg": 0,
         "stop_s": 20
        },
        {
-        "x": 13.5,
-        "z": 15.68,
+        "x": 17.94,
+        "z": 13.68,
         "hdg": 0
        },
        {
@@ -1219,17 +1265,17 @@
         "stop_s": 15
        },
        {
-        "x": 18,
+        "x": 23.94,
         "z": 8.68,
         "hdg": 270
        },
        {
-        "x": 12,
+        "x": 17.94,
         "z": 14.68,
         "hdg": 180
        },
        {
-        "x": 12,
+        "x": 17.94,
         "z": 69.22,
         "hdg": 180
        }
@@ -1394,8 +1440,8 @@
      "type": "fuel",
      "point": "FUEL",
      "pos": {
-      "x": 16.5,
-      "z": 7.33,
+      "x": 12.64,
+      "z": 11.95,
       "h": 180
      },
      "hidden": false,
@@ -1409,7 +1455,7 @@
      "arrival": {
       "nodes": [
        {
-        "x": 16.5,
+        "x": 12.64,
         "z": -30.0,
         "hdg": 180
        }
@@ -1423,7 +1469,7 @@
      "departure": {
       "nodes": [
        {
-        "x": 16.5,
+        "x": 12.64,
         "z": -30.0,
         "hdg": 180
        }
@@ -1704,9 +1750,9 @@
      "type": "water",
      "point": "FUEL",
      "pos": {
-      "x": -5.6,
-      "z": 22.02,
-      "h": 90
+      "x": -5.9,
+      "z": 29.25,
+      "h": 270
      },
      "hidden": false,
      "phases": [
@@ -1719,19 +1765,19 @@
      "arrival": {
       "nodes": [
        {
-        "x": -20,
-        "z": 75.0,
+        "x": -9,
+        "z": 75,
         "hdg": 0
        },
        {
-        "x": -20,
-        "z": 29.52,
+        "x": -9,
+        "z": 37.75,
         "hdg": 0
        },
        {
-        "x": -12.5,
-        "z": 22.02,
-        "hdg": 90
+        "x": -17.5,
+        "z": 29.25,
+        "hdg": 270
        }
       ],
       "segments": [
@@ -1742,32 +1788,24 @@
         "reverse": false
        },
        {
-        "reverse": false
+        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": -22,
-        "z": 22.02,
-        "hdg": 90
+        "x": -16,
+        "z": 29.25,
+        "hdg": 270
        },
        {
-        "x": -15,
-        "z": 29.52,
-        "hdg": 180
-       },
-       {
-        "x": -15,
-        "z": 75.0,
-        "hdg": 180
+        "x": -62,
+        "z": 29.25,
+        "hdg": 270
        }
       ],
       "segments": [
-       {
-        "reverse": true
-       },
        {
         "reverse": false
        },
@@ -1782,9 +1820,9 @@
      "type": "lav",
      "point": "NLG",
      "pos": {
-      "x": -4,
-      "z": 38.12,
-      "h": 0
+      "x": -5.9,
+      "z": 23.0,
+      "h": 270
      },
      "hidden": false,
      "phases": [
@@ -1797,28 +1835,52 @@
      "arrival": {
       "nodes": [
        {
-        "x": -4,
-        "z": 69.22,
+        "x": -21,
+        "z": 75,
         "hdg": 0
+       },
+       {
+        "x": -21,
+        "z": 32.0,
+        "hdg": 0
+       },
+       {
+        "x": -30,
+        "z": 23.0,
+        "hdg": 270
        }
       ],
       "segments": [
        {
         "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": -4,
-        "z": 69.22,
-        "hdg": 0
+        "x": -18,
+        "z": 23.0,
+        "hdg": 270
+       },
+       {
+        "x": -62,
+        "z": 23.0,
+        "hdg": 270
        }
       ],
       "segments": [
        {
-        "reverse": true
+        "reverse": false
+       },
+       {
+        "reverse": false
        }
       ]
      }
@@ -2087,8 +2149,8 @@
      "type": "fuel",
      "point": "FUEL",
      "pos": {
-      "x": 16.5,
-      "z": 7.33,
+      "x": 12.64,
+      "z": 11.95,
       "h": 180
      },
      "hidden": false,
@@ -2102,7 +2164,7 @@
      "arrival": {
       "nodes": [
        {
-        "x": 16.5,
+        "x": 12.64,
         "z": -30.0,
         "hdg": 180
        }
@@ -2116,7 +2178,7 @@
      "departure": {
       "nodes": [
        {
-        "x": 16.5,
+        "x": 12.64,
         "z": -30.0,
         "hdg": 180
        }
@@ -2396,9 +2458,9 @@
      "type": "water",
      "point": "FUEL",
      "pos": {
-      "x": -5.6,
-      "z": 22.02,
-      "h": 90
+      "x": -5.9,
+      "z": 29.25,
+      "h": 270
      },
      "hidden": false,
      "phases": [
@@ -2411,19 +2473,19 @@
      "arrival": {
       "nodes": [
        {
-        "x": -16,
-        "z": 69.22,
+        "x": -9,
+        "z": 75,
         "hdg": 0
        },
        {
-        "x": -16,
-        "z": 28.72,
+        "x": -9,
+        "z": 37.75,
         "hdg": 0
        },
        {
-        "x": -9.5,
-        "z": 22.02,
-        "hdg": 90
+        "x": -17.5,
+        "z": 29.25,
+        "hdg": 270
        }
       ],
       "segments": [
@@ -2434,32 +2496,24 @@
         "reverse": false
        },
        {
-        "reverse": false
+        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": -19,
-        "z": 22.02,
-        "hdg": 90
+        "x": -16,
+        "z": 29.25,
+        "hdg": 270
        },
        {
-        "x": -12.5,
-        "z": 28.52,
-        "hdg": 180
-       },
-       {
-        "x": -12.5,
-        "z": 69.22,
-        "hdg": 180
+        "x": -62,
+        "z": 29.25,
+        "hdg": 270
        }
       ],
       "segments": [
-       {
-        "reverse": true
-       },
        {
         "reverse": false
        },
@@ -2474,9 +2528,9 @@
      "type": "lav",
      "point": "NLG",
      "pos": {
-      "x": -4,
-      "z": 38.12,
-      "h": 0
+      "x": -5.9,
+      "z": 23.0,
+      "h": 270
      },
      "hidden": false,
      "phases": [
@@ -2489,28 +2543,52 @@
      "arrival": {
       "nodes": [
        {
-        "x": -4,
-        "z": 69.22,
+        "x": -21,
+        "z": 75,
         "hdg": 0
+       },
+       {
+        "x": -21,
+        "z": 32.0,
+        "hdg": 0
+       },
+       {
+        "x": -30,
+        "z": 23.0,
+        "hdg": 270
        }
       ],
       "segments": [
        {
         "reverse": false
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": true
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": -4,
-        "z": 69.22,
-        "hdg": 0
+        "x": -18,
+        "z": 23.0,
+        "hdg": 270
+       },
+       {
+        "x": -62,
+        "z": 23.0,
+        "hdg": 270
        }
       ],
       "segments": [
        {
-        "reverse": true
+        "reverse": false
+       },
+       {
+        "reverse": false
        }
       ]
      }
@@ -2584,14 +2662,14 @@
      "arrival": {
       "nodes": [
        {
-        "x": 13.5,
+        "x": 17.94,
         "z": 69.22,
         "hdg": 0,
         "stop_s": 20
        },
        {
-        "x": 13.5,
-        "z": 15.68,
+        "x": 17.94,
+        "z": 13.68,
         "hdg": 0
        },
        {
@@ -2621,17 +2699,17 @@
         "stop_s": 15
        },
        {
-        "x": 18,
+        "x": 23.94,
         "z": 8.68,
         "hdg": 270
        },
        {
-        "x": 12,
+        "x": 17.94,
         "z": 14.68,
         "hdg": 180
        },
        {
-        "x": 12,
+        "x": 17.94,
         "z": 69.22,
         "hdg": 180
        }

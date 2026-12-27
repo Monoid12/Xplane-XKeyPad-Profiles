@@ -132,6 +132,74 @@
   "remote": {
    "vehicles": [
     {
+     "uid": "v-252020",
+     "type": "stairs",
+     "point": "L1",
+     "pos": {
+      "h": 90,
+      "x": -5,
+      "z": 5
+     },
+     "hidden": false,
+     "slow": {
+      "radius_m": 6,
+      "speed_pct": 30
+     },
+     "arrival": {
+      "nodes": [
+       {
+        "x": -49.3,
+        "z": -6
+       },
+       {
+        "x": -31,
+        "z": -6,
+        "hdg": 90
+       }
+      ],
+      "segments": [
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "departure": {
+      "nodes": [
+       {
+        "x": -11,
+        "z": 9,
+        "hdg": 30
+       },
+       {
+        "x": -27,
+        "z": -4,
+        "hdg": 270
+       },
+       {
+        "x": -49.3,
+        "z": -4,
+        "hdg": 270
+       }
+      ],
+      "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
+       {
+        "reverse": false
+       }
+      ]
+     },
+     "flag": null,
+     "lift_m": 2.8
+    },
+    {
      "uid": "v-e9baf3",
      "type": "bus",
      "point": "L1",
@@ -161,12 +229,14 @@
      "departure": {
       "nodes": [
        {
-        "x": -25,
-        "z": 30
+        "x": -40.5,
+        "z": 22.0,
+        "hdg": 270
        },
        {
-        "x": -57,
-        "z": 22.5
+        "x": -62,
+        "z": 22.0,
+        "hdg": 270
        }
       ],
       "segments": [
@@ -179,64 +249,6 @@
       ]
      },
      "flag": null
-    },
-    {
-     "uid": "v-252020",
-     "type": "stairs",
-     "point": "L1",
-     "pos": {
-      "h": 90,
-      "x": -5,
-      "z": 5
-     },
-     "hidden": false,
-     "slow": {
-      "radius_m": 6,
-      "speed_pct": 30
-     },
-     "arrival": {
-      "nodes": [
-       {
-        "x": -44.5,
-        "z": -29
-       },
-       {
-        "x": -20.5,
-        "z": 4.5
-       }
-      ],
-      "segments": [
-       {
-        "reverse": false
-       },
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "departure": {
-      "nodes": [
-       {
-        "x": -32.5,
-        "z": -1
-       },
-       {
-        "hdg": 0,
-        "x": -59.5,
-        "z": 4
-       }
-      ],
-      "segments": [
-       {
-        "reverse": true
-       },
-       {
-        "reverse": false
-       }
-      ]
-     },
-     "flag": null,
-     "lift_m": 2.8
     },
     {
      "uid": "v-afba98",

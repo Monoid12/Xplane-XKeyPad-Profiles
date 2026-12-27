@@ -80,7 +80,10 @@ Einstiegspunkt des Profils. Ablauf (Klasse Wege unten):
     keine Abfertigung und ist das Profil nicht gesperrt, rechnet der Faden die Wege für das aktive Profil an dieser
     Stelle (alle drei Konfigurationen). Neu gerechnet wird, wenn sich Profil oder Lage (mehr als WEGE_NEU_M) ändern.
   - Die Wege umfahren Szenerieobjekte, Fluggastbrücken (die eigene auch angedockt) und stehende Flugzeuge anderer (VATSIM, KI) und meiden andere Stände
-    (p_steuerung/hindernisse.py; vermessene Modelle liegen in Output/preferences/P_Wege_Modelle). Parkt vor der
+    (p_steuerung/hindernisse.py; vermessene Modelle liegen in Output/preferences/P_Wege_Modelle). Gerechnet
+    wird als eigener Vorgang neben X-Plane (wege_rechner.py); startet kein eigenes Python, rechnet der Faden im Simulator. Fertige
+    Wege merkt sich P_Steuerung je Stand (Output/preferences/P_Wege_Gemerkt); sie gelten, solange Lage, Nachbarn, Profil und
+    Szenerie gleich sind. Parkt vor der
     Abfertigung ein Nachbar neu ein oder rollt ab, wird frühestens WEGE_VERKEHR_S nach der letzten Rechnung neu gerechnet.
   - Das Ergebnis wird in die Profildatei geschrieben, SimLoad liest sie neu ein (anderes angebotenes Profil wählen und
     zurück), danach kommt die Originaldatei sofort wieder an ihren Platz (Sicherung vorher in
@@ -94,6 +97,7 @@ Einstiegspunkt des Profils. Ablauf (Klasse Wege unten):
 
 Gemerkt wird die Wahl im Abschnitt „slm“ von P_Steuerung.json (beim ersten Start aus P_SLM_Steuerung.txt übernommen).
 """
+import glob
 import json
 import math
 import os
@@ -101,6 +105,8 @@ import queue
 import random
 import re
 import shutil
+import subprocess
+import sys
 import threading
 import time
 import urllib.request
@@ -110,6 +116,7 @@ from XPPython3 import xp
 from . import kern
 from . import hindernisse as H
 from . import wege as W
+from . import wege_rechner as R
 
 K = "P_SLM"
 SLM_EINST = os.path.join(kern.PREF, "simload_settings.txt")
@@ -144,6 +151,9 @@ WEGE_VERKEHR_S = 120                                      # neu geparkte Nachbar
 WEGE_MODELLE = os.path.join(kern.PREF, "P_Wege_Modelle")   # vermessene Szenerie-Modelle (hindernisse.py)
 WEGE_INDEX = os.path.join(kern.PREF, "P_Wege_Index.json")
 WEGE_SICHERUNG = os.path.join(kern.PREF, "P_Wege_Sicherung")
+WEGE_GEMERKT = os.path.join(kern.PREF, "P_Wege_Gemerkt")       # fertige Wege je Stand (wege_rechner.py)
+WEGE_AUFTRAG = os.path.join(kern.PREF, "P_Wege_Auftrag")       # Übergabe an den Vorgang neben X-Plane
+WEGE_DANEBEN_S = 180                                      # so lange darf er brauchen, sonst rechnet der Faden im Simulator
 HAND_FELDER = ("manual_pax", "manual_cargo", "manual_fuel", "manual_fltnum", "manual_orig", "manual_dest",
                "manual_std", "manual_sta", "manual_max_pax")
 
@@ -977,6 +987,7 @@ class Wege:
         self.szenerie = None                                    # wird im Hintergrund geladen
         self.ergebnisse = queue.Queue()                         # fertige Rechnungen aus dem Faden
         self.laeuft = False                                     # eine Rechnung zur Zeit
+        self.vorgang, self.schluss = None, False                # Rechnung neben X-Plane; X-Plane wird beendet
         self.still_seit = None
         self.zuletzt = None                                     # (Profildatei, lat, lon, Kurs) der letzten Rechnung
         self.nachbarn, self.gerechnet, self.geschaut = set(), 0.0, 0.0      # geparkte Flugzeuge dabei; Zeitpunkte
@@ -1043,47 +1054,73 @@ class Wege:
         except Exception as e:                                  # Faden darf X-Plane nie stören
             self.ergebnisse.put(("meldung", f"Wege: apt.dat-Index nicht gelesen ({e})"))
 
+    @staticmethod
+    def _pythons():
+        """Eigenständig startbare Pythons ab 3.9. Das von XPPython3 mitgelieferte steht hinten: unsigniert startet es macOS
+        auf Apple-Prozessoren nicht. /usr/bin/python3 bleibt weg, es öffnet ohne Entwicklerwerkzeuge ein Installationsfenster."""
+        eigen = os.path.join(glob.escape(kern.SYSTEM), "Resources", "plugins", "XPPython3")
+        if sys.platform == "darwin":
+            muster = ["/Library/Frameworks/Python.framework/Versions/3.*/bin/python3", "/opt/homebrew/bin/python3", "/usr/local/bin/python3",
+                      "/Library/Developer/CommandLineTools/usr/bin/python3", os.path.join(eigen, "mac_x64/python3.*/bin/python3.*")]
+        elif os.name == "nt":
+            muster = [os.path.join(eigen, "win_x64", "python3*", "pythonw.exe"),
+                      os.path.join(glob.escape(os.environ.get("LOCALAPPDATA", "")), "Programs", "Python", "Python3*", "pythonw.exe")]
+        else:
+            muster = ["/usr/bin/python3", os.path.join(eigen, "lin_x64/python3.*/bin/python3.*")]
+        return [p for m in muster for p in sorted(glob.glob(m), reverse=True) if os.path.isfile(p) and not p.endswith("._pth")]
+
+    def _daneben(self, a):
+        """Rechnung als eigener Vorgang neben X-Plane → Ergebnis oder None (kein Python startet, zu lange)."""
+        ein, aus = WEGE_AUFTRAG + ".json", WEGE_AUFTRAG + "_ergebnis.json"
+        skript = os.path.join(os.path.dirname(os.path.abspath(__file__)), "wege_rechner.py")
+        extra = {"creationflags": 0x08004000} if os.name == "nt" else {}         # kein Fenster, niedrige Priorität
+        vorn = ["/usr/bin/nice", "-n", "10"] if os.path.exists("/usr/bin/nice") else []
+        for py in self._pythons():
+            vorgang = None
+            try:
+                if os.path.exists(aus):
+                    os.remove(aus)
+                with open(ein, "w", encoding="utf-8") as f:
+                    json.dump(a, f)
+                self.vorgang = vorgang = subprocess.Popen(vorn + [py, "-B", "-s", "-E", skript, ein, aus], stdin=subprocess.DEVNULL,
+                                                          stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **extra)
+                vorgang.wait(WEGE_DANEBEN_S)
+                if self.schluss:
+                    return None
+                with open(aus, encoding="utf-8") as f:
+                    return json.load(f)
+            except subprocess.TimeoutExpired:
+                vorgang.kill()
+                return None
+            except (OSError, ValueError):
+                continue                                        # startet nicht: das nächste
+            finally:
+                self.vorgang = None
+        return None
+
     def _rechnen(self, auftrag):
-        """Im Faden: Wege rechnen und die Profildatei (nach Sicherung) mit dem Ergebnis überschreiben."""
+        """Im Faden: Wege rechnen lassen und die Profildatei (nach Sicherung) mit dem Ergebnis überschreiben."""
         datei = auftrag["datei"]
         try:
             pfad = self._profilpfad(datei)
-            with open(pfad, encoding="utf-8") as f:
-                profil = json.load(f)
-            platz = self.szenerie.platz(auftrag["lat"], auftrag["lon"])
-            if not platz:
-                return self.ergebnisse.put(("fertig", auftrag, None, "kein Flughafen in der Nähe"))
-            icao, apt, lage = platz
-            netz = W.Netz(W.platz_lesen(apt, lage))
-            if netz.leer():
-                return self.ergebnisse.put(("fertig", auftrag, None, f"{icao}: keine Servicestraßen in der apt.dat"))
-            nase_ft = ((profil.get("aircraft") or {}).get("nose_offset_ft") or {}).get("z", 0.0)
-            umriss = W.umriss_aus_acf(auftrag["acf"], nase_ft)
-            box = (W.rechteck_aus_umriss(umriss) if umriss else None) or W.rechteck_aus_profil(profil)
-            if not box:
-                return self.ergebnisse.put(("fertig", auftrag, None, "Flugzeugumriss unbekannt"))
-            rahmen = W.Rahmen(auftrag["lat"], auftrag["lon"], auftrag["psi"], auftrag["nase"])
-            try:                                                # ohne Karte fahren die Fahrzeuge wie bisher
-                karte = H.karte_bauen(kern.SYSTEM, rahmen, auftrag["lat"], auftrag["lon"], auftrag["psi"], box,
-                                      W.platz_lesen(apt, lage), apt, self.modelle, auftrag["verkehr"])
-            except Exception as e:
-                karte = None
-                self.ergebnisse.put(("meldung", f"Wege: Hindernisse nicht gelesen ({e})"))
-            neu, bericht = W.profil_umbauen(profil, netz, rahmen, box, umriss, karte)
+            a = {"xp": kern.SYSTEM, "index": WEGE_INDEX, "modelle": WEGE_MODELLE, "gemerkt": WEGE_GEMERKT, "profil": pfad,
+                 "verkehr": [list(v) for v in auftrag["verkehr"]], **{k: auftrag[k] for k in ("acf", "lat", "lon", "psi", "nase")}}
+            e = self._daneben(a)
+            if self.schluss:
+                return
+            if e is None:
+                e = R.rechnen(a, self.szenerie, self.modelle)
+            for h in e["hinweise"]:
+                self.ergebnisse.put(("meldung", "Wege: " + h))
+            if not e["ok"]:
+                return self.ergebnisse.put(("fertig", auftrag, None, e["text"]))
             os.makedirs(WEGE_SICHERUNG, exist_ok=True)
             shutil.copy2(pfad, os.path.join(WEGE_SICHERUNG, datei))
             tmp = pfad + ".p_wege"
             with open(tmp, "w", encoding="utf-8") as f:
-                json.dump(neu, f, ensure_ascii=False, indent=1)
+                json.dump(e["profil"], f, ensure_ascii=False, indent=1)
             os.replace(tmp, pfad)
-            herkunft = os.path.basename(os.path.dirname(os.path.dirname(apt)))
-            text = f"{icao} ({herkunft}) – " + "; ".join(W.bericht_text(bericht, k) for k in sorted(bericht))
-            if karte:
-                z = karte.zahl
-                text += (f"; umfahren: {z['objekte']} Objekte, {z['fassaden']} Fassaden, {z['flugzeuge']} Flugzeuge, "
-                         f"{z['bruecken']} Fluggastbrücken (davon {z['eigene']} eigene), "
-                         f"{z['staende']} andere Stände ({z['sekunden']} s)")
-            self.ergebnisse.put(("fertig", auftrag, True, text))
+            self.ergebnisse.put(("fertig", auftrag, True, e["text"]))
         except Exception as e:
             self.ergebnisse.put(("fertig", auftrag, None, f"Fehler beim Rechnen ({e})"))
 
@@ -1221,5 +1258,8 @@ class Wege:
         self.st.v.senden("warte", 3, danach=zurueck)            # SimLoad hat die Datei dann gelesen
 
     def ende(self):
-        """Beim Beenden: eine noch liegende Sicherung zurückspielen."""
+        """Beim Beenden: laufende Rechnung abbrechen, eine noch liegende Sicherung zurückspielen."""
+        self.schluss, v = True, self.vorgang
+        if v and v.poll() is None:
+            v.kill()
         self._sicherungen_zurueck()

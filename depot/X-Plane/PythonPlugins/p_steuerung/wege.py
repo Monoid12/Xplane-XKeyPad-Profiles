@@ -110,6 +110,7 @@ TYPEN = {
     "gpu": ("gpu",),
 }
 OHNE = {"own_stairs"}        # gehört zum Flugzeug, fährt nicht
+GEGENSEITIG = {"stairs", "bus"}          # stehen gleichzeitig dicht beieinander: Wege mit ganzer Breite prüfen
 
 
 # ------------------------------------------------------------------------------------------- Geometrie
@@ -510,6 +511,14 @@ def _strecken_abstand(a, b, c, d):
     return min(punkt_strecke(a, c, d), punkt_strecke(b, c, d), punkt_strecke(c, a, b), punkt_strecke(d, a, b))
 
 
+def _naeher(a, b, c, d, r):
+    """True, wenn die Strecken a–b und c–d einander näher als r kommen. Die Umkreisboxen sortieren das meiste vorab aus."""
+    if (max(a[0], b[0]) + r < min(c[0], d[0]) or max(c[0], d[0]) + r < min(a[0], b[0]) or
+            max(a[1], b[1]) + r < min(c[1], d[1]) or max(c[1], d[1]) + r < min(a[1], b[1])):
+        return False
+    return _strecken_abstand(a, b, c, d) < r
+
+
 def _im_vieleck(p, poly):
     drin = False
     for i in range(len(poly)):
@@ -532,7 +541,8 @@ def _strecke_trifft(a, b, poly, rand=0.0):
     """True, wenn die Strecke a–b das Vieleck berührt oder ihm näher als rand kommt."""
     if _im_vieleck(a, poly) or _im_vieleck(b, poly):
         return True
-    return any(_strecken_abstand(a, b, poly[i - 1], poly[i]) < max(rand, 1e-9) for i in range(len(poly)))
+    r = max(rand, 1e-9)
+    return any(_naeher(a, b, poly[i - 1], poly[i], r) for i in range(len(poly)))
 
 
 class Strassen:
@@ -554,6 +564,8 @@ class Strassen:
         if not vielecke:                                # ohne Umriss: das Rechteck selbst ist das Hindernis
             vielecke = [[(box[0], box[2]), (box[1], box[2]), (box[1], box[3]), (box[0], box[3])]]
         self.vielecke = vielecke
+        self.kisten = [((min(q[0] for q in p), max(q[0] for q in p), min(q[1] for q in p), max(q[1] for q in p)), p) for p in vielecke]
+        self.alt_streift = {}                           # je Fahrzeug und Weg: so oft streift das Profil selbst
         self.p = {k: rahmen.profil(*ll) for k, ll in netz.knoten.items()}
         self.vor, self.rueck = {}, {}                   # id → [(nachbar, länge, gegenverkehr)]
         weit = (box[0] - RAND_M - 1, box[1] + RAND_M + 1, box[2] - RAND_M - 1, box[3] + RAND_M + 1)
@@ -618,7 +630,7 @@ class Strassen:
             if _im_vieleck(a, poly) or _im_vieleck(b, poly):
                 return False
             for i in range(len(poly)):
-                if _strecken_abstand(a, b, poly[i - 1], poly[i]) < RAND_M:
+                if _naeher(a, b, poly[i - 1], poly[i], RAND_M):
                     return False
         return True
 
@@ -836,6 +848,32 @@ class Strassen:
                     m += math.dist(a, b) / n
         return m
 
+    def am_flugzeug(self, linie, halb):
+        """Punkte einer Fahrlinie, an denen ein Fahrzeug der halben Breite halb das eigene Flugzeug streift."""
+        n = 0
+        for x, z in linie:
+            for (x0, x1, z0, z1), poly in self.kisten:
+                if x0 - halb < x < x1 + halb and z0 - halb < z < z1 + halb and _strecke_trifft((x, z), (x + 0.01, z), poly, halb):
+                    n += 1
+                    break
+        return n
+
+    def unsauber(self, v, probe, teil, von, bis):
+        """Abschnitte von … bis (die neu gebauten), in denen das Fahrzeug auf den wirklich gefahrenen Bögen kreiselt oder
+        das Flugzeug streift. Geprüft mit dem geschätzten Wenderadius und mit Reserve."""
+        halb = MASSE.get(v.get("type"), (4.0, 4.0, 2.6))[2] / 2
+        neu, aus = dict(v, **{teil: probe}), set()
+        for f in (1.0, RADIUS_RESERVE):
+            alt = self.alt_streift.get((self.eigen, teil, f))
+            if alt is None:                             # so viel streift schon der Weg des Profils (Halt am Flugzeug)
+                alt = self.alt_streift[(self.eigen, teil, f)] = sum(self.am_flugzeug(l, halb) for _, l in fahrlinie(v, teil, f))
+            weg = fahrlinie(neu, teil, f)
+            streift = [self.am_flugzeug(l, halb) for _, l in weg]
+            for i in range(max(0, von), min(bis, len(weg) - 1) + 1):
+                if weg[i][0] > DREHUNG_MAX or streift[i] and sum(streift) > alt + 1:
+                    aus.add(i)
+        return sorted(aus)
+
     def schaden(self, pts):
         """(Meter durch Hindernisse, Meter über andere Stände) einer Punktfolge; bis HART_FREI_M gilt als frei."""
         if self.karte is None or len(pts) < 2:
@@ -939,8 +977,11 @@ class Strassen:
 
 # Wenderadien je Fahrzeugtyp in Metern. SimLoad nennt sie nur im Editor (Katalog des Plugins); Catering 7 m ist dort
 # abgelesen, die übrigen sind geschätzt (wie im Prüfwerkzeug entwicklung/pfad_engine.js).
+# Bus: mehr als 10,5 m (Vagar 27.12.2026: Schleife durch die Tragfläche bei 10,5 m Platz), hier mit Reserve.
 RADIUS = {"belt": 5, "belt_manual": 5, "catering": 7, "bagcart": 4, "water": 6, "lav": 6, "fuel_small": 7, "fuel": 7,
-          "gpu": 3, "stairs": 6, "pmr": 6, "cleaning": 5, "bus": 9, "loader": 8, "uld": 7}
+          "gpu": 3, "stairs": 6, "pmr": 6, "cleaning": 5, "bus": 14, "loader": 8, "uld": 7}
+RADIUS_RESERVE = 1.35        # zweite Prüfung mit größerem Radius, weil die Werte geschätzt sind
+DREHUNG_MAX = 170.0          # mehr Drehung in einem neu gebauten Abschnitt ist Kreiseln
 TAU = 2 * math.pi
 
 
@@ -957,7 +998,7 @@ def _schritt(q, art, t):
 
 
 def _dubins(q0, q1, rho):
-    """Kürzester Dubins-Weg wie in SimLoads Editor: (Länge, Drehung in Bogenmaß) oder None."""
+    """Kürzester Dubins-Weg wie in SimLoads Editor: (Länge, Drehung in Bogenmaß, Bogenfolge, Bogenmaße) oder None."""
     dx, dy = q1[0] - q0[0], q1[1] - q0[1]
     D = math.hypot(dx, dy)
     d = D / rho
@@ -1004,17 +1045,17 @@ def _dubins(q0, q1, rho):
             continue
         laenge = sum(p) * rho
         if beste is None or laenge < beste[0]:
-            beste = (laenge, (p[0] + p[2]) if w[1] == "S" else sum(p))
+            beste = (laenge, (p[0] + p[2]) if w[1] == "S" else sum(p), w, p)
     return beste
 
 
-def schleifen(v, teil):
-    """Abschnittsnummern einer Anfahrt bzw. Abfahrt, in denen SimLoad eine Schleife fährt (Kurs an den Punkten wie
-    im Editor: fest am Standplatz, von Hand gesetzt oder Mittel aus ein- und ausgehender Richtung)."""
+def _kurse(v, teil):
+    """(Punkte, Rückwärts-Angaben, Kurse) eines Wegs; Kurs an den Punkten wie im Editor: fest am Standplatz, von Hand
+    gesetzt oder Mittel aus ein- und ausgehender Richtung. None, wenn der Weg unvollständig ist."""
     r = v[teil]
     knoten, rueck = r["nodes"], [bool(s.get("reverse")) for s in r["segments"]]
     if not knoten or len(rueck) != len(knoten):
-        return []
+        return None
     f = {"x": v["pos"]["x"], "z": v["pos"]["z"]}
     pts = knoten + [f] if teil == "arrival" else [f] + knoten
     n, fi = len(rueck), (len(rueck) if teil == "arrival" else 0)
@@ -1035,14 +1076,49 @@ def schleifen(v, teil):
                 sx += (bx - ax) / l * s
                 sz += (bz - az) / l * s
         kurse.append((math.degrees(math.atan2(sx, -sz)) + 360) % 360)
+    return pts, rueck, kurse
+
+
+def _bogenrichtung(h, rueck):
+    return math.radians(90 - (h + (180 if rueck else 0)))
+
+
+def fahrlinie(v, teil, faktor=1.0):
+    """Je Abschnitt (Drehung in Grad, Punkte im Meterabstand) auf den Bögen, die SimLoad wirklich fährt. faktor
+    vergrößert den Wenderadius, weil die Radien geschätzt sind."""
+    k = _kurse(v, teil)
+    if k is None:
+        return []
+    pts, rueck, kurse = k
+    rho, aus = RADIUS.get(v.get("type"), 6) * faktor, []
+    for A, B, ka, kb, rv in zip(pts, pts[1:], kurse, kurse[1:], rueck):
+        q = (A["x"], -A["z"], _bogenrichtung(ka, rv))
+        db = _dubins(q, (B["x"], -B["z"], _bogenrichtung(kb, rv)), rho)
+        linie = [(A["x"], A["z"])]
+        if db:
+            for art, t in zip(db[2], db[3]):
+                n = max(1, int(t * rho))
+                for _ in range(n):
+                    d = _schritt((0.0, 0.0, q[2]), art, t / n)
+                    q = (q[0] + d[0] * rho, q[1] + d[1] * rho, d[2])
+                    linie.append((q[0], -q[1]))
+        linie.append((B["x"], B["z"]))
+        aus.append((math.degrees(db[1]) if db else 360.0, linie))
+    return aus
+
+
+def schleifen(v, teil):
+    """Abschnittsnummern einer Anfahrt bzw. Abfahrt, in denen SimLoad eine Schleife fährt."""
+    k = _kurse(v, teil)
+    if k is None:
+        return []
+    pts, rueck, kurse = k
+    n = len(rueck)
     rho = RADIUS.get(v.get("type"), 6)
     aus = []
     for i in range(n):
         A, B, rv = pts[i], pts[i + 1], rueck[i]
-
-        def th(h):
-            return math.radians(90 - (h + (180 if rv else 0)))
-        db = _dubins((A["x"], -A["z"], th(kurse[i])), (B["x"], -B["z"], th(kurse[i + 1])), rho)
+        db = _dubins((A["x"], -A["z"], _bogenrichtung(kurse[i], rv)), (B["x"], -B["z"], _bogenrichtung(kurse[i + 1], rv)), rho)
         sehne = math.hypot(B["x"] - A["x"], B["z"] - A["z"])
         if db is None or db[1] > 4.4 or db[0] > sehne + 2.6 * math.pi * rho:
             aus.append(i)
@@ -1168,7 +1244,15 @@ def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
             else:
                 probe = {"nodes": knoten[:k] + neu, "segments": abschnitte[:k] + [{"reverse": False} for _ in neu]}
                 erste_neue, letzte_neue = k + 1, k + len(neu) - 1   # Abschnitt i führt zu Punkt i
-            fehler = schleifen(dict(v, **{teil: probe}), teil)
+            m = len(neu)
+            von, bis = (0, m) if anfahrt else (k - 1, k + m - 1)
+            fehler = schleifen(dict(v, **{teil: probe}), teil) or strassen.unsauber(v, probe, teil, von, bis)
+            j = m if anfahrt else k - 1                  # Profilpunkt am Anschluss: sein Kurs passte zum alten Nachbarpunkt
+            if fehler and 0 <= j < len(probe["nodes"]) and "hdg" in probe["nodes"][j]:
+                frei = dict(probe, nodes=[{a: b for a, b in q.items() if a != "hdg"} if i == j else q for i, q in enumerate(probe["nodes"])])
+                f2 = schleifen(dict(v, **{teil: frei}), teil) or strassen.unsauber(v, frei, teil, von, bis)
+                if not f2 or len(f2) < len(fehler):
+                    probe, fehler = frei, f2
             if not fehler:
                 s = strassen.schaden(_punkte(v, probe, teil))
                 s = s[0] * STRAFE_HART + s[1] * STRAFE_WEICH, s[0]
@@ -1191,12 +1275,47 @@ def _teil_bauen_ab(v, teil, strassen, knoten, abschnitte, k):
     return beste[1] if beste else None
 
 
+def _rechtecke_treffen(a, b):
+    """True, wenn sich zwei Rechtecke überdecken (Trennachsen)."""
+    for poly in (a, b):
+        for i in range(4):
+            nx, nz = poly[i][1] - poly[i - 1][1], poly[i - 1][0] - poly[i][0]
+            pa, pb = [x * nx + z * nz for x, z in a], [x * nx + z * nz for x, z in b]
+            if max(pa) <= min(pb) or max(pb) <= min(pa):
+                return False
+    return True
+
+
+def _streift_nachbarn(v, teil, flaechen):
+    """Zahl der Lagen (etwa jeden Meter), in denen das Fahrzeug mit seiner ganzen Breite eine der Flächen berührt."""
+    k = _kurse(v, teil)
+    if k is None:
+        return 0
+    zahl = 0
+    for rueck, (_, linie) in zip(k[1], fahrlinie(v, teil)):
+        for p, q in zip(linie, linie[1:]):
+            dx, dz = q[0] - p[0], q[1] - p[1]
+            l = math.hypot(dx, dz)
+            if l < 1e-3:
+                continue
+            h = math.degrees(math.atan2(dx, -dz)) + (180 if rueck else 0)
+            n = max(1, int(l))
+            for t in range(n + 1):
+                r = fahrzeug_rechteck(p[0] + dx * t / n, p[1] + dz * t / n, h, v.get("type"))
+                zahl += any(_rechtecke_treffen(r, f) for f in flaechen)
+    return zahl
+
+
 def fahrzeug_umbauen(v, strassen, box):
     """Neue Anfahrt und Abfahrt für ein Fahrzeug (dict aus dem Profil, wird verändert). Liefert (anfahrt, abfahrt)
     mit je "depot", "strasse" oder "profil" (unverändert, weil kein schleifenfreier Weg gefunden wurde)."""
     ergebnis = []
     for teil in ("arrival", "departure"):
         b = _teil_bauen(v, teil, strassen, box)
+        if b is not None and v.get("type") in GEGENSEITIG:       # Treppen und Busse nicht durcheinander hindurch
+            fl = [f for uid, f in getattr(strassen, "treppen_busse", {}).items() if uid != v.get("uid")]
+            if fl and _streift_nachbarn(dict(v, **{teil: b[0]}), teil, fl) > _streift_nachbarn(v, teil, fl):
+                b = None
         if b is None:
             ergebnis.append("profil")
             continue
@@ -1222,9 +1341,12 @@ def profil_umbauen(profil, netz, rahmen, box, umriss=None, karte=None):
         if karte is not None:                           # eigene Brücke je nach Abfertigungsart
             karte.konfig(name)
             strassen.strafen = {}
+        strassen.alt_streift = {}
         strassen.parkend = {v.get("uid"): (fahrzeug_rechteck(v["pos"]["x"], v["pos"]["z"], v["pos"].get("h", 0.0),
                                                              v.get("type")),) + _stufen(v)
                             for v in cfg.get("vehicles") or [] if v.get("pos") and not v.get("hidden")}
+        strassen.treppen_busse = {v.get("uid"): strassen.parkend[v.get("uid")][0] for v in cfg.get("vehicles") or []
+                                  if v.get("type") in GEGENSEITIG and v.get("uid") in strassen.parkend}
         for v in cfg.get("vehicles") or []:
             if v.get("type") in OHNE or v.get("hidden"):
                 continue

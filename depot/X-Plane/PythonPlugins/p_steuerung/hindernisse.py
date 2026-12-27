@@ -37,7 +37,7 @@ HALB_M = 1.8                 # halbe Fahrzeugbreite samt Abstand
 DSF_MAX = 80 * 1024 * 1024   # größere Kacheln sind Gelände, keine Flughäfen
 OBJ_MAX = 60 * 1024 * 1024
 ARBEIT_S, PAUSE_S = 0.004, 0.002   # Rechenzeit am Stück, danach Pause
-ZEIT_MAX_S = 60.0            # danach mit dem weiterrechnen, was bis dahin gelesen ist
+ZEIT_MAX_S = 60.0            # eigene Rechenzeit (im Sim vergeht dabei ein Vielfaches an Uhrzeit); danach mit dem weiterrechnen, was bis dahin gelesen ist
 # Fassaden ohne Wand in Fahrzeughöhe oder beweglich (die Brücke fährt SimLoad bzw. X-Plane selbst)
 BRUECKE = re.compile(r"(?i)jet_?way|jetbridge|airbridge|pasarela|SAM_Library/jetways/")
 KEINE_BRUECKE = re.compile(r"(?i)marking|_pos_|detail|detalles|pillar|sign|vdgs|agds|light|decal|shadow|airstairs")
@@ -598,7 +598,7 @@ def betrieb_lesen(pfad, nah):
 def karte_bauen(xp, rahmen, lat, lon, psi, box, zeilen, apt, modelle, flugzeuge=()):
     """Karte für den Stand. zeilen/apt: Flughafen und seine apt.dat (wege.platz_lesen); flugzeuge: [(lat, lon, Kurs,
     Spannweite)] anderer Flugzeuge am Boden. Einzelne unlesbare Dateien werden übergangen."""
-    start = time.time()
+    start, uhr = time.thread_time(), time.time()
     k = Karte()
     cos = math.cos(math.radians(lat))
 
@@ -687,7 +687,7 @@ def karte_bauen(xp, rahmen, lat, lon, psi, box, zeilen, apt, modelle, flugzeuge=
             k.punkt(i * FELD_M, j * FELD_M, pfad)
 
     for (o, d), orte in sorted(offen.items(), key=lambda e: min(abs(a - lat) + abs(b - lon) for a, b, _ in e[1])):
-        if time.time() - start > ZEIT_MAX_S:
+        if time.thread_time() - start > ZEIT_MAX_S:
             k.zahl["zeit"] = 1
             break
         pfad = os.path.join(o, d) if d not in lib else lib[d]
@@ -747,5 +747,5 @@ def karte_bauen(xp, rahmen, lat, lon, psi, box, zeilen, apt, modelle, flugzeuge=
             for q in eigene[::2] if box[1] - box[0] > 45 else eigene[:1]:       # Großraum: Tür 1 oder 2
                 k.dock |= _breit([turm, q])
             k.zahl["eigene"] += 1
-    k.zahl["sekunden"] = round(time.time() - start, 1)
+    k.zahl["sekunden"] = round(time.time() - uhr, 1)
     return k.fertig()
