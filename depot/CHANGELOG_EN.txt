@@ -1,6 +1,16 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.3.2 – 27 December 2026
+  - Installer, all profiles: if an optional plugin was missing (for example xPilot, Better Pushback, X-Camera or
+    AviTab), X-KeyPad could show the window “Error(s) in the Stream Deck configuration files” with “Unable to find
+    command: sim/none/none”, and the Stream Deck did not work. The installer now removes the affected commands
+    completely.
+  - Installer, FlyWithLua: the same now applies if FlyWithLua is missing or a P_ script is not selected or switched
+    off. The keys that need it then have no function, all others work.
+  - Run the installer once after the update: it replaces the affected configurations. If you remove or add an
+    optional plugin later, run the installer again.
+
 Version 5.3.1 – 26 December 2026
   - SimLoad Manager 6.3.2: ground power is connected again. Since 6.3.2 SimLoad switches it only through the
     profile; the entry is now in the profiles for ToLiss A319, A320, A321, A330-900 and A340-600, Zibo 737-800,
