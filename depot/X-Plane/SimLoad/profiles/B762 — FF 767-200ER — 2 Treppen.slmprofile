@@ -31,6 +31,12 @@
    "at": {
     "x": -2.3195280408432,
     "z": 5.7668157418344
+   },
+   "door": {
+    "open_cmd": "P_B767/SLM/L1_auf",
+    "close_cmd": "P_B767/SLM/L1_zu",
+    "state_dref": "P_B767/SLM/L1_stellung",
+    "state_open_min": 0.98
    }
   },
   {
@@ -59,6 +65,12 @@
    "override": {
     "x": 1.9,
     "z": 8.97
+   },
+   "door": {
+    "open_cmd": "P_B767/SLM/Fracht_vorn_auf",
+    "close_cmd": "P_B767/SLM/Fracht_vorn_zu",
+    "state_dref": "P_B767/SLM/Fracht_vorn_stellung",
+    "state_open_min": 0.98
    }
   },
   {
@@ -75,6 +87,12 @@
    "override": {
     "x": 1.7,
     "z": 33.704
+   },
+   "door": {
+    "open_cmd": "P_B767/SLM/Fracht_hinten_auf",
+    "close_cmd": "P_B767/SLM/Fracht_hinten_zu",
+    "state_dref": "P_B767/SLM/Fracht_hinten_stellung",
+    "state_open_min": 0.98
    }
   },
   {
@@ -120,7 +138,13 @@
    "label": "Door R1",
    "tag": "R1",
    "x": 2.32,
-   "z": 5.767
+   "z": 5.767,
+   "door": {
+    "open_cmd": "P_B767/SLM/R1_auf",
+    "close_cmd": "P_B767/SLM/R1_zu",
+    "state_dref": "P_B767/SLM/R1_stellung",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "P2",
@@ -129,7 +153,13 @@
    "label": "Door R2",
    "tag": "R2",
    "x": 1.8,
-   "z": 36.3
+   "z": 36.3,
+   "door": {
+    "open_cmd": "P_B767/SLM/R4_auf",
+    "close_cmd": "P_B767/SLM/R4_zu",
+    "state_dref": "P_B767/SLM/R4_stellung",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "L4",
@@ -138,7 +168,13 @@
    "label": "Door L4",
    "tag": "L4",
    "x": -2.32,
-   "z": 35.96
+   "z": 35.96,
+   "door": {
+    "open_cmd": "P_B767/SLM/L4_auf",
+    "close_cmd": "P_B767/SLM/L4_zu",
+    "state_dref": "P_B767/SLM/L4_stellung",
+    "state_open_min": 0.98
+   }
   }
  ],
  "configs": {

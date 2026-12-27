@@ -28,6 +28,12 @@
    "at": {
     "x": -2.3195280408432,
     "z": 5.7668157418344
+   },
+   "door": {
+    "open_cmd": "P_B767F/SLM/L1_auf",
+    "close_cmd": "P_B767F/SLM/L1_zu",
+    "state_dref": "P_B767F/SLM/L1_stellung",
+    "state_open_min": 0.98
    }
   },
   {
@@ -58,7 +64,13 @@
    "label": "Main deck cargo door",
    "tag": "MDC",
    "x": -2.46,
-   "z": 12.14
+   "z": 12.14,
+   "door": {
+    "open_cmd": "P_B767F/SLM/Haupttor_auf",
+    "close_cmd": "P_B767F/SLM/Haupttor_zu",
+    "state_dref": "P_B767F/SLM/Haupttor_stellung",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "CFWD",
@@ -67,7 +79,13 @@
    "label": "Fwd hold",
    "tag": "CFWD",
    "x": 2.4,
-   "z": 8.97
+   "z": 8.97,
+   "door": {
+    "open_cmd": "P_B767F/SLM/Fracht_vorn_auf",
+    "close_cmd": "P_B767F/SLM/Fracht_vorn_zu",
+    "state_dref": "P_B767F/SLM/Fracht_vorn_stellung",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "CAFT",
@@ -76,7 +94,13 @@
    "label": "Center hold",
    "tag": "CAFT",
    "x": 2.41,
-   "z": 33.95
+   "z": 33.95,
+   "door": {
+    "open_cmd": "P_B767F/SLM/Fracht_hinten_auf",
+    "close_cmd": "P_B767F/SLM/Fracht_hinten_zu",
+    "state_dref": "P_B767F/SLM/Fracht_hinten_stellung",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "CBLK",
@@ -85,7 +109,13 @@
    "label": "Bulk hold",
    "tag": "CBLK",
    "x": -2.23,
-   "z": 37.25
+   "z": 37.25,
+   "door": {
+    "open_cmd": "P_B767F/SLM/Bulk_auf",
+    "close_cmd": "P_B767F/SLM/Bulk_zu",
+    "state_dref": "P_B767F/SLM/Bulk_stellung",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "FUEL2",

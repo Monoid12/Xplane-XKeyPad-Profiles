@@ -99,17 +99,13 @@ def rechnen(a, szenerie=None, modelle=None):
         roh = f.read()
     profil = json.loads(roh.decode("utf-8"))
     platz = (szenerie or W.Szenerie(a["xp"], a["index"]).laden()).platz(a["lat"], a["lon"])
-    if not platz:
-        return nein("kein Flughafen in der Nähe")
-    icao, apt, lage = platz
+    icao, apt, lage = platz or ("Gelände", "", 0)        # ohne Flughafen: nur um die Hindernisse herum
     schluessel = _schluessel(a, icao, apt, roh)
     g = _suchen(a["gemerkt"], icao, schluessel, a)
     if g:
         return {"ok": True, "text": g["text"] + "; gemerkt, nicht neu gerechnet", "profil": g["profil"], "hinweise": hinweise}
-    zeilen = W.platz_lesen(apt, lage)
-    netz = W.Netz(zeilen)
-    if netz.leer():
-        return nein(f"{icao}: keine Servicestraßen in der apt.dat")
+    zeilen = W.platz_lesen(apt, lage) if apt else []
+    netz = W.Netz(zeilen)                               # ohne Servicestraßen gehen die Wege über das freie Vorfeld
     nase_ft = ((profil.get("aircraft") or {}).get("nose_offset_ft") or {}).get("z", 0.0)
     umriss = W.umriss_aus_acf(a["acf"], nase_ft)
     box = (W.rechteck_aus_umriss(umriss) if umriss else None) or W.rechteck_aus_profil(profil)
@@ -122,7 +118,8 @@ def rechnen(a, szenerie=None, modelle=None):
         karte = None
         hinweise.append(f"Hindernisse nicht gelesen ({e})")
     neu, bericht = W.profil_umbauen(profil, netz, rahmen, box, umriss, karte)
-    text = f"{icao} ({os.path.basename(os.path.dirname(os.path.dirname(apt)))}) – " + "; ".join(W.bericht_text(bericht, k) for k in sorted(bericht))
+    ort = os.path.basename(os.path.dirname(os.path.dirname(apt))) if apt else "kein Flughafen in der Nähe"
+    text = f"{icao} ({ort}{', keine Servicestraßen' if apt and netz.leer() else ''}) – " + "; ".join(W.bericht_text(bericht, k) for k in sorted(bericht))
     if karte:
         z = karte.zahl
         text += (f"; umfahren: {z['objekte']} Objekte, {z['fassaden']} Fassaden, {z['flugzeuge']} Flugzeuge, "

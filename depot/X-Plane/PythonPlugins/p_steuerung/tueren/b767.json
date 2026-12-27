@@ -1,0 +1,131 @@
+{
+ "name": "FF 767-200ER, -300ER und -400ER",
+ "icao": [
+  "B762",
+  "B763",
+  "B764"
+ ],
+ "acf_datei": [
+  "767-200ER_xp12.acf",
+  "767-200ER_xp11.acf",
+  "767-300ER_xp12.acf",
+  "767-300ER_xp11.acf",
+  "767-400ER_xp12.acf",
+  "767-400ER_xp11.acf"
+ ],
+ "praefix": "P_B767/SLM/",
+ "titel": "767",
+ "tueren": {
+  "L1": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    0
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/L1_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 0
+   },
+   "vorab_bei_fracht": false
+  },
+  "R1": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    1
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/R1_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 1
+   },
+   "vorab_bei_fracht": false
+  },
+  "Fracht_vorn": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    2
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/Fracht_vorn_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 2
+   },
+   "vorab_bei_fracht": false
+  },
+  "Fracht_hinten": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    3
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/Fracht_hinten_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 3
+   },
+   "vorab_bei_fracht": false
+  },
+  "L4": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    4
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/L4_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 4
+   },
+   "vorab_bei_fracht": false
+  },
+  "R4": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    5
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/R4_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 5
+   },
+   "vorab_bei_fracht": false
+  },
+  "Bulk": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    6
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B767/SLM/Bulk_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 6
+   },
+   "vorab_bei_fracht": false
+  }
+ },
+ "catering_tuer": {
+  "tuer": "R4",
+  "vor_ankunft": 12,
+  "nach_catering": 2
+ },
+ "hinweis": "Türen sind X-Plane-Slider (Index = Slidernummer − 1), Zuordnung wie b757_belegung.py / b767_belegung.py."
+}

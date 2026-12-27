@@ -1,0 +1,75 @@
+{
+ "name": "FF 757-RF",
+ "icao": [
+  "B752"
+ ],
+ "acf_datei": [
+  "757-RF_xp12.acf",
+  "757-RF_xp11.acf"
+ ],
+ "praefix": "P_B757F/SLM/",
+ "titel": "757-RF",
+ "tueren": {
+  "L1": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    0
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B757F/SLM/L1_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 0
+   },
+   "vorab_bei_fracht": false
+  },
+  "Haupttor": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    2
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B757F/SLM/Haupttor_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 2
+   },
+   "vorab_bei_fracht": true
+  },
+  "Fracht_hinten": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    6
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B757F/SLM/Fracht_hinten_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 6
+   },
+   "vorab_bei_fracht": true
+  },
+  "Fracht_vorn": {
+   "art": "setzen",
+   "dataref": "sim/cockpit2/switches/custom_slider_on",
+   "index": [
+    7
+   ],
+   "auf": 1,
+   "zu": 0,
+   "stellung_ausgeben": {
+    "name": "P_B757F/SLM/Fracht_vorn_stellung",
+    "quelle": "sim/flightmodel2/misc/custom_slider_ratio",
+    "index": 7
+   },
+   "vorab_bei_fracht": true
+  }
+ },
+ "hinweis": "Türen sind X-Plane-Slider (Index = Slidernummer − 1), Zuordnung wie b757_belegung.py / b767_belegung.py."
+}

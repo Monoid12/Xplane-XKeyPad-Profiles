@@ -122,6 +122,7 @@ K = "P_SLM"
 SLM_EINST = os.path.join(kern.PREF, "simload_settings.txt")
 ALT_MERKEN = os.path.join(kern.PREF, "P_SLM_Steuerung.txt")
 ZWEI = " — 2 Treppen"
+ZWILLING = " — Zweitprofil"                                # gleiche Kopie für Flugzeuge mit nur einem Profil (Wege._zwillinge)
 FRACHT = " — Fracht"
 FRACHT_SCHALTER = ("thranda/Cargo",)          # Int, 1 = Frachtausführung geladen; der erste vorhandene zählt
 PAX_KG = 80
@@ -994,7 +995,46 @@ class Wege:
         self.modelle = H.Modelle(WEGE_MODELLE)
         self.anzeigen()
         self._sicherungen_zurueck()
+        self._zwillinge()
         threading.Thread(target=self._index_laden, name="P_SLM_Wege", daemon=True).start()
+
+    def _zwillinge(self):
+        """SimLoad liest ein Profil nur beim Wechsel neu von der Platte. Hat ein Flugzeug nur ein Profil, bekommt es deshalb
+        eine gleiche Kopie („… — Zweitprofil“). Läuft beim Start vor SimLoad; veraltete Kopien werden erneuert, Kopien ohne
+        Original und Kopien neben mehreren echten Profilen entfernt."""
+        try:
+            ordner, gruppen, kopien = os.path.dirname(self._profilpfad("x")), {}, set()
+            for n in sorted(os.listdir(ordner)):
+                if not n.endswith(".slmprofile") or n.startswith("."):
+                    continue
+                if n.endswith(ZWILLING + ".slmprofile"):
+                    kopien.add(n)
+                    continue
+                try:
+                    with open(os.path.join(ordner, n), "rb") as f:
+                        roh = f.read()
+                    a = json.loads(roh.decode("utf-8")).get("aircraft") or {}
+                except (OSError, ValueError, AttributeError):
+                    continue
+                gruppen.setdefault((a.get("acf_file"), a.get("icao"), a.get("author")), []).append((n, roh))
+            soll = {g[0][0][:-len(".slmprofile")] + ZWILLING + ".slmprofile": g[0][1] for g in gruppen.values() if len(g) == 1}
+            for n in kopien - set(soll):
+                os.remove(os.path.join(ordner, n))
+            neu = 0
+            for n, roh in soll.items():
+                pfad = os.path.join(ordner, n)
+                if n in kopien:
+                    with open(pfad, "rb") as f:
+                        if f.read() == roh:
+                            continue
+                with open(pfad + ".neu", "wb") as f:
+                    f.write(roh)
+                os.replace(pfad + ".neu", pfad)
+                neu += 1
+            if neu:
+                kern.meldung(f"Wege: {neu} Zweitprofile angelegt oder erneuert", K)
+        except OSError as e:                                    # ohne Kopie bleibt es beim festen Weg
+            kern.meldung(f"Wege: Zweitprofile nicht angelegt ({e})", K)
 
     # ---------------------------------------------------------------- an/aus
 
@@ -1222,9 +1262,16 @@ class Wege:
         self.zuletzt = (datei, lat, lon, psi)
         _icao, acf_datei, acf_pfad = kern.flugzeug()
         nase = self._nase(acf_datei)
+        if nase is None:                                    # nicht im Log: aus der .acf und dem Profil
+            try:
+                with open(self._profilpfad(datei), encoding="utf-8") as f:
+                    ft = ((json.load(f).get("aircraft") or {}).get("nose_offset_ft") or {}).get("z", 0.0)
+                nase = W.nase_aus_acf(acf_pfad, ft)
+            except (OSError, ValueError, AttributeError):
+                nase = None
         if nase is None:
             self.d_stand.wert = 4
-            return kern.meldung(f"Wege: SimLoad-Nasenangabe für {acf_datei} nicht im Log – Profil bleibt", K)
+            return kern.meldung(f"Wege: Nasenlage von {acf_datei} unbekannt – Profil bleibt", K)
         if not [p for p in v.get("profiles") or [] if p.get("file") != datei]:
             self.d_stand.wert = 4
             return kern.meldung("Wege: kein zweites Profil zum Neueinlesen – Profil bleibt wie installiert", K)

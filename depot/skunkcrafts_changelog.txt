@@ -1,3 +1,13 @@
+5.3.4
+- FlightFactor 757 and 767 – Stream Deck +: the displays above the dials now look like the cockpit: IAS/MACH, HDG, VERT SPD and ALT as counters on a brown panel, VERT SPD stays dark outside V/S. MODE and RANGE show a rotary selector with a pointer. On MODE, VOR and APP were swapped; this is corrected.
+- FlightFactor 757 and 767 – lights: four new Plus pages LICHT 1–4 with 16 brightness dials for panels, floodlights, annunciators and displays.
+- FlightFactor 757 and 767 – COM: one display per radio as in the other profiles; press to swap the frequencies.
+- FlightFactor 757 and 767 – ALT dial: with 1000 ft steps the altitude now jumps straight to the next full thousand instead of running through in hundreds. Tap the display to switch.
+- FlightFactor 757 and 767 – both aircraft files: Stream Deck, camera views, automatic profile switching and SimLoad now also work with the _xp11.acf files, previously only with _xp12.acf.
+- SimLoad profiles FlightFactor 757 and 767: on the 757, catering now comes to the rear right door. New profiles with two stairs for 757-200, 757-300 and C-32; belts measured at the doors.
+- Doors: the FlightFactor 757 and 767 open and close their doors and cargo doors for the turnaround with SimLoad.
+- Routes over the airport roads: ROUTES now also works for aircraft with only one SimLoad profile and at airports without service roads.
+
 5.3.3
 - Zibo 737-800 and LevelUp 737 – Stream Deck +: the displays above the dials now look like the cockpit. IAS/MACH, HEADING, ALTITUDE, VERT SPEED and COURSE appear as MCP windows with white digits; IAS/MACH stays dark in VNAV and VERT SPEED outside V/S, as in the aircraft. BARO and MINS are green as on the PFD, with “STD” and the preselected value below it in STD. MODE and RANGE show a rotary selector with a pointer, the lights a knob with a scale, COM and NAV yellow frequency windows. Operation is unchanged.
 - Zibo 737-800 and LevelUp 737 – wipers: WIPER L and R show the four positions PARK, INT, LOW and HIGH instead of only OFF and ON.

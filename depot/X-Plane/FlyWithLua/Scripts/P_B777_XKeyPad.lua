@@ -19,7 +19,8 @@
 --   P_B6/alt_hoch, P_B6/alt_runter   eine Raste: 100 ft, im 1000er-Modus bis zum nächsten vollen Tausender
 --   P_B6/alt_schritt                 schaltet zwischen 100 und 1000 ft um (Tippen aufs Regler-Display)
 -- Eigener Dataref (Float): P_B6/alt/schritt   0 = 100 ft, 1 = 1000 ft
--- Die nötigen altUP/altDN werden gesammelt und einzeln je Frame gesendet (ein Kommando je Frame wertet das MCP sicher aus).
+-- Die nötigen altUP/altDN gehen als Paket in einem Frame hinaus, damit die Anzeige springt statt durchzulaufen. Kommt nicht
+-- das ganze Paket am MCP an, sendet das Skript den Rest einzeln je Frame.
 
 -- 777 zusätzlich: MINS-Regler (Kapitän) am Stream Deck Plus mit Höhenanzeige und schnellem Drehen.
 -- Die 777 gibt die eingestellte Höhe nicht aus. Der Knopfzähler 1-sim/ckpt/cptHsiMinsRotary/anim ändert sich um 1 je ft und
@@ -42,10 +43,10 @@
 local P_ACF = string.lower(AIRCRAFT_FILENAME)
 local P_ACF_777 = { ["777-200er_xp12.acf"] = true, ["777-200lr_xp12.acf"] = true,
                     ["777-300er_xp12.acf"] = true, ["777-f_xp12.acf"] = true }
-local P_ACF_76 = { ["767-200er_xp12.acf"] = true, ["767-300er_xp12.acf"] = true, ["767-f_xp12.acf"] = true,
-                   ["767-sf_xp12.acf"] = true, ["767-400er_xp12.acf"] = true,
-                   ["757-200_xp12.acf"] = true, ["757-300_xp12.acf"] = true, ["757-c32_xp12.acf"] = true,
-                   ["757-rf_xp12.acf"] = true }
+local P_ACF_76 = {}
+for _, n in ipairs({ "767-200er", "767-300er", "767-f", "767-sf", "767-400er", "757-200", "757-300", "757-c32", "757-rf" }) do
+    P_ACF_76[n .. "_xp12.acf"], P_ACF_76[n .. "_xp11.acf"] = true, true
+end
 
 local KOMMANDOS, DATAREF, FF76 = nil, nil, false
 if P_ACF_777[P_ACF] or string.find(AIRCRAFT_PATH, "FlightFactor777", 1, true) then
@@ -66,28 +67,27 @@ if FF76 then
     define_shared_DataRef("P_B6/alt/schritt", "Float")
     local schritt = dataref_table("P_B6/alt/schritt")
     local alt_wert = nil                                  -- 1-sim/AP/altSetting, erst nach dem Anlegen durch FF da
-    local offen = 0                                       -- noch zu sendende Rasten: + altUP, − altDN
+    local ziel = nil                                      -- gewünschte Höhe in ft; nil = nichts zu tun
+    local erwartet = nil                                  -- Höhe, die nach dem letzten Paket anliegen muss
+    local gewartet = 0                                    -- Frames seit dem letzten Paket
+    local einzeln = false                                 -- true, sobald ein Paket nicht vollständig ankam
+    local WARTEN = 5                                      -- Frames, bis ein Paket spätestens in der Anzeige steht
+    local OBEN = 50000                                    -- höchste Höhe, die das Skript anfordert
 
     function p_b6_alt_drehen(richtung)
-        if schritt[0] < 0.5 then
-            offen = offen + richtung
-            return
-        end
-        if alt_wert == nil and XPLMFindDataRef("1-sim/AP/altSetting") ~= nil then
+        if alt_wert == nil then
+            if XPLMFindDataRef("1-sim/AP/altSetting") == nil then return end
             alt_wert = dataref_table("1-sim/AP/altSetting")
         end
-        if alt_wert == nil then
-            offen = offen + 10 * richtung
-            return
-        end
-        local ziel = alt_wert[0] + 100 * offen            -- Wert nach den schon gesammelten Rasten
-        local neu
-        if richtung > 0 then
-            neu = (math.floor(ziel / 1000 + 0.001) + 1) * 1000
+        local von = ziel or alt_wert[0]                   -- schnelle Rasten bauen auf dem noch offenen Ziel auf
+        if schritt[0] < 0.5 then
+            von = von + 100 * richtung
+        elseif richtung > 0 then
+            von = (math.floor(von / 1000 + 0.001) + 1) * 1000
         else
-            neu = (math.ceil(ziel / 1000 - 0.001) - 1) * 1000
+            von = (math.ceil(von / 1000 - 0.001) - 1) * 1000
         end
-        offen = offen + math.floor((neu - ziel) / 100 + 0.5)
+        ziel = math.max(0, math.min(OBEN, von))
     end
 
     function p_b6_alt_schritt()
@@ -99,13 +99,23 @@ if FF76 then
     end
 
     function p_b6_alt_senden()
-        if offen > 0 then
-            command_once("1-sim/comm/AP/altUP")
-            offen = offen - 1
-        elseif offen < 0 then
-            command_once("1-sim/comm/AP/altDN")
-            offen = offen + 1
+        if ziel == nil then return end
+        local ist = alt_wert[0]
+        if erwartet ~= nil and math.abs(ist - erwartet) > 50 then
+            gewartet = gewartet + 1
+            if gewartet < WARTEN then return end
+            if einzeln then ziel, erwartet = nil, nil return end   -- MCP nimmt nichts mehr an (Anschlag, kein Strom)
+            einzeln = true
         end
+        erwartet, gewartet = nil, 0
+        local rasten = math.floor((ziel - ist) / 100 + 0.5)
+        if rasten == 0 then ziel = nil return end
+        local richtung = rasten > 0 and 1 or -1
+        local anzahl = einzeln and 1 or math.abs(rasten)
+        for _ = 1, anzahl do
+            command_once(richtung > 0 and "1-sim/comm/AP/altUP" or "1-sim/comm/AP/altDN")
+        end
+        erwartet = ist + 100 * richtung * anzahl
     end
 
     create_command("P_B6/alt_hoch", "FF 757/767: MCP ALT eine Raste hoch (100/1000 ft)", "p_b6_alt_drehen(1)", "", "")

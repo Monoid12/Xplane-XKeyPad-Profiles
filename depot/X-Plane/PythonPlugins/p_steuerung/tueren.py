@@ -9,7 +9,8 @@ Flugzeug passt.
 Aufbau einer Tabelle:
   name, titel, praefix              Anzeige und Befehlsanfang (z. B. "P_B738/SLM/")
   icao                              Liste der ICAO-Kennungen
-  dataref_vorhanden | acf_datei | pfad_enthaelt   zusätzliche Bedingungen (alle angegebenen müssen passen)
+  dataref_vorhanden | acf_datei | pfad_enthaelt   zusätzliche Bedingungen (alle angegebenen müssen passen;
+                                    acf_datei: ein Dateiname oder eine Liste)
   tueren: {Name: {art, …}}
     art "umschalten": befehl (Umschalt-Befehl), stellung (Dataref 0 zu … 1 offen), index (bei Arrays)
         modus "rand":  nur umschalten, wenn die Tür in der Gegen-Endlage ruht (≤ 0,02 bzw. ≥ 0,98)
@@ -91,7 +92,8 @@ class Tueren:
     def _passt(self, t, icao, datei, pfad):
         if icao not in t["icao"]:
             return False
-        if "acf_datei" in t and datei != t["acf_datei"]:
+        a = t.get("acf_datei")
+        if a and datei not in (a if isinstance(a, list) else [a]):
             return False
         if "pfad_enthaelt" in t and t["pfad_enthaelt"] not in pfad:
             return False

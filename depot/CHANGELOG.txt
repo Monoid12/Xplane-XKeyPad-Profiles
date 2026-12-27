@@ -1,6 +1,26 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.3.4 – 27.12.2026
+  - FlightFactor 757 und 767 – Stream Deck +: Die Anzeigen über den Reglern sehen jetzt aus wie im Cockpit:
+    IAS/MACH, HDG, VERT SPD und ALT als Zählwerke auf braunem Panel, VERT SPD bleibt außerhalb von V/S dunkel.
+    MODE und RANGE zeigen einen Drehwahlschalter mit Zeiger. Bei MODE waren VOR und APP vertauscht, das ist
+    korrigiert.
+  - FlightFactor 757 und 767 – Licht: Vier neue Plus-Seiten LICHT 1–4 mit 16 Helligkeitsreglern für Panels,
+    Flutlicht, Anzeigen und Displays.
+  - FlightFactor 757 und 767 – COM: Eine Anzeige je Funkgerät wie bei den anderen Profilen; Drücken tauscht die
+    Frequenzen.
+  - FlightFactor 757 und 767 – ALT-Regler: Mit 1000-ft-Schritten springt die Höhe direkt auf den nächsten vollen
+    Tausender, statt in 100ern durchzulaufen. Umschalten durch Tippen auf die Anzeige.
+  - FlightFactor 757 und 767 – beide Flugzeugdateien: Stream Deck, Kamerasichten, automatischer Profilwechsel und
+    SimLoad arbeiten jetzt auch mit den Dateien _xp11.acf, bisher nur mit _xp12.acf.
+  - SimLoad-Profile FlightFactor 757 und 767: Bei der 757 kommt das Catering an die hintere rechte Tür. Neue
+    Profile mit zwei Treppen für 757-200, 757-300 und C-32; Gepäckbänder an den Türen ausgemessen.
+  - Türen: Die FlightFactor 757 und 767 öffnen und schließen ihre Türen und Frachttore zur Abfertigung mit
+    SimLoad.
+  - Fahrwege über die Straßen: ROUTES funktioniert jetzt auch bei Flugzeugen mit nur einem SimLoad-Profil und an
+    Plätzen ohne Fahrstraßen.
+
 Version 5.3.3 – 27.12.2026
   - Zibo 737-800 und LevelUp 737 – Stream Deck +: Die Anzeigen über den Reglern sehen jetzt aus wie im Cockpit.
     IAS/MACH, HEADING, ALTITUDE, VERT SPEED und COURSE erscheinen als MCP-Fenster mit weißen Ziffern; IAS/MACH
