@@ -12,7 +12,8 @@ Paketdateien (|-getrennt, # = Kommentar):
   X-Plane/Aircraft/…                       X-KeyPad-Konfigurationen, X-Camera-Sichten, Ziffernbilder (LUA)
   X-Plane/plugins.txt                      Kürzel | Ordner in Resources/plugins | Präfixe | Anzeigename
   X-Plane/plugin_tasten.txt                Profil | Plugin-Kürzel | Tastennamen (TAB-getrennt)
-  X-Plane/FlyWithLua/lua.txt, Scripts/     Lua-Skripte: Datei | Text DE | Text EN | Profile, die es brauchen
+  X-Plane/FlyWithLua/lua.txt, Scripts/     Lua-Skripte: Datei | Text DE | Text EN | Profile, die es brauchen |
+                                           Präfixe der Kommandos und Datarefs, die das Skript anlegt
   X-Plane/PythonPlugins/                   XPPython3-Plugin P_Steuerung (PI_P_Steuerung.py, p_steuerung/)
   X-Plane/SimLoad/profiles/*.slmprofile    SimLoad-Profile
   X-Plane/Plugins/<Ordner>/                mitgelieferte X-Plane-Plugins (Browser-Fenster, nur macOS)
@@ -65,9 +66,11 @@ class Paket:
                 self.plugin_tasten[(z[0], z[1])] = set(z[2].split("\t"))
         # Lua: [(Datei, Text DE, Text EN, {Profile})]
         self.lua = []
+        self.lua_praefixe = {}              # Skript → Präfixe seiner Kommandos und Datarefs
         for z in _zeilen(p("X-Plane", "FlyWithLua", "lua.txt")):
             profile = {k.strip() for k in (z[3] if len(z) > 3 else "").split(",") if k.strip()}
             self.lua.append((z[0], z[1] if len(z) > 1 else "", z[2] if len(z) > 2 else "", profile))
+            self.lua_praefixe[z[0]] = tuple(x for x in (z[4] if len(z) > 4 else "").split(",") if x)
             for k in profile:
                 if k in self.nach_kurz:
                     self.nach_kurz[k].lua.add(z[0])
@@ -85,7 +88,7 @@ class Paket:
         return os.path.join(self.ordner, *teile)
 
     def alle_praefixe(self):
-        return tuple(x for pl in self.plugins for x in pl[2])
+        return tuple(x for pl in self.plugins for x in pl[2]) + tuple(x for v in self.lua_praefixe.values() for x in v)
 
     def alle_plugin_tasten(self, kurz):
         aus = set()

@@ -7,7 +7,7 @@ diesen Funktionen). Nur unveränderte Dateien werden ersetzt oder entfernt; alle
 Damit Unterschiede, die die Installer selbst erzeugen, nicht als Nutzer-Änderung zählen, wird vor dem Vergleich
 vereinheitlicht:
   X-KeyPad-Konfiguration (.json)  JSON neu geschrieben (sortiert, ohne Leerraum), Bezüge aller optionalen Plugins
-                                  wie beim Abwählen ersetzt (neutralisieren), damit jede Plugin-Wahl gleich aussieht.
+                                  und Lua-Skripte entfernt (neutralisieren), damit jede Wahl gleich aussieht.
   andere .json                    JSON neu geschrieben (sortiert, ohne Leerraum).
   sonstige Dateien                Bytes; bei Text (.lua, .py, .csv, .txt, .slmprofile) Zeilenenden vereinheitlicht.
   Stream-Deck-Profil              je Seite und Platz: Aktions-Kennung, Einstellungen (ohne Geräte- und
@@ -20,7 +20,7 @@ import json
 import os
 import re
 
-LEER_KOMMANDO = "sim/none/none"
+ALT_LEER = "sim/none/none"
 TEXT_ENDUNGEN = (".lua", ".py", ".csv", ".txt", ".slmprofile", ".js", ".md")
 ZURUECK = "com.elgato.streamdeck.profile.backtoparent"
 ORDNER = "com.elgato.streamdeck.profile.openchild"
@@ -33,14 +33,41 @@ def _h(daten):
 
 
 def neutralisieren(text, praefixe):
-    """Bezüge eines abgewählten Plugins in einer X-KeyPad-Konfiguration unschädlich machen: Datarefs des Plugins
-    leer, Kommandos des Plugins → sim/none/none (Groß-/Kleinschreibung egal, führender Schrägstrich mit). Reiner
-    Textersatz: der Rest der Datei bleibt Byte für Byte gleich."""
+    """Bezüge fehlender oder abgewählter Plugins und Lua-Skripte aus einer X-KeyPad-Konfiguration entfernen
+    (Groß-/Kleinschreibung egal, führender Schrägstrich mit). X-KeyPad verwirft die ganze Konfiguration, sobald es ein
+    Kommando nicht findet; deshalb steht hier nie ein Ersatzkommando, sondern die Leerform, die X-KeyPad selbst schreibt:
+      Kommandoliste einer Taste   Eintrag weg, Rest neu gezählt; leere Liste: „Commands“ entfällt
+      Drehregler und übrige       Name leer
+      Dataref                     Name leer
+    „sim/none/none“ (Ersatz der Installer bis 5.3.1, nicht auf jedem System vorhanden) wird mit entfernt."""
     if not praefixe:
         return text
-    alt = "|".join(re.escape(p) for p in praefixe)
-    text = re.sub(r'("Dataref Name"\s*:\s*)"/?(?:%s)[^"]*"' % alt, r'\1""', text, flags=re.I)
-    return re.sub(r'("Name"\s*:\s*)"/?(?:%s)[^"]*"' % alt, r'\1"%s"' % LEER_KOMMANDO, text, flags=re.I)
+    weg = re.compile("/?(?:%s)" % "|".join(re.escape(p) for p in praefixe), re.I)
+
+    def trifft(n):
+        return isinstance(n, str) and (n == ALT_LEER or weg.match(n) is not None)
+
+    def gehe(o):
+        if isinstance(o, dict):
+            liste = o.get("Commands")
+            if isinstance(liste, dict) and any(isinstance(e, dict) and trifft(e.get("Name")) for e in liste.values()):
+                rest = [e for e in liste.values() if not (isinstance(e, dict) and trifft(e.get("Name")))]
+                if rest:
+                    o["Commands"] = {str(i): e for i, e in enumerate(rest)}
+                else:
+                    del o["Commands"]
+            for k in ("Dataref Name", "Name"):
+                if trifft(o.get(k)):
+                    o[k] = ""
+            for v in o.values():
+                gehe(v)
+        elif isinstance(o, list):
+            for v in o:
+                gehe(v)
+
+    d = json.loads(text)
+    gehe(d)
+    return json.dumps(d, indent=4) + "\n"
 
 
 def _json_kanon(text):

@@ -208,6 +208,16 @@ class Sitzung:
             aus.add("fwx")
         return aus
 
+    def _lua_aus(self, wahl):
+        """Präfixe der Lua-Skripte, die nicht laufen werden: FlyWithLua fehlt, abgewählt oder in P_Settings abgeschaltet."""
+        aus = ()
+        for datei, praef in self.paket.lua_praefixe.items():
+            abgeschaltet = os.path.exists(self.plugins_ordner("FlyWithLua", "P_Skripte_aus", datei)) and \
+                not os.path.exists(self.plugins_ordner("FlyWithLua", "Scripts", datei))
+            if not self.stand["flywithlua"] or datei not in wahl["lua"] or abgeschaltet:
+                aus += praef
+        return aus
+
     def _fall_datei(self, ziel, h_neu, schluessel, bereich):
         """Fall eines Ziels, das geschrieben werden soll."""
         if not os.path.exists(ziel):
@@ -275,7 +285,7 @@ class Sitzung:
         pk = self.paket
         plan = []
         aus = self._plugin_aus(wahl)
-        praefixe_aus = tuple(p for k, _o, praef, _n in pk.plugins if k in aus for p in praef)
+        praefixe_aus = tuple(p for k, _o, praef, _n in pk.plugins if k in aus for p in praef) + self._lua_aus(wahl)
         ziele = set()
 
         # 1. X-KeyPad-Konfigurationen, Kamera-Sichten, Ziffernbilder
