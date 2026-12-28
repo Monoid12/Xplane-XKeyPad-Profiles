@@ -21,7 +21,7 @@ import json
 import os
 import shutil
 
-from . import orte, werte, streamdeck as sd
+from . import orte, versionen, werte, streamdeck as sd
 from .paket import Paket
 from .register import Register, Sicherung, original_pfad, entfernen, inhalt
 from .texte import T
@@ -101,6 +101,7 @@ class Sitzung:
     def erkennen(self):
         """Stand des Systems für Fenster und Vorschlag."""
         e = {"xp": self.xp, "sd_ordner": os.path.isdir(orte.SD_PROFILE), "geraete": sd.geraete(orte.SD_PROFILE),
+             "geraete_andere": sd.andere_geraete(orte.SD_PROFILE),
              "version": self.reg.daten.get("version") or "", "aus_v4": self.reg.aus_v4}
         e["plugins"] = {k: os.path.isdir(self.plugins_ordner(ordner)) for k, ordner, _p, _n in self.paket.plugins}
         # mitgelieferte Plugins (nur macOS): wählbar, auch wenn sie noch nicht installiert sind
@@ -115,6 +116,7 @@ class Sitzung:
         vorhanden = {pid for pid, _o, _m in sd.alle_profile(orte.SD_PROFILE)}
         e["sd_installiert"] = {x.kurz for x in self.paket.profile if x.xl in vorhanden or x.plus in vorhanden}
         e["vormerken"] = self._vormerken()
+        e["voraussetzungen"] = versionen.pruefen(self.xp)
         self.stand = e
         return e
 

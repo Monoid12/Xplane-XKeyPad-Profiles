@@ -14,8 +14,10 @@ installiert hat (unsere Plugin-Kennung, andere ID), räumt der Installer in die 
 """
 import json
 import os
+import re
 import shutil
 
+from . import orte
 from . import paket as pk
 from . import werte
 
@@ -60,14 +62,31 @@ def alle_profile(sd):
     return aus
 
 
-def geraete(sd):
-    """{'xl': (Modell, Kennung), 'plus': (Modell, Kennung)} der angeschlossenen bzw. bekannten Geräte, gelesen aus
-    vorhandenen Profilen (je Modell die erste echte Kennung)."""
-    je_modell = {}
+def _produkt(kennung):
+    """USB-Produktnummer aus „@(1)[4057/143/…]“ oder None (z. B. Stream Deck Mobile)."""
+    m = re.match(r"@\(\d+\)\[4057/(\d+)/", kennung or "")
+    return int(m.group(1)) if m else None
+
+
+def _kennungen(sd):
+    """[(Modell oder "", Kennung)] aller bekannten Geräte: zuerst aus vorhandenen Profilen, dann aus der Geräteliste
+    der Stream-Deck-Software (Gerät angeschlossen, aber noch ohne Profil), zuletzt direkt aus USB."""
+    aus = []
     for _pid, _o, m in alle_profile(sd):
         g = m.get("Device") or {}
-        if g.get("Model") and g.get("UUID") and "P0PROFIL" not in g["UUID"]:
-            je_modell.setdefault(g["Model"], g["UUID"])
+        if g.get("UUID") and "P0PROFIL" not in g["UUID"]:
+            aus.append((g.get("Model") or "", g["UUID"]))
+    return aus + [("", k) for k in orte.sd_geraeteliste() + orte.usb_geraete()]
+
+
+def geraete(sd):
+    """{'xl': (Modell, Kennung), 'plus': (Modell, Kennung)} der bekannten Geräte (je Modell die erste echte Kennung).
+    Das Modell steht im Profil; fehlt es, bestimmt es die USB-Produktnummer der Kennung."""
+    je_modell = {}
+    for modell, kennung in _kennungen(sd):
+        modell = modell or pk.USB_MODELL.get(_produkt(kennung), "")
+        if modell:
+            je_modell.setdefault(modell, kennung)
     aus = {}
     for modell in pk.MODELLE_XL:
         if modell in je_modell:
@@ -75,6 +94,20 @@ def geraete(sd):
             break
     if pk.MODELL_PLUS in je_modell:
         aus["plus"] = (pk.MODELL_PLUS, je_modell[pk.MODELL_PLUS])
+    return aus
+
+
+def andere_geraete(sd):
+    """Bekannte Elgato-Geräte, für die es keine P_-Profile gibt (Modellnummer oder „USB <Nr.>“), für die Meldung im
+    Fenster."""
+    aus = []
+    for modell, kennung in _kennungen(sd):
+        nr = _produkt(kennung)
+        if nr is None or nr in pk.USB_MODELL or modell in (*pk.MODELLE_XL, pk.MODELL_PLUS):
+            continue
+        name = modell or f"USB {nr}"
+        if name not in aus:
+            aus.append(name)
     return aus
 
 

@@ -26,6 +26,8 @@ import os
 PLATZ = {"xl": "@(1)[4057/143/P0PROFILXL000]", "plus": "@(1)[4057/132/P0PROFILPLUS0]"}
 MODELLE_XL = ("20GAT9902", "20GAT9901")
 MODELL_PLUS = "20GBD9901"
+# USB-Produktnummer (Hersteller 4057 = Elgato) → Modell: XL 0x6C und 0x8F, Stream Deck + 0x84
+USB_MODELL = {108: "20GAT9901", 143: "20GAT9902", 132: MODELL_PLUS}
 PLUGIN_UUID = "local.pprofile.profilwechsel"
 
 

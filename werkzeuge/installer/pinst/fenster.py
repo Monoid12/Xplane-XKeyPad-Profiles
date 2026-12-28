@@ -10,6 +10,7 @@ import queue
 import threading
 import time
 import tkinter as tk
+import webbrowser
 from tkinter import filedialog, ttk
 
 from . import orte, helfer
@@ -168,6 +169,22 @@ class Fenster:
             ttk.Button(k, text=knopf[0], command=knopf[1], style="Karte.TButton").pack(anchor="w", pady=(8, 0))
         return k
 
+    def _voraussetzungen(self, eltern, liste):
+        """Karte mit einer Zeile je Programm: Fassung, sonst Hinweis und Knopf zur Bezugsquelle."""
+        k = ttk.Frame(eltern, style="Karte.TFrame", padding=(16, 12))
+        k.columnconfigure(1, weight=1)
+        ttk.Label(k, text=T("Benötigte Programme", "Required software"), style="KBlass.TLabel").grid(row=0, column=0, columnspan=3, sticky="w")
+        for i, (name, gut, text, ziel) in enumerate(liste, 1):
+            ttk.Label(k, text=name, style="K.TLabel").grid(row=i, column=0, sticky="nw", padx=(0, 16), pady=(4, 0))
+            ttk.Label(k, text=("✓ " if gut else "! ") + text, style="KGut.TLabel" if gut else "KWarn.TLabel", wraplength=500,
+                      justify="left").grid(row=i, column=1, sticky="w", pady=(4, 0))
+            if ziel:
+                netz = ziel.startswith("https://")
+                ttk.Button(k, text=T("Zur Webseite", "Open website") if netz else T("Ordner öffnen", "Open folder"),
+                           command=lambda z=ziel, n=netz: webbrowser.open(z) if n else orte.ordner_zeigen(z),
+                           style="Karte.TButton").grid(row=i, column=2, sticky="e", pady=(4, 0))
+        return k
+
     def _schliessen(self):
         if self.laeuft:
             return                                           # während der Arbeit nicht schließbar
@@ -214,14 +231,19 @@ class Fenster:
             raster.columnconfigure(i, weight=1, uniform="a")
         g = st["geraete"]
         sd_text = ", ".join(n for k, n in (("xl", "Stream Deck XL"), ("plus", "Stream Deck +")) if k in g)
+        if not sd_text and st["geraete_andere"]:
+            sd_fehlt = T("kein Stream Deck XL oder + erkannt, nur: ", "no Stream Deck XL or + found, only: ") + \
+                ", ".join(st["geraete_andere"])
+        elif st["sd_ordner"]:
+            sd_fehlt = T("kein Gerät erkannt (Stream-Deck-Software einmal mit angeschlossenem Gerät starten)",
+                         "no device found (start the Stream Deck software once with the device connected)")
+        else:
+            sd_fehlt = T("Stream-Deck-Software nicht gefunden", "Stream Deck software not found")
         karten = [
             (T("X-Plane-Ordner", "X-Plane folder"), st["xp"] or T("nicht gefunden – bitte wählen", "not found – please choose"),
              "K.TLabel" if st["xp"] else "KFehler.TLabel", (T("Ändern …", "Change …"), self._xp_waehlen)),
-            ("Stream Deck", sd_text or (T("kein Gerät erkannt (Stream-Deck-Software einmal mit angeschlossenem Gerät "
-                                          "starten)", "no device found (start the Stream Deck software once with the "
-                                                       "device connected)") if st["sd_ordner"] else
-                                        T("Stream-Deck-Software nicht gefunden", "Stream Deck software not found")),
-             "KGut.TLabel" if sd_text else "KWarn.TLabel", None),
+            ("Stream Deck", sd_text or sd_fehlt, "KGut.TLabel" if sd_text else "KWarn.TLabel",
+             None if sd_text else (T("Erneut suchen", "Search again"), self.seite_start)),
             ("XPPython3", T("installiert – Plugin P_Settings wird eingerichtet", "installed – P_Settings plugin will be set up")
              if st["xpython"] else T("fehlt: SimLoad-Tasten, Türen und automatischer Profilwechsel gehen nur mit "
                                      "XPPython3 (xppython3.readthedocs.io)", "missing: SimLoad keys, doors and automatic "
@@ -233,6 +255,8 @@ class Fenster:
         ]
         for i, (t, w, stil, kn) in enumerate(karten):
             self._karte(raster, t, w, stil, kn).grid(row=i // 2, column=i % 2, sticky="nsew", padx=6, pady=6)
+        if st["voraussetzungen"]:
+            self._voraussetzungen(raster, st["voraussetzungen"]).grid(row=2, column=0, columnspan=2, sticky="nsew", padx=6, pady=6)
         if st["vormerken"]:
             ttk.Label(self.inhalt, text=T("Im Plugin P_Settings vorgemerkte Änderungen werden übernommen.",
                                           "Changes queued in the P_Settings plugin will be applied."),
@@ -541,6 +565,9 @@ class Fenster:
         if art == "installieren":
             self._meld(T("Neu in X-Plane: Menü Plugins › P_Settings (Einstellungen, Profile an/aus).",
                          "New in X-Plane: menu Plugins › P_Settings (settings, profiles on/off)."))
+            for name, gut, hinweis, _ziel in self.s.stand.get("voraussetzungen", []):
+                if gut is False:
+                    self._meld(T("Achtung – ", "Attention – ") + f"{name}: {hinweis}")
         if erg.get("sicherung"):
             self._knopf(T("Sicherung zeigen", "Show backup"), lambda: orte.ordner_zeigen(erg["sicherung"]), seite="left")
         self._knopf(T("Schließen", "Close"), self.w.destroy, "Primaer.TButton")

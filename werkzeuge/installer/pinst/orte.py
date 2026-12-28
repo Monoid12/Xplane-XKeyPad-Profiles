@@ -15,6 +15,8 @@ werden nicht aufgerufen. P_TEST_XPLANE=an meldet ein laufendes X-Plane, P_TEST_S
 """
 import json
 import os
+import plistlib
+import re
 import subprocess
 import sys
 import time
@@ -60,6 +62,94 @@ def dokumente():
         except Exception:
             pass
     return os.path.join(HOME, "Documents")
+
+
+def sd_geraeteliste():
+    """Kennungen „@(1)[4057/<USB-Produkt>/<Seriennummer>]“ aller Geräte, die sich die Stream-Deck-Software gemerkt hat,
+    auch wenn es zu ihnen noch kein Profil gibt. macOS: Einstellungsdatei, Eintrag Devices; Windows: Registry
+    HKCU\\Software\\Elgato Systems GmbH\\StreamDeck\\Devices. Dort können die Schrägstriche der Kennung als Unterschlüssel
+    abgelegt sein, deshalb werden die Pfade über mehrere Ebenen zusammengesetzt."""
+    muster = re.compile(r"@\(\d+\)\[4057/\d+/[^\]/]+\]")
+    namen = []
+    if WIN:
+        try:
+            import winreg
+
+            def gehe(schluessel, pfad, tiefe):
+                for i in range(winreg.QueryInfoKey(schluessel)[0]):
+                    name = winreg.EnumKey(schluessel, i)
+                    voll = f"{pfad}/{name}" if pfad else name
+                    namen.append(voll)
+                    if tiefe:
+                        with winreg.OpenKey(schluessel, name) as unter:
+                            gehe(unter, voll, tiefe - 1)
+
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Elgato Systems GmbH\StreamDeck\Devices") as k:
+                gehe(k, "", 3)
+        except OSError:
+            pass
+    else:
+        try:
+            with open(os.path.join(HOME, "Library", "Preferences", SD_BUNDLE + ".plist"), "rb") as f:
+                namen = list(plistlib.load(f).get("Devices") or {})
+        except (OSError, ValueError, AttributeError, plistlib.InvalidFileException):
+            pass
+    aus = []
+    for n in namen:
+        for kennung in muster.findall(str(n)):
+            if kennung not in aus:
+                aus.append(kennung)
+    return aus
+
+
+def usb_geraete():
+    """Kennungen derselben Form direkt aus USB (Hersteller 4057 = 0x0FD9 Elgato): Die Stream-Deck-Software bildet sie aus
+    Produktnummer und USB-Seriennummer. macOS: ioreg (angeschlossene Geräte); Windows: Registry
+    HKLM\\SYSTEM\\CurrentControlSet\\Enum\\USB (auch früher angeschlossene). So wird ein Gerät erkannt, wenn die
+    Stream-Deck-Software noch nichts darüber gespeichert hat."""
+    aus = []
+
+    def dazu(produkt, serie):
+        if produkt and serie:
+            aus.append(f"@(1)[4057/{produkt}/{serie}]")
+
+    if TEST:
+        return aus
+    if WIN:
+        try:
+            import winreg
+            wurzel = r"SYSTEM\CurrentControlSet\Enum\USB"
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, wurzel) as usb:
+                for i in range(winreg.QueryInfoKey(usb)[0]):
+                    name = winreg.EnumKey(usb, i)
+                    m = re.fullmatch(r"VID_0FD9&PID_([0-9A-F]{4})", name, re.I)
+                    if not m:
+                        continue
+                    with winreg.OpenKey(usb, name) as geraet:
+                        for j in range(winreg.QueryInfoKey(geraet)[0]):
+                            serie = winreg.EnumKey(geraet, j)
+                            if "&" not in serie:             # mit „&“ = von Windows vergeben, keine Seriennummer
+                                dazu(int(m.group(1), 16), serie)
+        except OSError:
+            pass
+        return aus
+
+    def gehe(o):
+        if isinstance(o, dict):
+            if o.get("idVendor") == 4057:
+                dazu(o.get("idProduct"), o.get("USB Serial Number") or o.get("kUSBSerialNumberString"))
+            for v in o.values():
+                gehe(v)
+        elif isinstance(o, list):
+            for v in o:
+                gehe(v)
+
+    try:
+        r = subprocess.run(["ioreg", "-p", "IOUSB", "-l", "-a"], capture_output=True, timeout=15)
+        gehe(plistlib.loads(r.stdout))
+    except (OSError, ValueError, subprocess.SubprocessError, plistlib.InvalidFileException):
+        pass
+    return aus
 
 
 def private_kennungen():
