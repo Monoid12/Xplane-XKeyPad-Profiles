@@ -41,7 +41,7 @@
 -- Erkannt wird das Flugzeug am .acf-Namen (wie im Installer) oder am Ordnernamen, damit ein umbenannter
 -- Flugzeugordner nicht stört.
 local P_ACF = string.lower(AIRCRAFT_FILENAME)
-local P_ACF_777 = { ["777-200er_xp12.acf"] = true, ["777-200lr_xp12.acf"] = true,
+local P_ACF_777 = { ["777-200er_xp12.acf"] = true, ["777-200er_xp12_lo.acf"] = true, ["777-200lr_xp12.acf"] = true,
                     ["777-300er_xp12.acf"] = true, ["777-f_xp12.acf"] = true }
 local P_ACF_76 = {}
 for _, n in ipairs({ "767-200er", "767-300er", "767-f", "767-sf", "767-400er", "757-200", "757-300", "757-c32", "757-rf" }) do

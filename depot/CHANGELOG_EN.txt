@@ -1,6 +1,25 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.3.5 – 28 December 2026
+  - X-Crafts E175 and E195: X-KeyPad showed “Unable to find command: XCrafts/SA/SA_toggle”, and the Stream Deck
+    did not work. The steep approach command only exists on the E170, E190 and Lineage 1000, so the STEEP APP
+    key is no longer there on the E175 and E195.
+  - X-Crafts Lineage 1000: X-KeyPad showed “The result dataref must be writable:
+    XCrafts/Lineage/lights/all_spotlights_switch”, and the Stream Deck did not work. The ALL SPOTS key now uses
+    the toggle command of the aircraft.
+  - Two more aircraft files: Stream Deck, camera views, automatic profile switching and SimLoad are now also
+    available for the FlightFactor 777-200ER “lo” (777-200ER_xp12_lo.acf) and the ToLiss A320 “StdDef”
+    (a320_StdDef.acf).
+  - Installer, device detection: it now finds the Stream Deck XL and Stream Deck + even if the Stream Deck
+    software has not created a profile for the device yet: through the device list of the software and directly
+    via USB. Before, it said “no device found” and installed no profiles.
+  - Installer, message: if only another model is connected, the installer names it. “Search again” checks once
+    more without restarting the installer.
+  - Installer, required software: the start page now shows the versions of X-KeyPad, the X-KeyPad plugin in
+    Stream Deck, FlyWithLua and the Stream Deck software. If something is missing or too old, it says which
+    version you need, with a button to the website or folder.
+
 Version 5.3.4 – 27 December 2026
   - FlightFactor 757 and 767 – Stream Deck +: the displays above the dials now look like the cockpit: IAS/MACH,
     HDG, VERT SPD and ALT as counters on a brown panel, VERT SPD stays dark outside V/S. MODE and RANGE show a

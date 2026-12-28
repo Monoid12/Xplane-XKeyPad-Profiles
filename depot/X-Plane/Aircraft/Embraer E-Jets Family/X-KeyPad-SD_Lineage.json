@@ -348,7 +348,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE LIGHTS EMER LTS zur\u00fcck",
+            "Name": "XE LIGHTS EMER LTS zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/light/emerg_switch",
@@ -597,7 +597,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>3-0.5,2,if(x>2-0.5,1,if(x>1-0.5,0,x)))",
-            "Name": "XE EFIS BRG 1 zur\u00fcck",
+            "Name": "XE EFIS BRG 1 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/BRG1",
@@ -673,7 +673,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>3-0.5,2,if(x>2-0.5,1,if(x>1-0.5,0,x)))",
-            "Name": "XE EFIS BRG 2 zur\u00fcck",
+            "Name": "XE EFIS BRG 2 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/BRG2",
@@ -1171,7 +1171,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE ELEC AC BUS TIES zur\u00fcck",
+            "Name": "XE ELEC AC BUS TIES zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/electrical/ac_bus_tie_switch",
@@ -1893,7 +1893,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD ELEC PUMP 1 zur\u00fcck",
+            "Name": "XE HYD ELEC PUMP 1 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/Hydraulics1",
@@ -1969,7 +1969,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD ELEC PUMP 2 zur\u00fcck",
+            "Name": "XE HYD ELEC PUMP 2 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/Hydraulics2",
@@ -2083,7 +2083,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD PUMP 3B zur\u00fcck",
+            "Name": "XE HYD PUMP 3B zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/hydraulic/sys3_elec_pump_b_switch",
@@ -2159,7 +2159,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD PTU zur\u00fcck",
+            "Name": "XE HYD PTU zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/hydraulic/PTU_switch",
@@ -3412,44 +3412,6 @@
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
-            "Expression": "if(x<0.5,1,0)",
-            "Name": "XE CABIN ALL SPOTS umschalten",
-            "Result Dataref": {
-                "Dataref Index": 0,
-                "Dataref Name": "XCrafts/Lineage/lights/all_spotlights_switch",
-                "Drag Factor": 0.0,
-                "Formula ID": "",
-                "Increment Amount": "",
-                "Increment Mode": "None",
-                "Max": "",
-                "Min": "",
-                "Multiply By": "",
-                "Radio Value": 0.0,
-                "Scale Factor": 1
-            },
-            "Variables": {
-                "0": {
-                    "Dataref": {
-                        "Dataref Index": 0,
-                        "Dataref Name": "XCrafts/Lineage/lights/all_spotlights_switch",
-                        "Drag Factor": 0.0,
-                        "Formula ID": "",
-                        "Increment Amount": "",
-                        "Increment Mode": "None",
-                        "Max": "",
-                        "Min": "",
-                        "Multiply By": "",
-                        "Radio Value": 0.0,
-                        "Scale Factor": 1
-                    },
-                    "Name": "x"
-                }
-            }
-        },
-        "92": {
-            "Allow Number Buffer Input": false,
-            "Comments": "",
-            "Dual Trigger": false,
             "Expression": "if(x+0.1>1,1,if(x+0.1<0,0,x+0.1))",
             "Name": "P COM1 VOL COM1 VOL +",
             "Result Dataref": {
@@ -3484,7 +3446,7 @@
                 }
             }
         },
-        "93": {
+        "92": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -3522,7 +3484,7 @@
                 }
             }
         },
-        "94": {
+        "93": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -3560,7 +3522,7 @@
                 }
             }
         },
-        "95": {
+        "94": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -3598,7 +3560,7 @@
                 }
             }
         },
-        "96": {
+        "95": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -3636,7 +3598,7 @@
                 }
             }
         },
-        "97": {
+        "96": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -3674,7 +3636,7 @@
                 }
             }
         },
-        "98": {
+        "97": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -3712,7 +3674,7 @@
                 }
             }
         },
-        "99": {
+        "98": {
             "Allow Number Buffer Input": false,
             "Comments": "",
             "Dual Trigger": false,
@@ -8753,7 +8715,7 @@
         },
         "4": {
             "Key": {
-                "Comments": "P_LINX LIGHTS 4,0: Fl\u00e4chenbeleuchtung",
+                "Comments": "P_LINX LIGHTS 4,0: Flächenbeleuchtung",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -9317,7 +9279,7 @@
         },
         "8": {
             "Key": {
-                "Comments": "P_LINX LIGHTS 3,1: Wert 0/3 (Klickfl\u00e4che)",
+                "Comments": "P_LINX LIGHTS 3,1: Wert 0/3 (Klickfläche)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -9881,7 +9843,7 @@
         },
         "12": {
             "Key": {
-                "Comments": "P_LINX LIGHTS 2,2: W\u00e4hler 0\u20132; Stellungsnamen im Rundgang",
+                "Comments": "P_LINX LIGHTS 2,2: Wähler 0–2; Stellungsnamen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -9976,7 +9938,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE LIGHTS EMER LTS zur\u00fcck"
+                                    "Name": "XE LIGHTS EMER LTS zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -10654,7 +10616,7 @@
         },
         "18": {
             "Key": {
-                "Comments": "P_LINX RADIO 0,1: Audiopanel: COM 1 h\u00f6ren",
+                "Comments": "P_LINX RADIO 0,1: Audiopanel: COM 1 hören",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -12013,7 +11975,7 @@
         },
         "28": {
             "Key": {
-                "Comments": "P_LINX XPDR 5,3: Code-Eingabe \u00fcber Ziffernblock",
+                "Comments": "P_LINX XPDR 5,3: Code-Eingabe über Ziffernblock",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -12888,7 +12850,7 @@
         },
         "32": {
             "Key": {
-                "Comments": "P_LINX GP 2,0: Gierd\u00e4mpfer",
+                "Comments": "P_LINX GP 2,0: Gierdämpfer",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13170,7 +13132,7 @@
         },
         "34": {
             "Key": {
-                "Comments": "P_LINX GP 1,1: Meldung \u201eLNAV UNAVAIL FDIR OFF\u201c \u2013 Modus im Flug pr\u00fcfen",
+                "Comments": "P_LINX GP 1,1: Meldung „LNAV UNAVAIL FDIR OFF“ – Modus im Flug prüfen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13452,7 +13414,7 @@
         },
         "36": {
             "Key": {
-                "Comments": "P_LINX GP 3,1: Meldung \u201eVNAV UNAVAIL - NO FPLAN\u201c",
+                "Comments": "P_LINX GP 3,1: Meldung „VNAV UNAVAIL - NO FPLAN“",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13593,7 +13555,7 @@
         },
         "37": {
             "Key": {
-                "Comments": "P_LINX GP 4,1: Flight Level Change (Meldung \u201eFLCH UNAVAIL FDIR OFF\u201c)",
+                "Comments": "P_LINX GP 4,1: Flight Level Change (Meldung „FLCH UNAVAIL FDIR OFF“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13734,7 +13696,7 @@
         },
         "38": {
             "Key": {
-                "Comments": "P_LINX GP 5,1: Meldung \u201eVS UNAVAIL FDIR OFF\u201c",
+                "Comments": "P_LINX GP 5,1: Meldung „VS UNAVAIL FDIR OFF“",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13875,7 +13837,7 @@
         },
         "39": {
             "Key": {
-                "Comments": "P_LINX GP 6,1: H\u00f6he halten (Meldung \u201eUNABLE ALT HOLD - FDIR\u201c)",
+                "Comments": "P_LINX GP 6,1: Höhe halten (Meldung „UNABLE ALT HOLD - FDIR“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -14388,7 +14350,7 @@
         },
         "43": {
             "Key": {
-                "Comments": "P_LINX GP 4,2: Querneigung: Wert 3 (15\u00b0) / 6 (30\u00b0)",
+                "Comments": "P_LINX GP 4,2: Querneigung: Wert 3 (15°) / 6 (30°)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -14619,7 +14581,7 @@
         },
         "45": {
             "Key": {
-                "Comments": "P_LINX GP 6,2: Flugbahnwinkel (Meldung \u201eFPA UNAVAIL FDIR OFF\u201c)",
+                "Comments": "P_LINX GP 6,2: Flugbahnwinkel (Meldung „FPA UNAVAIL FDIR OFF“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -15453,7 +15415,7 @@
         },
         "52": {
             "Key": {
-                "Comments": "P_LINX GP 5,3: Fahrtvorgabe FMS/manuell (Meldung \u201eUNABLE FMS SPEEDS\u201c)",
+                "Comments": "P_LINX GP 5,3: Fahrtvorgabe FMS/manuell (Meldung „UNABLE FMS SPEEDS“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -15543,7 +15505,7 @@
         },
         "53": {
             "Key": {
-                "Comments": "P_LINX EFIS 1,0: HSI-Quelle VOR1/LOC1 \u2194 VOR2/LOC2 (HSI_source_select_pilot folgt)",
+                "Comments": "P_LINX EFIS 1,0: HSI-Quelle VOR1/LOC1 ↔ VOR2/LOC2 (HSI_source_select_pilot folgt)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -15723,7 +15685,7 @@
         },
         "55": {
             "Key": {
-                "Comments": "P_LINX EFIS 3,0: Nadel 1: W\u00e4hler 0\u20133, Namen im Rundgang",
+                "Comments": "P_LINX EFIS 3,0: Nadel 1: Wähler 0–3, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -15841,7 +15803,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE EFIS BRG 1 zur\u00fcck"
+                                    "Name": "XE EFIS BRG 1 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -16034,7 +15996,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE EFIS BRG 2 zur\u00fcck"
+                                    "Name": "XE EFIS BRG 2 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -16391,7 +16353,7 @@
         },
         "59": {
             "Key": {
-                "Comments": "P_LINX EFIS 2,1: HSI Vollkreis/Bogen (HSI_mode 0\u21921\u21922)",
+                "Comments": "P_LINX EFIS 2,1: HSI Vollkreis/Bogen (HSI_mode 0→1→2)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16481,7 +16443,7 @@
         },
         "60": {
             "Key": {
-                "Comments": "P_LINX EFIS 3,1: Anflug-Vorschau VOR1/LOC1 \u2194 VOR2/LOC2",
+                "Comments": "P_LINX EFIS 3,1: Anflug-Vorschau VOR1/LOC1 ↔ VOR2/LOC2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16661,7 +16623,7 @@
         },
         "62": {
             "Key": {
-                "Comments": "P_LINX EFIS 2,2: Minimums Radio/Baro (Zuordnung der Namen pr\u00fcfen)",
+                "Comments": "P_LINX EFIS 2,2: Minimums Radio/Baro (Zuordnung der Namen prüfen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16943,7 +16905,7 @@
         },
         "64": {
             "Key": {
-                "Comments": "P_LINX EFIS 4,2: H\u00f6he in Metern",
+                "Comments": "P_LINX EFIS 4,2: Höhe in Metern",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -17534,7 +17496,7 @@
         },
         "70": {
             "Key": {
-                "Comments": "P_LINX PEDESTAL 0,0: kurz DOWN, lang UP \u2013 nur im Flug",
+                "Comments": "P_LINX PEDESTAL 0,0: kurz DOWN, lang UP – nur im Flug",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -18245,7 +18207,7 @@
         },
         "75": {
             "Key": {
-                "Comments": "P_LINX PEDESTAL 2,2: kurz h\u00f6her, lang tiefer (Werte 0/1/3/4/5 gemessen)",
+                "Comments": "P_LINX PEDESTAL 2,2: kurz höher, lang tiefer (Werte 0/1/3/4/5 gemessen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -19724,7 +19686,7 @@
         },
         "87": {
             "Key": {
-                "Comments": "P_LINX DOORS 1,0: vordere Einstiegst\u00fcr links",
+                "Comments": "P_LINX DOORS 1,0: vordere Einstiegstür links",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -19865,7 +19827,7 @@
         },
         "88": {
             "Key": {
-                "Comments": "P_LINX DOORS 3,0: vordere Servicet\u00fcr rechts",
+                "Comments": "P_LINX DOORS 3,0: vordere Servicetür rechts",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20006,7 +19968,7 @@
         },
         "89": {
             "Key": {
-                "Comments": "P_LINX DOORS 1,2: hintere T\u00fcr links",
+                "Comments": "P_LINX DOORS 1,2: hintere Tür links",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20147,7 +20109,7 @@
         },
         "90": {
             "Key": {
-                "Comments": "P_LINX DOORS 3,2: hintere Servicet\u00fcr rechts",
+                "Comments": "P_LINX DOORS 3,2: hintere Servicetür rechts",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20570,7 +20532,7 @@
         },
         "93": {
             "Key": {
-                "Comments": "P_LINX DOORS 0,1: Cockpitt\u00fcr",
+                "Comments": "P_LINX DOORS 0,1: Cockpittür",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20711,7 +20673,7 @@
         },
         "94": {
             "Key": {
-                "Comments": "P_LINX DOORS 2,1: Bodenstromger\u00e4t",
+                "Comments": "P_LINX DOORS 2,1: Bodenstromgerät",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20993,7 +20955,7 @@
         },
         "96": {
             "Key": {
-                "Comments": "P_LINX DOORS 4,1: Bodenger\u00e4te",
+                "Comments": "P_LINX DOORS 4,1: Bodengeräte",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21134,7 +21096,7 @@
         },
         "97": {
             "Key": {
-                "Comments": "P_LINX DOORS 0,3: Cockpitfenster Kapit\u00e4n",
+                "Comments": "P_LINX DOORS 0,3: Cockpitfenster Kapitän",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21506,7 +21468,7 @@
         },
         "100": {
             "Key": {
-                "Comments": "P_LINX DOORS 5,0: Kabinent\u00fcr 1",
+                "Comments": "P_LINX DOORS 5,0: Kabinentür 1",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21596,7 +21558,7 @@
         },
         "101": {
             "Key": {
-                "Comments": "P_LINX DOORS 5,1: Kabinent\u00fcr 2",
+                "Comments": "P_LINX DOORS 5,1: Kabinentür 2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21686,7 +21648,7 @@
         },
         "102": {
             "Key": {
-                "Comments": "P_LINX DOORS 5,2: Kabinent\u00fcr 3",
+                "Comments": "P_LINX DOORS 5,2: Kabinentür 3",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21776,7 +21738,7 @@
         },
         "103": {
             "Key": {
-                "Comments": "P_LINX DOORS 6,0: Kabinent\u00fcr 4",
+                "Comments": "P_LINX DOORS 6,0: Kabinentür 4",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21866,7 +21828,7 @@
         },
         "104": {
             "Key": {
-                "Comments": "P_LINX DOORS 6,1: Kabinent\u00fcr 5",
+                "Comments": "P_LINX DOORS 6,1: Kabinentür 5",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22826,7 +22788,7 @@
         },
         "111": {
             "Key": {
-                "Comments": "P_LINX ELEC 2,1: W\u00e4hler 0\u20132, Namen im Rundgang",
+                "Comments": "P_LINX ELEC 2,1: Wähler 0–2, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22921,7 +22883,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE ELEC AC BUS TIES zur\u00fcck"
+                                    "Name": "XE ELEC AC BUS TIES zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -23560,7 +23522,7 @@
         },
         "116": {
             "Key": {
-                "Comments": "P_LINX FUEL 0,0: W\u00e4hler 0\u20132 (1\u21942 gemessen)",
+                "Comments": "P_LINX FUEL 0,0: Wähler 0–2 (1↔2 gemessen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -23900,7 +23862,7 @@
         },
         "118": {
             "Key": {
-                "Comments": "P_LINX FUEL 2,0: W\u00e4hler 0\u20132 (2\u21921 gemessen), Namen im Rundgang",
+                "Comments": "P_LINX FUEL 2,0: Wähler 0–2 (2→1 gemessen), Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -24070,7 +24032,7 @@
         },
         "119": {
             "Key": {
-                "Comments": "P_LINX FUEL 0,1: W\u00e4hler 0\u20132, Grundstellung 1 (1\u21922\u21921 gemessen)",
+                "Comments": "P_LINX FUEL 0,1: Wähler 0–2, Grundstellung 1 (1→2→1 gemessen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -24240,7 +24202,7 @@
         },
         "120": {
             "Key": {
-                "Comments": "P_LINX FUEL 1,1: Transferw\u00e4hler (Bereich und Namen im Rundgang)",
+                "Comments": "P_LINX FUEL 1,1: Transferwähler (Bereich und Namen im Rundgang)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25397,7 +25359,7 @@
         },
         "128": {
             "Key": {
-                "Comments": "P_LINX AIR 0,2: Druckregelung \u22121/0, Namen im Rundgang",
+                "Comments": "P_LINX AIR 0,2: Druckregelung −1/0, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25538,7 +25500,7 @@
         },
         "129": {
             "Key": {
-                "Comments": "P_LINX AIR 1,2: manuelle Kabinenh\u00f6he: kurz hoch, lang runter",
+                "Comments": "P_LINX AIR 1,2: manuelle Kabinenhöhe: kurz hoch, lang runter",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25634,7 +25596,7 @@
         },
         "130": {
             "Key": {
-                "Comments": "P_LINX AIR 2,2: Druck ablassen \u2013 nur langer Druck (Deckel)",
+                "Comments": "P_LINX AIR 2,2: Druck ablassen – nur langer Druck (Deckel)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25916,7 +25878,7 @@
         },
         "132": {
             "Key": {
-                "Comments": "P_LINX ICE 1,0: Fl\u00e4chen- und Leitwerksenteisung",
+                "Comments": "P_LINX ICE 1,0: Flächen- und Leitwerksenteisung",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -26198,7 +26160,7 @@
         },
         "134": {
             "Key": {
-                "Comments": "P_LINX ICE 3,0: Triebwerksverkleidung 1 (Zuordnung im Cockpit pr\u00fcfen)",
+                "Comments": "P_LINX ICE 3,0: Triebwerksverkleidung 1 (Zuordnung im Cockpit prüfen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -27148,7 +27110,7 @@
         },
         "140": {
             "Key": {
-                "Comments": "P_LINX ENGINES 0,0: Startw\u00e4hler eine Stufe rechts (Richtung START) \u2013 nur langer Druck",
+                "Comments": "P_LINX ENGINES 0,0: Startwähler eine Stufe rechts (Richtung START) – nur langer Druck",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -27476,7 +27438,7 @@
         },
         "142": {
             "Key": {
-                "Comments": "P_LINX ENGINES 2,0: Startw\u00e4hler eine Stufe links (Richtung STOP) \u2013 nur langer Druck",
+                "Comments": "P_LINX ENGINES 2,0: Startwähler eine Stufe links (Richtung STOP) – nur langer Druck",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -27804,7 +27766,7 @@
         },
         "144": {
             "Key": {
-                "Comments": "P_LINX ENGINES 0,1: Z\u00fcndung 0/1",
+                "Comments": "P_LINX ENGINES 0,1: Zündung 0/1",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -28086,7 +28048,7 @@
         },
         "146": {
             "Key": {
-                "Comments": "P_LINX ENGINES 0,3: L\u00f6schen \u2013 nur langer Druck, nie live",
+                "Comments": "P_LINX ENGINES 0,3: Löschen – nur langer Druck, nie live",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29057,7 +29019,7 @@
         },
         "153": {
             "Key": {
-                "Comments": "P_LINX HYD 0,0: W\u00e4hler 0\u20132, Namen im Rundgang",
+                "Comments": "P_LINX HYD 0,0: Wähler 0–2, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29152,7 +29114,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD ELEC PUMP 1 zur\u00fcck"
+                                    "Name": "XE HYD ELEC PUMP 1 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -29322,7 +29284,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD ELEC PUMP 2 zur\u00fcck"
+                                    "Name": "XE HYD ELEC PUMP 2 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -29397,7 +29359,7 @@
         },
         "155": {
             "Key": {
-                "Comments": "P_LINX HYD 2,0: W\u00e4hler 0/1",
+                "Comments": "P_LINX HYD 2,0: Wähler 0/1",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29538,7 +29500,7 @@
         },
         "156": {
             "Key": {
-                "Comments": "P_LINX HYD 3,0: W\u00e4hler 0\u20132",
+                "Comments": "P_LINX HYD 3,0: Wähler 0–2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29633,7 +29595,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD PUMP 3B zur\u00fcck"
+                                    "Name": "XE HYD PUMP 3B zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -29708,7 +29670,7 @@
         },
         "157": {
             "Key": {
-                "Comments": "P_LINX HYD 4,0: W\u00e4hler 0\u20132",
+                "Comments": "P_LINX HYD 4,0: Wähler 0–2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29803,7 +29765,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD PTU zur\u00fcck"
+                                    "Name": "XE HYD PTU zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -30391,7 +30353,7 @@
         },
         "162": {
             "Key": {
-                "Comments": "P_LINX DISPLAYS 3,1: Zuordnung Kapit\u00e4n/Copilot pr\u00fcfen",
+                "Comments": "P_LINX DISPLAYS 3,1: Zuordnung Kapitän/Copilot prüfen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -30532,7 +30494,7 @@
         },
         "163": {
             "Key": {
-                "Comments": "P_LINX DISPLAYS 4,1: Zuordnung Kapit\u00e4n/Copilot pr\u00fcfen",
+                "Comments": "P_LINX DISPLAYS 4,1: Zuordnung Kapitän/Copilot prüfen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -30853,7 +30815,7 @@
         },
         "166": {
             "Key": {
-                "Comments": "P_LINX DISPLAYS 2,2: Tablet Kapit\u00e4n im Cockpit zeigen",
+                "Comments": "P_LINX DISPLAYS 2,2: Tablet Kapitän im Cockpit zeigen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -34804,8 +34766,8 @@
                         "Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Expressive",
-                                    "Name": "XE CABIN ALL SPOTS umschalten"
+                                    "Mode": "Single",
+                                    "Name": "XCrafts/Lineage/lights/all_spotlights_switch_toggle_cmnd"
                                 }
                             },
                             "Speech Set": null,
@@ -35173,7 +35135,7 @@
         },
         "197": {
             "Key": {
-                "Comments": "P_LINX CABIN 5,3: Bordk\u00fcche vorn",
+                "Comments": "P_LINX CABIN 5,3: Bordküche vorn",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -35314,7 +35276,7 @@
         },
         "198": {
             "Key": {
-                "Comments": "P_LINX CABIN 6,3: Bordk\u00fcche hinten",
+                "Comments": "P_LINX CABIN 6,3: Bordküche hinten",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -41997,7 +41959,7 @@
         },
         "264": {
             "Key": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -42087,7 +42049,7 @@
         },
         "265": {
             "Key": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -54454,7 +54416,7 @@
         },
         "18": {
             "Encoder": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Name": "P COM1 VOL",
                 "Prefix": "",
                 "Reset Time": 0,
@@ -55021,7 +54983,7 @@
         },
         "19": {
             "Encoder": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Name": "P COM2 VOL",
                 "Prefix": "",
                 "Reset Time": 0,
