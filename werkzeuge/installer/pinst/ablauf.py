@@ -8,7 +8,8 @@ Fall, der sagt, was mit dem Ziel geschieht:
   geaendert    Ziel ist eine vom Nutzer geänderte P_-Datei / ein geändertes P_-Profil → Frage, Vorgabe: behalten
                (Datei: neue Fassung daneben als <Name>.p_neu)
   fremd        Ziel ist eine fremde Datei (z. B. eigene X-KeyPad-Konfiguration): Konfiguration → Original dauerhaft
-               aufheben, ersetzen (Vorgabe ja); Kamera-Sichten, SimLoad-Profile → Frage, Vorgabe behalten
+               aufheben, ersetzen (Vorgabe ja); Kamera-Sichten, SimLoad-Profile → Frage, Vorgabe behalten;
+               Kamera-Datei, die nur X-Cameras selbst angelegte Pilotensicht enthält → wie Konfiguration (Vorgabe ja)
   weg          eigene Datei/eigenes Profil, das nicht mehr gebraucht wird (abgewählt, nicht mehr im Paket) und
                unverändert ist → in die Sicherung verschieben bzw. Original zurück
   weg_geaendert   wie weg, aber vom Nutzer geändert → Frage
@@ -30,6 +31,17 @@ from . import helfer
 P_KENNUNG = "Einheitlicher Tastensatz STD"     # steht in jeder P_-X-KeyPad-Konfiguration
 UEBERSPRINGEN = {"liveries", "objects", "plugins", "cockpit_objects", "sounds", "airfoils", "weapons", "fmod",
                  "manuals", "documentation", "documents"}
+
+
+def _nur_startsicht(pfad):
+    """Kameradatei, wie X-Camera sie beim ersten Einschalten selbst anlegt: genau eine Sicht „Cockpit, Pilot View“, Nummer 1.
+    Bliebe sie stehen, hätten alle anderen Sichttasten kein Ziel."""
+    try:
+        with open(pfad, encoding="utf-8-sig", errors="replace") as f:
+            zeilen = [[t.strip() for t in z.split(",")[:3]] for z in f.read().splitlines() if z.strip()]
+    except OSError:
+        return False
+    return len(zeilen) == 2 and zeilen[0][0] == "Category Name" and zeilen[1] == ["Cockpit", "Pilot View", "1"]
 
 
 class Schritt:
@@ -277,7 +289,7 @@ class Sitzung:
         if fall == "geaendert":
             s.frage, s.tun = True, False
         elif fall == "fremd":
-            s.frage, s.tun = True, bereich == "konfig"
+            s.frage, s.tun = True, bereich == "konfig" or bereich == "kamera" and _nur_startsicht(ziel)
         plan.append(s)
         return s
 
