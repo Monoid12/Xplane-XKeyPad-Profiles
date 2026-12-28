@@ -1,6 +1,18 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.3.6 – 28 December 2026
+  - Camera views: on some computers the view keys did nothing, reported for the Falcon 8X. When switched on for the first
+    time, X-Camera creates a file with a single view, and the installer kept it as if it were your own. It now replaces it
+    with our views and keeps the original. If you created several views yourself, they stay as before. If you are affected,
+    just run the installer once.
+  - Camera views: pilot and copilot now sit at the eye height given by the aircraft developer.
+  - SimLoad with ToLiss A319, A320, A321, A330-900 and A340-600: ground power is disconnected as soon as the APU is
+    running. Before, the agent only came once an engine was running, i.e. during pushback.
+  - SimLoad, routes (P_Settings): vehicles now stop briefly when another one would get in their way. In our calculation
+    of 468 set-ups they touch for over 80 % less time. On small aircraft with doors close together, baggage trains can
+    still overlap. If the calculation fails, the routes stay as before. When switched off, the profiles remain unchanged.
+
 Version 5.3.5 – 28 December 2026
   - X-Crafts E175 and E195: X-KeyPad showed “Unable to find command: XCrafts/SA/SA_toggle”, and the Stream Deck
     did not work. The steep approach command only exists on the E170, E190 and Lineage 1000, so the STEEP APP

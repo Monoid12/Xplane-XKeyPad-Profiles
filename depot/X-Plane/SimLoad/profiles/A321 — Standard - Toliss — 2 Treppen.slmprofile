@@ -3174,6 +3174,17 @@
    }
   ],
   "power_used": [],
-  "ready": []
+  "ready": [
+   {
+    "dref": "AirbusFBW/APUAvail",
+    "op": ">=",
+    "value": 1
+   },
+   {
+    "dref": "sim/flightmodel/engine/ENGN_running",
+    "op": ">=",
+    "value": 1
+   }
+  ]
  }
 }

@@ -37,7 +37,7 @@ def _stat(pfad):
 def _schluessel(a, icao, apt, profil_bytes):
     """Fingerabdruck von allem, was die Rechnung außer Lage und Nachbarn liest."""
     h = hashlib.md5(profil_bytes)
-    for f in ("wege.py", "hindernisse.py", "wege_rechner.py"):
+    for f in ("wege.py", "hindernisse.py", "entzerren.py", "wege_rechner.py"):
         with open(os.path.join(HIER, f), "rb") as g:
             h.update(g.read())
     teile = [icao, repr(a["nase"]), _stat(a["acf"]), _stat(apt)]

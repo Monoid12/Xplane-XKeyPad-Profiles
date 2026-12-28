@@ -1,3 +1,9 @@
+5.3.6
+- Camera views: on some computers the view keys did nothing, reported for the Falcon 8X. When switched on for the first time, X-Camera creates a file with a single view, and the installer kept it as if it were your own. It now replaces it with our views and keeps the original. If you created several views yourself, they stay as before. If you are affected, just run the installer once.
+- Camera views: pilot and copilot now sit at the eye height given by the aircraft developer.
+- SimLoad with ToLiss A319, A320, A321, A330-900 and A340-600: ground power is disconnected as soon as the APU is running. Before, the agent only came once an engine was running, i.e. during pushback.
+- SimLoad, routes (P_Settings): vehicles now stop briefly when another one would get in their way. In our calculation of 468 set-ups they touch for over 80 % less time. On small aircraft with doors close together, baggage trains can still overlap. If the calculation fails, the routes stay as before. When switched off, the profiles remain unchanged.
+
 5.3.5
 - X-Crafts E175 and E195: X-KeyPad showed “Unable to find command: XCrafts/SA/SA_toggle”, and the Stream Deck did not work. The steep approach command only exists on the E170, E190 and Lineage 1000, so the STEEP APP key is no longer there on the E175 and E195.
 - X-Crafts Lineage 1000: X-KeyPad showed “The result dataref must be writable: XCrafts/Lineage/lights/all_spotlights_switch”, and the Stream Deck did not work. The ALL SPOTS key now uses the toggle command of the aircraft.

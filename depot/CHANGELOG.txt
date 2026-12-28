@@ -1,6 +1,18 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.3.6 – 28.12.2026
+  - Kamerasichten: Auf manchen Rechnern taten die Sichttasten nichts, gemeldet bei der Falcon 8X. X-Camera legt beim
+    ersten Einschalten selbst eine Datei mit nur einer Sicht an, und der Installer ließ sie als eigene Datei stehen. Er
+    ersetzt sie jetzt durch unsere Sichten und hebt das Original auf. Wer selbst mehrere Sichten angelegt hat, behält
+    sie wie bisher. Wer betroffen ist, startet einfach den Installer einmal.
+  - Kamerasichten: Pilot und Copilot sitzen jetzt auf der Augenhöhe, die der Flugzeughersteller vorgibt.
+  - SimLoad mit ToLiss A319, A320, A321, A330-900 und A340-600: Der Bodenstrom wird abgekoppelt, sobald die APU läuft.
+    Bisher kam der Mitarbeiter erst, wenn ein Triebwerk lief, also während des Pushbacks.
+  - SimLoad, Fahrwege (P_Settings): Fahrzeuge warten jetzt kurz, wenn ihnen ein anderes in die Quere käme. In der
+    Nachrechnung von 468 Aufstellungen berühren sie sich gut 80 % kürzer. An kleinen Flugzeugen mit eng liegenden Türen
+    können sich Gepäckzüge weiter überlappen. Schlägt die Berechnung fehl, gelten die Wege wie bisher. Ausgeschaltet bleiben die Profile unverändert.
+
 Version 5.3.5 – 28.12.2026
   - X-Crafts E175 und E195: X-KeyPad zeigte „Unable to find command: XCrafts/SA/SA_toggle“, und das Stream Deck
     blieb ohne Funktion. Den Steilanflug-Befehl gibt es nur bei E170, E190 und Lineage 1000; die Taste STEEP APP

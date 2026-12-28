@@ -92,6 +92,8 @@ KURZ = (0.75, 0.55, 0.4)     # letzter Punkt vor dem Halt so viel näher ans Flu
 VORFELD_FREI_M = 4.0         # freies Vorfeld: so weit muss die Stelle, an der ein Fahrzeug erscheint, von Hindernissen weg sein
 VORFELD_AB_M = 25.0          # … und so weit vom eigenen Flugzeug
 HART_FREI_M = 1.0            # so viele Meter Berührung gelten noch als frei (Rasterfehler)
+AKTIV = {}                   # gerade geltende Wege: datei, profil, lat, lon, psi, nase (slm.py trägt ein; für andere Plugins)
+ENTZERRT = "entzerrt"        # Schlüssel im Bericht von profil_umbauen neben den Fahrzeugen
 WARTEN_S = 60                # Halt am ersten Abfahrtspunkt, wenn ein gleichzeitig abfahrendes Fahrzeug im Weg steht
 # SimLoad-Phasen → Stufe der Abfertigung. Tanken, Catering, Reinigung und Einsteigen laufen in SimLoad gleichzeitig
 # (Log 2026-12-23: „phase boarding on“, „phase catering on“, „phase refuelling on“ nacheinander ohne „off“ dazwischen).
@@ -1367,13 +1369,45 @@ def _stufen(v):
     return (min(s), max(s)) if s else (0, 3)
 
 
+def weg_erlaubt(strassen):
+    """Prüfung für entzerren(): Ein neuer Wartepunkt darf nicht aus SimLoads Reichweite führen und den Weg weder näher ans
+    eigene Flugzeug noch durch Hindernisse oder über andere Stände bringen, als er vorher schon ging."""
+    def werte(v, teil):
+        linie = [p for _, l in fahrlinie(v, teil) for p in l]
+        halb = MASSE.get(v.get("type"), (4.0, 4.0, 2.6))[2] / 2
+        return (strassen.am_flugzeug(linie, halb), strassen.unterm_flugzeug(linie)) + strassen.schaden(linie)
+
+    def erlaubt(v, teil, weg):
+        if not all(_innen((n["x"], n["z"]), strassen.mitte) for n in weg["nodes"]):
+            return False
+        alt, neu = werte(v, teil), werte(dict(v, **{teil: weg}), teil)
+        return neu[0] <= alt[0] and all(n <= a + HART_FREI_M for a, n in zip(alt[1:], neu[1:]))
+    return erlaubt
+
+
+def _entzerrt(cfg, strassen):
+    """Aufstellung mit Wartezeiten gegen Berührungen der Fahrzeuge untereinander und (Sekunden vorher, nachher);
+    geht dabei etwas schief, bleibt die Aufstellung, wie sie ist."""
+    try:
+        try:
+            from . import entzerren as E
+        except ImportError:
+            import entzerren as E
+        neu = copy.deepcopy(cfg)
+        vorher, nachher = E.entzerren(neu, weg_erlaubt(strassen))
+        return (neu if nachher < vorher else cfg), (vorher, min(vorher, nachher))
+    except Exception as e:
+        return cfg, f"nicht gerechnet ({type(e).__name__}: {e})"
+
+
 def profil_umbauen(profil, netz, rahmen, box, umriss=None, karte=None):
     """Kopie des Profils mit Wegen aus dem Netz für alle Konfigurationen (remote, gate, jetway) und ein Bericht
-    {konfig: {uid: (typ, anfahrt, abfahrt)}}."""
+    {konfig: {uid: (typ, anfahrt, abfahrt), ENTZERRT: (Sekunden Berührung vorher, nachher)}}."""
     neu = copy.deepcopy(profil)
     strassen = Strassen(netz, rahmen, box, umriss, karte)
     bericht = {}
-    for name, cfg in (neu.get("configs") or {}).items():
+    for name in list(neu.get("configs") or {}):
+        cfg = neu["configs"][name]
         bericht[name] = {}
         if karte is not None:                           # eigene Brücke je nach Abfertigungsart
             karte.konfig(name)
@@ -1389,6 +1423,7 @@ def profil_umbauen(profil, netz, rahmen, box, umriss=None, karte=None):
                 continue
             strassen.eigen = v.get("uid")
             bericht[name][v.get("uid")] = (v.get("type"),) + fahrzeug_umbauen(v, strassen, box)
+        neu["configs"][name], bericht[name][ENTZERRT] = _entzerrt(cfg, strassen)
     return neu, bericht
 
 
@@ -1408,12 +1443,17 @@ def bericht_text(bericht, konfig):
     """Kurzfassung für das Log: „gate: 9 Depot, 2 Straße, 1 Profil“ (je Anfahrt und Abfahrt gezählt)."""
     z = {"depot": 0, "strasse": 0, "vorfeld": 0, "profil": 0}
     warten = 0
-    for _typ, an, ab in (bericht.get(konfig) or {}).values():
+    fahrzeuge = dict(bericht.get(konfig) or {})
+    entzerrt = fahrzeuge.pop(ENTZERRT, None)
+    for _typ, an, ab in fahrzeuge.values():
         for e in (an, ab):
             z[e.split("+")[0]] += 1
             warten += e.endswith("+warten")
     text = f"{konfig}: {z['depot']} Depot, {z['strasse']} Straße, {z['vorfeld']} freies Vorfeld, {z['profil']} wie im Profil"
-    return text + (f", {warten} mit {WARTEN_S} s Warten" if warten else "")
+    text += f", {warten} mit {WARTEN_S} s Warten" if warten else ""
+    if isinstance(entzerrt, str):
+        return text + ", Entzerren " + entzerrt
+    return text + (f", Berührungen untereinander {entzerrt[0]:.0f} → {entzerrt[1]:.0f} s" if entzerrt and entzerrt[0] else "")
 
 
 def nase_aus_log(log_text, acf_datei):

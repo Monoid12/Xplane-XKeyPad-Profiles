@@ -1058,6 +1058,7 @@ class Wege:
 
     def flugzeug_gewechselt(self):
         self.zuletzt, self.still_seit = None, None
+        W.AKTIV.clear()
         self.anzeigen()
 
     # ---------------------------------------------------------------- Sicherung der Profildatei
@@ -1160,6 +1161,7 @@ class Wege:
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(e["profil"], f, ensure_ascii=False, indent=1)
             os.replace(tmp, pfad)
+            auftrag["profil"] = e["profil"]
             self.ergebnisse.put(("fertig", auftrag, True, e["text"]))
         except Exception as e:
             self.ergebnisse.put(("fertig", auftrag, None, f"Fehler beim Rechnen ({e})"))
@@ -1301,6 +1303,8 @@ class Wege:
             self._zurueck(datei)
             self.laeuft = False
             self.d_stand.wert = 3
+            W.AKTIV.clear()
+            W.AKTIV.update({k: auftrag[k] for k in ("datei", "profil", "lat", "lon", "psi", "nase")})
             kern.meldung(f"Wege aktiv: {text}", K)
         self.st.v.senden("warte", 3, danach=zurueck)            # SimLoad hat die Datei dann gelesen
 
