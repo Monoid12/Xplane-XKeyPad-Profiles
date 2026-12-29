@@ -5,7 +5,8 @@ Ordner:
                   darin ProfilesV3 (Profile) und Plugins (Plugins)
   Zustand         macOS ~/Library/Application Support/P_Profile               Windows %LOCALAPPDATA%\\P_Profile
                   Register, Originale, Sprache, Update-Helfer, Protokoll
-  Sicherungen     Dokumente/P_Profile_Sicherungen/<Zeitstempel>
+  Sicherungen     Vorschlag Dokumente/P_Profile_Sicherungen/<Zeitstempel>, im Installer frei wählbar
+                  (gemerkt in <Zustand>/einstellungen.json)
   xPilot          macOS ~/Library/Application Support/org.vatsim.xpilot       Windows %APPDATA% oder %LOCALAPPDATA%
                   \\org.vatsim.xpilot (mit XpilotConfig.json)
 
@@ -162,7 +163,77 @@ def private_kennungen():
         return ()
 
 
-SICHERUNGEN = os.path.join(dokumente(), "P_Profile_Sicherungen")
+SICHERUNGEN_VORSCHLAG = os.path.join(dokumente(), "P_Profile_Sicherungen")
+EINSTELLUNGEN = os.path.join(ZUSTAND, "einstellungen.json")
+
+
+def _einstellungen():
+    try:
+        with open(EINSTELLUNGEN, encoding="utf-8") as f:
+            d = json.load(f)
+        return d if isinstance(d, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def sicherungen_wahl():
+    """Gewählter Sicherungsordner, sonst der Vorschlag. Er kann gerade fehlen (Laufwerk nicht verbunden)."""
+    p = _einstellungen().get("sicherungen")
+    return p if isinstance(p, str) and os.path.isabs(p) else SICHERUNGEN_VORSCHLAG
+
+
+def _beschreibbar(ordner):
+    probe = os.path.join(ordner, ".p_probe_%d" % os.getpid())
+    try:
+        with open(probe, "w") as f:
+            f.write("x")
+        os.remove(probe)
+        return True
+    except OSError:
+        return False
+
+
+def sicherungen():
+    """Ordner, in den gesichert wird. Ein selbst gewählter Ordner gilt nur, solange es ihn gibt und er beschreibbar ist;
+    sonst gilt der Vorschlag. So gibt es immer eine Sicherung, und ein fehlendes Laufwerk wird nie als Ordner angelegt."""
+    p = sicherungen_wahl()
+    return p if p == SICHERUNGEN_VORSCHLAG or os.path.isdir(p) and _beschreibbar(p) else SICHERUNGEN_VORSCHLAG
+
+
+def sicherungen_alle():
+    """Alle Ordner, in denen Sicherungen liegen können: jetzige Wahl, frühere Wahlen, Vorschlag."""
+    frueher = _einstellungen().get("sicherungen_frueher")
+    aus = []
+    for p in [sicherungen_wahl(), *(frueher if isinstance(frueher, list) else []), SICHERUNGEN_VORSCHLAG]:
+        if isinstance(p, str) and p not in aus:
+            aus.append(p)
+    return aus
+
+
+def sicherungen_setzen(pfad, xplane=None):
+    """Sicherungsordner merken; None = zurück zum Vorschlag. Gibt "" zurück, sonst den Grund: "schreiben" oder "innen"
+    (der Ordner liegt in X-Plane, bei Stream Deck oder im Zustandsordner und würde sich selbst mitsichern)."""
+    d = _einstellungen()
+    if pfad:
+        pfad = os.path.abspath(pfad)
+        echt = lambda p: os.path.normcase(os.path.realpath(p))
+        if any(echt(pfad) == echt(o) or echt(pfad).startswith(echt(o) + os.sep) for o in (xplane, SD_DATEN, ZUSTAND) if o):
+            return "innen"
+        if not os.path.isdir(pfad) or not _beschreibbar(pfad):
+            return "schreiben"
+    alt = sicherungen_wahl()
+    neu = pfad or SICHERUNGEN_VORSCHLAG
+    if alt != neu:
+        d["sicherungen_frueher"] = [p for p in dict.fromkeys([alt, *(d.get("sicherungen_frueher") or [])]) if p != neu]
+    d["sicherungen"] = neu
+    try:
+        os.makedirs(ZUSTAND, exist_ok=True)
+        with open(EINSTELLUNGEN + ".neu", "w", encoding="utf-8") as f:
+            json.dump(d, f, ensure_ascii=False, indent=1)
+        os.replace(EINSTELLUNGEN + ".neu", EINSTELLUNGEN)
+    except OSError:
+        return "schreiben"
+    return ""
 
 
 def xpilot_ordner():

@@ -17,7 +17,7 @@ Das Register wird vor jeder Änderung geschrieben: Bricht ein Lauf ab, weiß der
 
 Übernahme von v4.x: dateien.txt (art|pfad), Original/ (gleicher Aufbau), installiert.txt, plugins.txt, sprache.txt.
 
-Sicherung: Dokumente/P_Profile_Sicherungen/<Zeitstempel>_<Anlass>/ mit dem Pfad ohne Benutzerordner bzw. Laufwerk
+Sicherung: <Sicherungsordner, siehe orte.sicherungen>/<Zeitstempel>_<Anlass>/ mit dem Pfad ohne Benutzerordner bzw. Laufwerk
 und inhalt.txt (Zeilen „relativer Pfad|Originalpfad“). Gesichert wird Datei für Datei bzw. Profil für Profil, nie
 der ganze Stream-Deck-Profilordner.
 """
@@ -137,7 +137,7 @@ class Sicherung:
     """Ein Sicherungsordner je Lauf, erst beim ersten gesicherten Eintrag angelegt."""
 
     def __init__(self, anlass):
-        self.ordner = os.path.join(orte.SICHERUNGEN, time.strftime("%Y-%m-%d_%H%M%S") + "_" + anlass)
+        self.ordner = os.path.join(orte.sicherungen(), time.strftime("%Y-%m-%d_%H%M%S") + "_" + anlass)
         self.anzahl = 0
 
     def _rel(self, pfad):
@@ -186,9 +186,9 @@ def entfernen(pfad):
 def sicherungen_liste():
     """[(Ordner, Anzeigename)] aller Sicherungen, neueste zuerst (v5 und v4.x)."""
     aus = []
-    if os.path.isdir(orte.SICHERUNGEN):
-        for d in os.listdir(orte.SICHERUNGEN):
-            o = os.path.join(orte.SICHERUNGEN, d)
+    for wurzel in orte.sicherungen_alle():
+        for d in os.listdir(wurzel) if os.path.isdir(wurzel) else ():
+            o = os.path.join(wurzel, d)
             if os.path.exists(os.path.join(o, "inhalt.txt")):
                 aus.append((o, d))
     doku = orte.dokumente()

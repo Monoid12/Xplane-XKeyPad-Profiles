@@ -256,11 +256,14 @@ class Fenster:
             (T("Installiert", "Installed"),
              (alt + (T(" (wird übernommen)", " (will be taken over)") if st["aus_v4"] else "")) if alt else T("noch nichts", "nothing yet"),
              "K.TLabel", None),
+            (T("Sicherungen", "Backups"), self._sicherung_text(),
+             "K.TLabel" if orte.sicherungen() == orte.sicherungen_wahl() else "KWarn.TLabel",
+             (T("Ändern …", "Change …"), self._sicherung_waehlen)),
         ]
         for i, (t, w, stil, kn) in enumerate(karten):
-            self._karte(raster, t, w, stil, kn).grid(row=i // 2, column=i % 2, sticky="nsew", padx=6, pady=6)
+            self._karte(raster, t, w, stil, kn).grid(row=i // 2, column=i % 2, columnspan=2 if i == 4 else 1, sticky="nsew", padx=6, pady=6)
         if st["voraussetzungen"]:
-            self._voraussetzungen(raster, st["voraussetzungen"]).grid(row=2, column=0, columnspan=2, sticky="nsew", padx=6, pady=6)
+            self._voraussetzungen(raster, st["voraussetzungen"]).grid(row=3, column=0, columnspan=2, sticky="nsew", padx=6, pady=6)
         if st["vormerken"]:
             ttk.Label(self.inhalt, text=T("Im Plugin P_Settings vorgemerkte Änderungen werden übernommen.",
                                           "Changes queued in the P_Settings plugin will be applied."),
@@ -298,6 +301,26 @@ class Fenster:
         if o and not self.s.xp_setzen(o):
             self._hinweis(T("In diesem Ordner fehlen Aircraft und Resources.", "This folder has no Aircraft and Resources."))
         self.seite_start()
+
+    def _sicherung_text(self):
+        wahl, gilt = orte.sicherungen_wahl(), orte.sicherungen()
+        if wahl == gilt:
+            return gilt
+        return T(f"{wahl} ist nicht erreichbar. Gesichert wird deshalb nach {gilt}.",
+                 f"{wahl} is not available. Backups go to {gilt} instead.")
+
+    def _sicherung_waehlen(self):
+        start = orte.sicherungen()
+        while not os.path.isdir(start) and os.path.dirname(start) != start:
+            start = os.path.dirname(start)
+        o = filedialog.askdirectory(title=T("Ordner für die Sicherungen wählen", "Choose the backup folder"), initialdir=start)
+        if o:
+            grund = orte.sicherungen_setzen(o, self.s.stand["xp"] if getattr(self.s, "stand", None) else None)
+            self.seite_start()
+            if grund:
+                self._hinweis(T("Dieser Ordner liegt in X-Plane oder bei Stream Deck. Bitte einen Ordner außerhalb wählen.",
+                                "This folder is inside X-Plane or Stream Deck. Please choose a folder outside.") if grund == "innen"
+                              else T("In diesen Ordner kann nicht geschrieben werden.", "This folder is not writable."))
 
     def _spaeter(self):
         helfer.spaeter(self.s.paket.version)
@@ -457,9 +480,9 @@ class Fenster:
     def seite_pruefen(self):
         self._seite = self.seite_pruefen
         self._leeren(T("Prüfen", "Review"), T("Das geschieht beim Installieren. Alles, was ersetzt oder entfernt wird, "
-                                              "kommt vorher in die Sicherung (Dokumente/P_Profile_Sicherungen).",
+                                              "kommt vorher in die Sicherung: ",
                                               "This is what the installation does. Everything replaced or removed is "
-                                              "backed up first (Documents/P_Profile_Sicherungen)."))
+                                              "backed up first: ") + orte.sicherungen())
         self._planliste(self.plan)
         self._knopf(T("Installieren", "Install"), lambda: self._starten("installieren"), "Primaer.TButton")
         self._knopf(T("Zurück", "Back"), self.seite_auswahl, seite="left")
