@@ -2,9 +2,9 @@
 
 Paketdateien (|-getrennt, # = Kommentar):
   VERSION                                  Versionsnummer
-  StreamDeck/profile.txt                   Kürzel | Name | ID XL | ID Plus
+  StreamDeck/profile.txt                   Kürzel | Name | ID XL | ID Plus | ID + XL
   StreamDeck/Profile/<ID>.sdProfile        Profile, Geräte-Kennungen als Platzhalter
-  StreamDeck/Einzelimport/P_<K>_<XL|Plus>.streamDeckProfile   dieselben Profile als Einzeldatei
+  StreamDeck/Einzelimport/P_<K>_<XL|Plus|PlusXL>.streamDeckProfile   dieselben Profile als Einzeldatei
   StreamDeck/Sprache/de|en/*.png           Tastenbilder je Sprache
   StreamDeck/Plugin/local.pprofile.profilwechsel.sdPlugin     Plugin für den automatischen Profilwechsel (ohne
                                            Profile; die trägt der Installer für die installierten Profile ein)
@@ -23,11 +23,19 @@ Paketdateien (|-getrennt, # = Kommentar):
 import json
 import os
 
-PLATZ = {"xl": "@(1)[4057/143/P0PROFILXL000]", "plus": "@(1)[4057/132/P0PROFILPLUS0]"}
+PLATZ = {"xl": "@(1)[4057/143/P0PROFILXL000]", "plus": "@(1)[4057/132/P0PROFILPLUS0]",
+         "plusxl": "@(1)[4057/198/P0PROFILPXL00]"}
 MODELLE_XL = ("20GAT9902", "20GAT9901")
 MODELL_PLUS = "20GBD9901"
-# USB-Produktnummer (Hersteller 4057 = Elgato) → Modell: XL 0x6C und 0x8F, Stream Deck + 0x84
-USB_MODELL = {108: "20GAT9901", 143: "20GAT9902", 132: MODELL_PLUS}
+MODELL_PLUSXL = "20GBX9901"
+# Gerät → (Endung der Profilnamen, Anzeigename, Gerätetyp der Stream-Deck-Software)
+GERAETE = {"xl": ("XL", "Stream Deck XL", 2), "plus": ("Plus", "Stream Deck +", 7), "plusxl": ("PlusXL", "Stream Deck + XL", 13)}
+# Baureihe = Anfang der Modellnummer: So laufen auch neue Ausführungen eines Geräts (20GAT9903, 20GBX9902 …) mit
+BAUREIHE = {"20GAT": "xl", "20GBD": "plus", "20GBX": "plusxl"}
+# Geräte ohne passende Tastenzahl, für eine verständliche Meldung
+ANDERE = {"20GAA": "Stream Deck", "20GBA": "Stream Deck", "20GAI": "Stream Deck Mini", "20GBJ": "Stream Deck Neo", "20GBF": "Stream Deck Pedal"}
+# USB-Produktnummer (Hersteller 4057 = Elgato) → Modell: XL 0x6C und 0x8F, Stream Deck + 0x84, Stream Deck + XL 0xC6
+USB_MODELL = {108: "20GAT9901", 143: "20GAT9902", 132: MODELL_PLUS, 198: MODELL_PLUSXL}
 PLUGIN_UUID = "local.pprofile.profilwechsel"
 
 
@@ -40,13 +48,13 @@ def _zeilen(pfad):
 
 
 class Profil:
-    def __init__(self, kurz, name, xl, plus):
-        self.kurz, self.name, self.xl, self.plus = kurz, name, xl.upper(), plus.upper()
+    def __init__(self, kurz, name, xl, plus, plusxl=""):
+        self.kurz, self.name, self.xl, self.plus, self.plusxl = kurz, name, xl.upper(), plus.upper(), plusxl.upper()
         self.zuordnung = []                 # [(acf, acf_name, konfig, kamera)]
         self.lua = set()                    # Lua-Skripte, die dieses Profil braucht
 
     def ids(self):
-        return {"xl": self.xl, "plus": self.plus}
+        return {g: i for g, i in (("xl", self.xl), ("plus", self.plus), ("plusxl", self.plusxl)) if i}
 
 
 class Paket:
@@ -54,7 +62,7 @@ class Paket:
         self.ordner = os.path.abspath(ordner)
         p = self.pfad
         self.version = open(p("VERSION"), encoding="utf-8").read().strip()
-        self.profile = [Profil(*z[:4]) for z in _zeilen(p("StreamDeck", "profile.txt")) if len(z) >= 4]
+        self.profile = [Profil(*z[:5]) for z in _zeilen(p("StreamDeck", "profile.txt")) if len(z) >= 4]
         self.nach_kurz = {x.kurz: x for x in self.profile}
         for z in _zeilen(p("X-Plane", "zuordnung.txt")):
             if len(z) >= 5 and z[0] in self.nach_kurz:
@@ -100,13 +108,13 @@ class Paket:
         return aus
 
     def alle_ids(self):
-        return {i for x in self.profile for i in (x.xl, x.plus)}
+        return {i for x in self.profile for i in x.ids().values()}
 
     def id_zu_profil(self):
         aus = {}
         for x in self.profile:
-            aus[x.xl] = (x, "xl")
-            aus[x.plus] = (x, "plus")
+            for g, i in x.ids().items():
+                aus[i] = (x, g)
         return aus
 
     def bekannte(self, schluessel):
@@ -147,4 +155,4 @@ class Paket:
         return self.pfad("StreamDeck", "Plugin", PLUGIN_UUID + ".sdPlugin")
 
     def einzelimport(self, kurz, geraet):
-        return self.pfad("StreamDeck", "Einzelimport", f"P_{kurz}_{'XL' if geraet == 'xl' else 'Plus'}.streamDeckProfile")
+        return self.pfad("StreamDeck", "Einzelimport", f"P_{kurz}_{GERAETE[geraet][0]}.streamDeckProfile")

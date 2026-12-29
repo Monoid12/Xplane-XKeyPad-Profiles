@@ -96,6 +96,11 @@ class Sitzung:
             return True
         return False
 
+    def geraet_zuordnen(self, modell, art):
+        """Unbekanntes Stream Deck: Der Nutzer legt fest, welche Profile es bekommt (gemerkt im Register)."""
+        self.reg.daten.setdefault("geraete", {})[modell] = art
+        self.reg.speichern()
+
     def hier(self, pfad):
         """Liegt der Pfad im gewählten X-Plane-Ordner oder bei Stream Deck? Nur dort wird entfernt. Register-Einträge
         eines anderen (verschobenen oder kopierten) X-Plane-Ordners bleiben unberührt stehen."""
@@ -112,9 +117,9 @@ class Sitzung:
 
     def erkennen(self):
         """Stand des Systems für Fenster und Vorschlag."""
-        e = {"xp": self.xp, "sd_ordner": os.path.isdir(orte.SD_PROFILE), "geraete": sd.geraete(orte.SD_PROFILE),
-             "geraete_andere": sd.andere_geraete(orte.SD_PROFILE),
+        e = {"xp": self.xp, "sd_ordner": os.path.isdir(orte.SD_PROFILE), "geraete": sd.geraete(orte.SD_PROFILE, self.reg.daten.get("geraete")),
              "version": self.reg.daten.get("version") or "", "aus_v4": self.reg.aus_v4}
+        e["geraete_andere"], e["geraete_unbekannt"] = sd.andere_geraete(orte.SD_PROFILE, self.reg.daten.get("geraete"))
         e["plugins"] = {k: os.path.isdir(self.plugins_ordner(ordner)) for k, ordner, _p, _n in self.paket.plugins}
         # mitgelieferte Plugins (nur macOS): wählbar, auch wenn sie noch nicht installiert sind
         e["plugins_da"] = dict(e["plugins"])
@@ -126,7 +131,7 @@ class Sitzung:
         e["xpilot"] = orte.xpilot_ordner()
         e["flugzeuge"] = self.flugzeuge() if self.xp else {}
         vorhanden = {pid for pid, _o, _m in sd.alle_profile(orte.SD_PROFILE)}
-        e["sd_installiert"] = {x.kurz for x in self.paket.profile if x.xl in vorhanden or x.plus in vorhanden}
+        e["sd_installiert"] = {x.kurz for x in self.paket.profile if vorhanden & set(x.ids().values())}
         e["vormerken"] = self._vormerken()
         e["voraussetzungen"] = versionen.pruefen(self.xp)
         self.stand = e
@@ -441,12 +446,12 @@ class Sitzung:
             if not wahl["teil"].get(kurz, {}).get("sd", True):
                 continue
             x = pk.nach_kurz[kurz]
-            for geraet in ("xl", "plus"):
-                if geraet not in geraete:
+            for geraet in sd.pk.GERAETE:
+                if geraet not in geraete or geraet not in x.ids():
                     continue
                 pid = x.ids()[geraet]
                 soll.add(pid)
-                name = f"P_{kurz} {'XL' if geraet == 'xl' else 'Plus'}"
+                name = f"P_{kurz} {sd.pk.GERAETE[geraet][0]}"
                 if pid not in vorhanden:
                     plan.append(Schritt("sd", "neu", pid, name, profil=x, geraet=geraet))
                     continue

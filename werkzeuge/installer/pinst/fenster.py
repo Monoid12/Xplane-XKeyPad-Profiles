@@ -13,7 +13,7 @@ import tkinter as tk
 import webbrowser
 from tkinter import filedialog, ttk
 
-from . import orte, helfer
+from . import orte, helfer, streamdeck as sd
 from .ablauf import Sitzung
 from .register import sicherungen_liste
 from .texte import T, setzen as sprache_setzen, sprache
@@ -230,10 +230,13 @@ class Fenster:
         for i in range(2):
             raster.columnconfigure(i, weight=1, uniform="a")
         g = st["geraete"]
-        sd_text = ", ".join(n for k, n in (("xl", "Stream Deck XL"), ("plus", "Stream Deck +")) if k in g)
+        sd_text = ", ".join(v[1] for k, v in sd.pk.GERAETE.items() if k in g)
+        neu_geraet = st["geraete_unbekannt"][0] if st["geraete_unbekannt"] else ""
         if not sd_text and st["geraete_andere"]:
-            sd_fehlt = T("kein Stream Deck XL oder + erkannt, nur: ", "no Stream Deck XL or + found, only: ") + \
+            sd_fehlt = T("kein Stream Deck XL, + oder + XL erkannt, nur: ", "no Stream Deck XL, + or + XL found, only: ") + \
                 ", ".join(st["geraete_andere"])
+        elif sd_text and neu_geraet:
+            sd_text += T(". Dazu ein unbekanntes Gerät: ", ". Also an unknown device: ") + neu_geraet
         elif st["sd_ordner"]:
             sd_fehlt = T("kein Gerät erkannt (Stream-Deck-Software einmal mit angeschlossenem Gerät starten)",
                          "no device found (start the Stream Deck software once with the device connected)")
@@ -243,7 +246,8 @@ class Fenster:
             (T("X-Plane-Ordner", "X-Plane folder"), st["xp"] or T("nicht gefunden – bitte wählen", "not found – please choose"),
              "K.TLabel" if st["xp"] else "KFehler.TLabel", (T("Ändern …", "Change …"), self._xp_waehlen)),
             ("Stream Deck", sd_text or sd_fehlt, "KGut.TLabel" if sd_text else "KWarn.TLabel",
-             None if sd_text else (T("Erneut suchen", "Search again"), self.seite_start)),
+             (T("Gerät zuordnen …", "Assign device …"), lambda: self._geraet_waehlen(neu_geraet)) if neu_geraet
+             else None if sd_text else (T("Erneut suchen", "Search again"), self.seite_start)),
             ("XPPython3", T("installiert – Plugin P_Settings wird eingerichtet", "installed – P_Settings plugin will be set up")
              if st["xpython"] else T("fehlt: SimLoad-Tasten, Türen und automatischer Profilwechsel gehen nur mit "
                                      "XPPython3 (xppython3.readthedocs.io)", "missing: SimLoad keys, doors and automatic "
@@ -270,6 +274,24 @@ class Fenster:
             self._knopf(T("Wiederherstellen …", "Restore …"), self.seite_wiederherstellen, seite="left")
             self._knopf(T("Deinstallieren …", "Uninstall …"), self.seite_deinstallieren, "Gefahr.TButton", seite="left",
                         aktiv=not self.s.reg.leer())
+
+    def _geraet_waehlen(self, modell):
+        """Unbekanntes Stream Deck: Nutzer wählt die Profile, deren Tasten und Regler am besten passen."""
+        f = tk.Toplevel(self.w, background=FLAECHE)
+        f.title("P_Profile")
+        f.transient(self.w)
+        ttk.Label(f, text=T(f"Der Installer kennt das Gerät „{modell}“ noch nicht. Welche Profile sollen darauf installiert werden? "
+                            "Nimm die, deren Tasten und Regler dein Gerät mindestens hat.",
+                            f"The installer does not know the device “{modell}” yet. Which profiles should be installed on it? "
+                            "Choose the ones whose keys and dials your device has at least."),
+                  style="F.TLabel", wraplength=460, justify="left", padding=20).pack()
+        for art, text in (("xl", T("Stream Deck XL: 8 × 4 Tasten", "Stream Deck XL: 8 × 4 keys")),
+                          ("plus", T("Stream Deck +: 4 × 2 Tasten, 4 Regler", "Stream Deck +: 4 × 2 keys, 4 dials")),
+                          ("plusxl", T("Stream Deck + XL: 9 × 4 Tasten, 6 Regler", "Stream Deck + XL: 9 × 4 keys, 6 dials"))):
+            ttk.Button(f, text=text, command=lambda a=art: (f.destroy(), self.s.geraet_zuordnen(modell, a), self.seite_start()),
+                       style="Karte.TButton").pack(fill="x", padx=20, pady=4)
+        ttk.Button(f, text=T("Abbrechen", "Cancel"), command=f.destroy).pack(pady=(8, 16))
+        f.grab_set()
 
     def _xp_waehlen(self):
         o = filedialog.askdirectory(title=T("X-Plane-12-Ordner wählen", "Choose the X-Plane 12 folder"))

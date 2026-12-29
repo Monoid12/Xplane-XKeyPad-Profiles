@@ -6,7 +6,7 @@ Profile liegen unter fester ID (StreamDeck/profile.txt) in ProfilesV3/<ID>.sdPro
      „Zurück“ enthält; der Platz bleibt leer.
   3. Discord- und AeroACARS-Tasten der Startseite nach Wahl behalten oder entfernen.
   4. Tastenbilder ZURÜCK/STUMM/TAUB auf die gewählte Sprache stellen.
-  5. Beim Plugin anmelden: InstalledByPluginUUID, PreconfiguredName („profiles/P_<K>_<XL|Plus>“) und ReadOnly=false
+  5. Beim Plugin anmelden: InstalledByPluginUUID, PreconfiguredName („profiles/P_<K>_<XL|Plus|PlusXL>“) und ReadOnly=false
      in der manifest.json. So wechselt das Plugin auf genau dieses Profil, ohne dass die Stream-Deck-Software eine
      Kopie mit neuer ID anlegt.
 Eigene Profile des Nutzers (andere IDs) werden nie verändert. Kopien, die die Stream-Deck-Software früher vom Plugin
@@ -79,36 +79,51 @@ def _kennungen(sd):
     return aus + [("", k) for k in orte.sd_geraeteliste() + orte.usb_geraete()]
 
 
-def geraete(sd):
-    """{'xl': (Modell, Kennung), 'plus': (Modell, Kennung)} der bekannten Geräte (je Modell die erste echte Kennung).
-    Das Modell steht im Profil; fehlt es, bestimmt es die USB-Produktnummer der Kennung."""
-    je_modell = {}
-    for modell, kennung in _kennungen(sd):
-        modell = modell or pk.USB_MODELL.get(_produkt(kennung), "")
-        if modell:
-            je_modell.setdefault(modell, kennung)
-    aus = {}
-    for modell in pk.MODELLE_XL:
-        if modell in je_modell:
-            aus["xl"] = (modell, je_modell[modell])
-            break
-    if pk.MODELL_PLUS in je_modell:
-        aus["plus"] = (pk.MODELL_PLUS, je_modell[pk.MODELL_PLUS])
-    return aus
-
-
-def andere_geraete(sd):
-    """Bekannte Elgato-Geräte, für die es keine P_-Profile gibt (Modellnummer oder „USB <Nr.>“), für die Meldung im
-    Fenster."""
+def _modelle(sd):
+    """[(Modell, Kennung)] ohne Lücken: Fehlt das Modell, gilt das Modell, das die Stream-Deck-Software in einem anderen
+    Profil zur selben USB-Produktnummer nennt, sonst die eigene Tabelle, sonst „USB <Nr.>“."""
+    alle = _kennungen(sd)
+    gelernt = {_produkt(k): m for m, k in reversed(alle) if m and _produkt(k) is not None}
     aus = []
-    for modell, kennung in _kennungen(sd):
+    for modell, kennung in alle:
         nr = _produkt(kennung)
-        if nr is None or nr in pk.USB_MODELL or modell in (*pk.MODELLE_XL, pk.MODELL_PLUS):
-            continue
-        name = modell or f"USB {nr}"
-        if name not in aus:
-            aus.append(name)
+        modell = modell or gelernt.get(nr) or pk.USB_MODELL.get(nr) or (f"USB {nr}" if nr is not None else "")
+        if modell:
+            aus.append((modell, kennung))
     return aus
+
+
+def geraete(sd, wahl=None):
+    """{'xl': (Modell, Kennung), 'plus': …, 'plusxl': …} der bekannten Geräte (je Modell die erste echte Kennung).
+    Entscheidend ist die Baureihe, nicht die genaue Modellnummer. wahl = {Modell: Gerät}: Zuordnung, die der Nutzer für
+    ein unbekanntes Gerät im Fenster getroffen hat; erkannte Geräte gehen vor."""
+    je_modell = {}
+    for modell, kennung in _modelle(sd):
+        je_modell.setdefault(modell, kennung)
+    aus = {}
+    for modell in sorted(je_modell, key=lambda m: pk.MODELLE_XL.index(m) if m in pk.MODELLE_XL else 9):
+        art = pk.BAUREIHE.get(modell[:5])
+        if art:
+            aus.setdefault(art, (modell, je_modell[modell]))
+    for modell, art in sorted((wahl or {}).items()):
+        if modell in je_modell and art in pk.GERAETE:
+            aus.setdefault(art, (modell, je_modell[modell]))
+    return aus
+
+
+def andere_geraete(sd, wahl=None):
+    """(Namen, Modelle) der Elgato-Geräte ohne P_-Profile: Namen für die Meldung im Fenster; Modelle = die davon, die der
+    Installer gar nicht kennt und die der Nutzer selbst zuordnen kann."""
+    namen, unbekannt = [], []
+    for modell, kennung in _modelle(sd):
+        if _produkt(kennung) is None or modell[:5] in pk.BAUREIHE or modell in (wahl or {}):
+            continue
+        name = pk.ANDERE.get(modell[:5])
+        if not name and modell not in unbekannt:
+            unbekannt.append(modell)
+        if (name or modell) not in namen:
+            namen.append(name or modell)
+    return namen, unbekannt
 
 
 def _seiten_dateien(ordner):
@@ -236,11 +251,13 @@ def geraet_eintragen(ordner, ersetzen):
                     os.replace(tmp, p)
 
 
-def anmelden(ordner, kurz, geraet):
+def anmelden(ordner, kurz, geraet, modell=""):
     mf = os.path.join(ordner, "manifest.json")
     m = lesen(mf)
+    if modell and modell not in pk.MODELLE_XL and not modell.startswith("USB "):
+        m["Device"]["Model"] = modell                        # andere Ausführung derselben Baureihe
     m.update({"InstalledByPluginUUID": pk.PLUGIN_UUID,
-              "PreconfiguredName": f"profiles/P_{kurz}_{'XL' if geraet == 'xl' else 'Plus'}", "ReadOnly": False})
+              "PreconfiguredName": f"profiles/P_{kurz}_{pk.GERAETE[geraet][0]}", "ReadOnly": False})
     schreiben(mf, m)
 
 
@@ -257,7 +274,7 @@ def profil_einspielen(paket, profil, geraet, sd, geraete, weg_tasten, aero, disc
     plugin_tasten_entfernen(tmp, weg_tasten)
     zusatztasten(tmp, aero, discord)
     sprache(tmp, spr, paket.pfad("StreamDeck", "Sprache"))
-    anmelden(tmp, profil.kurz, geraet)
+    anmelden(tmp, profil.kurz, geraet, geraete[geraet][0])
     if os.path.exists(z):
         shutil.rmtree(z)
     os.replace(tmp, z)
@@ -277,11 +294,11 @@ def plugin_einspielen(paket, ziel_plugins, installiert):
     m = lesen(os.path.join(tmp, "manifest.json"))
     eintraege, namen = [], []
     for kurz, geraet in installiert:
-        name = f"profiles/P_{kurz}_{'XL' if geraet == 'xl' else 'Plus'}"
+        name = f"profiles/P_{kurz}_{pk.GERAETE[geraet][0]}"
         datei = paket.einzelimport(kurz, geraet)
         if os.path.exists(datei):
             shutil.copy2(datei, os.path.join(tmp, name + ".streamDeckProfile"))
-        eintraege.append({"Name": name, "DeviceType": 2 if geraet == "xl" else 7, "Readonly": False,
+        eintraege.append({"Name": name, "DeviceType": pk.GERAETE[geraet][2], "Readonly": False,
                           "DontAutoSwitchWhenInstalled": True, "AutoInstall": False})
         namen.append(name)
     m["Profiles"] = eintraege
