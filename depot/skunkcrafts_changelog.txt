@@ -1,3 +1,8 @@
+5.3.7
+- New: Stream Deck + XL (36 keys, 6 dials): own profiles for all 74 aircraft. Pages and keys as on the Stream Deck XL, plus a ninth column with autopilot keys and the dials of the Stream Deck +. More dials are on the following pages.
+- Installer, device detection: it only accepted a fixed list of model numbers and therefore rejected the Stream Deck + XL. It now goes by the model series, so other versions of the XL, + and + XL work as well. If the installer does not know a device at all, you can assign it to a set of profiles yourself with “Assign device …”.
+- Automatic profile switching: also works on the Stream Deck + XL.
+
 5.3.6
 - Camera views: on some computers the view keys did nothing, reported for the Falcon 8X. When switched on for the first time, X-Camera creates a file with a single view, and the installer kept it as if it were your own. It now replaces it with our views and keeps the original. If you created several views yourself, they stay as before. If you are affected, just run the installer once.
 - Camera views: pilot and copilot now sit at the eye height given by the aircraft developer.

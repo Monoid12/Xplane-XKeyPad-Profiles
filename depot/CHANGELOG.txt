@@ -1,6 +1,15 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.3.7 – 29.12.2026
+  - Neu: Stream Deck + XL (36 Tasten, 6 Drehregler): eigene Profile für alle 74 Flugzeuge. Seiten und Tasten wie beim
+    Stream Deck XL, dazu eine neunte Spalte mit Autopilot-Tasten und die Regler des Stream Deck +. Weitere Regler
+    liegen auf den nächsten Seiten.
+  - Installer, Geräteerkennung: Er erkannte bisher nur fest eingetragene Modellnummern und wies das Stream Deck + XL
+    deshalb ab. Jetzt entscheidet die Baureihe, damit laufen auch andere Ausführungen von XL, + und + XL. Kennt der
+    Installer ein Gerät gar nicht, lässt es sich mit „Gerät zuordnen …“ selbst einem Profilsatz zuweisen.
+  - Automatischer Profilwechsel: gilt auch für das Stream Deck + XL.
+
 Version 5.3.6 – 28.12.2026
   - Kamerasichten: Auf manchen Rechnern taten die Sichttasten nichts, gemeldet bei der Falcon 8X. X-Camera legt beim
     ersten Einschalten selbst eine Datei mit nur einer Sicht an, und der Installer ließ sie als eigene Datei stehen. Er

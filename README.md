@@ -1,11 +1,11 @@
 # P_ Profiles – Stream Deck profiles for X-Plane 12
 
-Profiles for the **Elgato Stream Deck XL** and **Stream Deck +** with the X-Plane plugin **X-KeyPad**
-(Stick and Rudder Studios): 74 aircraft, 128 profiles – airliners, business jets and general aviation.
+Profiles for the **Elgato Stream Deck XL**, **Stream Deck +** and **Stream Deck + XL** with the X-Plane plugin **X-KeyPad**
+(Stick and Rudder Studios): 74 aircraft, 192 profiles – airliners, business jets and general aviation.
 
 - **Keys as in the cockpit:** on every page the keys sit where the switches are in the cockpit of that aircraft.
 - **Same structure everywhere:** the same home page and system groups, camera views 1–15.
-- **Automatic profile switch:** when an aircraft loads, XL and Stream Deck + switch to its profile by themselves.
+- **Automatic profile switch:** when an aircraft loads, all Stream Decks switch to its profile by themselves.
 - **SimLoad profiles for all aircraft** and the plugin **P_Settings** (XPPython3) with a settings window in X-Plane,
   English or German.
 - Installer for macOS and Windows, handbook in English and German.
@@ -35,7 +35,7 @@ The aircraft themselves are not included. Details: handbook, chapter 2. The Wind
 on Windows.
 
 ## Deutsch
-Stream-Deck-Profile (XL + Stream Deck +) für X-Plane 12 mit X-KeyPad: 74 Flugzeuge, 128 Profile, Tasten wie im
+Stream-Deck-Profile (XL, + und + XL) für X-Plane 12 mit X-KeyPad: 74 Flugzeuge, 192 Profile, Tasten wie im
 Cockpit, automatischer Profilwechsel, SimLoad-Profile für alle Flugzeuge. Download unter Releases. Zip entpacken und
 den Installer starten; Updates über den SkunkCrafts Updater. Ausführliche Anleitung: Handbuch im Paket.
 

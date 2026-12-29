@@ -1,9 +1,9 @@
 P_ Profiles for X-Plane 12 – version 5.3.3
-Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as in the cockpit
+Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
 
-74 aircraft, 128 profiles (64 each for Stream Deck XL and Stream Deck +)
+74 aircraft, 192 profiles (64 each for Stream Deck XL, + and + XL)
 
  Airliners
   Zibo / LevelUp 737-800 Zibo, 737-600, 737-700, 737-800, 737-900, 737-900ER (LevelUp)
@@ -38,7 +38,7 @@ Stream Deck profiles (Stream Deck XL + Stream Deck +) with X-KeyPad – keys as 
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v5.3.3_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v5.3.7_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+
@@ -59,7 +59,7 @@ INSTALLATION
             your PC": "More info" › "Run anyway"
 5. Choose the language, check profiles, plugins, scripts and options, look at the decisions,
    then "Install".
-6. When an aircraft loads, XL and Stream Deck + switch to its profile by themselves.
+6. When an aircraft loads, all Stream Decks switch to its profile by themselves.
 
 The installer places the package as "X-Plane 12/Resources/plugins/P_Profile" (for updates).
 It keeps files and profiles you changed yourself (the new version is placed next to them as

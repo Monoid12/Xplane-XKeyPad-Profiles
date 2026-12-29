@@ -4,7 +4,7 @@
  * Liest alle 2 s über die X-Plane-Web-API (http://localhost:8086) den Text-Dataref P_Steuerung/profil, den das
  * XPPython3-Plugin P_Steuerung beim Laden eines Flugzeugs setzt (Profilkürzel, z. B. „B738“; leer = nicht wechseln).
  * Ändert sich der Wert, wechselt jedes angeschlossene Stream Deck XL auf „profiles/P_<Kürzel>_XL“ und jedes
- * Stream Deck + auf „profiles/P_<Kürzel>_Plus“. Gewechselt wird nur auf Profile, die dieses Plugin mitbringt
+ * Stream Deck + auf „profiles/P_<Kürzel>_Plus“, jedes Stream Deck + XL auf „profiles/P_<Kürzel>_PlusXL“. Gewechselt wird nur auf Profile, die dieses Plugin mitbringt
  * (Liste PROFILE in profile.json, Vorgabe der Stream-Deck-Software). Protokoll: logs/profilwechsel.log.
  */
 import fs from "node:fs";
@@ -15,7 +15,9 @@ const ORDNER = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const API = "http://localhost:8086/api/v3";
 const DATAREF = "P_Steuerung/profil";
 const TAKT_MS = 2000;
-const GERAET = { 2: "XL", 7: "Plus" };                 // Stream-Deck-Gerätetyp → Endung des Profilnamens
+const GERAET = { 2: "XL", 7: "Plus", 13: "PlusXL" };                 // Stream-Deck-Gerätetyp → Endung des Profilnamens
+// Unbekannter Gerätetyp: nach Tastenfeld, das die Stream-Deck-Software meldet
+const nachFeld = (f) => !f ? "" : f.columns >= 9 && f.rows >= 4 ? "PlusXL" : f.columns === 8 && f.rows >= 4 ? "XL" : f.columns === 4 && f.rows === 2 ? "Plus" : "";
 const PROFILE = new Set(JSON.parse(fs.readFileSync(path.join(ORDNER, "profile.json"), "utf8")));
 
 fs.mkdirSync(path.join(ORDNER, "logs"), { recursive: true });
@@ -29,7 +31,8 @@ const arg = {};
 for (let i = 2; i < process.argv.length - 1; i += 2) arg[process.argv[i]] = process.argv[i + 1];
 const info = JSON.parse(arg["-info"] || "{}");
 const geraete = new Map();                             // Geräte-ID → Typ
-for (const g of info.devices || []) geraete.set(g.id, g.type);
+const felder = new Map();                              // Geräte-ID → Tastenfeld
+for (const g of info.devices || []) { geraete.set(g.id, g.type); felder.set(g.id, g.size); }
 
 const ws = new WebSocket(`ws://127.0.0.1:${arg["-port"]}`);
 ws.onopen = () => {
@@ -40,6 +43,7 @@ ws.onmessage = (ev) => {
   const m = JSON.parse(ev.data);
   if (m.event === "deviceDidConnect") {
     geraete.set(m.device, m.deviceInfo?.type);
+    felder.set(m.device, m.deviceInfo?.size);
     zuletzt = "";                                      // neu angestecktes Gerät bekommt das Profil beim nächsten Takt
   } else if (m.event === "deviceDidDisconnect") {
     geraete.delete(m.device);
@@ -49,7 +53,7 @@ ws.onclose = () => process.exit(0);
 
 function wechseln(kuerzel) {
   for (const [id, typ] of geraete) {
-    const endung = GERAET[typ];
+    const endung = GERAET[typ] || nachFeld(felder.get(id));
     if (!endung) continue;
     const profil = `profiles/P_${kuerzel}_${endung}`;
     if (!PROFILE.has(profil)) {
