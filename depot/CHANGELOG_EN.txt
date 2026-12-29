@@ -1,6 +1,15 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.4 – 29 December 2026
+  - New layout for the Stream Deck + XL: Every page with dials now also carries the keys that belong to them:
+    the COM or RADIO keys with the radio dials, the LIGHTS keys with the brightness dials, the engine keys with
+    the thrust dials. They sit in the same places as in the folder of that group. START is always at the top
+    right, next to the autopilot column. The volume of COM 1 and COM 2 is on the radio page as well, and the COM
+    folder shows the radio dials too.
+  - Installer, backup folder: You can choose the folder for backups on the start page under “Backups”. Without a
+    choice it stays “Documents/P_Profile_Sicherungen”; existing backups stay where they are and are still found.
+
 Version 5.3.7 – 29 December 2026
   - New: Stream Deck + XL (36 keys, 6 dials): own profiles for all 74 aircraft. Pages and keys as on the Stream Deck
     XL, plus a ninth column with autopilot keys and the dials of the Stream Deck +. More dials are on the following

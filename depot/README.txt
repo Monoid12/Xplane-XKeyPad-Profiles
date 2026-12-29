@@ -1,4 +1,4 @@
-P_ Profiles for X-Plane 12 – version 5.3.3
+P_ Profiles for X-Plane 12 – version 5.4
 Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
@@ -38,7 +38,7 @@ Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in t
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v5.3.7_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v5.4_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+
@@ -64,8 +64,9 @@ INSTALLATION
 The installer places the package as "X-Plane 12/Resources/plugins/P_Profile" (for updates).
 It keeps files and profiles you changed yourself (the new version is placed next to them as
 ".p_neu") and never touches your own Stream Deck profiles. Everything it replaces or removes is
-backed up first to Documents/P_Profile_Sicherungen. Running it again adds profiles or changes the
-selection.
+backed up first to the folder shown under “Backups” on the start page (suggested:
+Documents/P_Profile_Sicherungen, you can choose another one). Running it again adds profiles or
+changes the selection.
 
 MOVING UP FROM VERSION 4
 The update arrives as usual via the SkunkCrafts Updater. The installer takes over the previous

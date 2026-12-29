@@ -1,6 +1,16 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.4 – 29.12.2026
+  - Neuer Aufbau für das Stream Deck + XL: Jede Seite mit Reglern trägt jetzt auch die Tasten, die dazugehören:
+    bei den Funkreglern die Tasten der Gruppe COM bzw. RADIO, bei der Helligkeit die Tasten der Gruppe LIGHTS,
+    beim Schub die der Triebwerke. Sie liegen an denselben Plätzen wie im Ordner der Gruppe. START liegt immer
+    oben rechts neben der Autopilot-Spalte. Die Lautstärke von COM 1 und COM 2 sitzt mit auf der Funkseite, und
+    auch der Ordner COM zeigt die Funkregler.
+  - Installer, Sicherungsordner: Der Ordner für die Sicherungen ist auf der Startseite unter „Sicherungen“ frei
+    wählbar. Ohne Auswahl bleibt es bei „Dokumente/P_Profile_Sicherungen“; vorhandene Sicherungen bleiben liegen
+    und werden weiter gefunden.
+
 Version 5.3.7 – 29.12.2026
   - Neu: Stream Deck + XL (36 Tasten, 6 Drehregler): eigene Profile für alle 74 Flugzeuge. Seiten und Tasten wie beim
     Stream Deck XL, dazu eine neunte Spalte mit Autopilot-Tasten und die Regler des Stream Deck +. Weitere Regler

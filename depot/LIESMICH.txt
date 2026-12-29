@@ -1,4 +1,4 @@
-P_-Profile für X-Plane 12 – Version 5.3.7
+P_-Profile für X-Plane 12 – Version 5.4
 Stream-Deck-Profile (Stream Deck XL, + und + XL) mit X-KeyPad – Tasten wie im Cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (English: see README.txt)
@@ -38,7 +38,7 @@ Stream-Deck-Profile (Stream Deck XL, + und + XL) mit X-KeyPad – Tasten wie im 
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
   RSG            DA40 NG
 
-Ausführliche Anleitung mit jeder Seite und jeder Taste: Handbuch_P_Profile_v5.3.7.pdf
+Ausführliche Anleitung mit jeder Seite und jeder Taste: Handbuch_P_Profile_v5.4.pdf
 
 VORAUSSETZUNGEN
   Pflicht:  X-Plane 12, Stream-Deck-Software (ab 7.1), X-KeyPad (registriert), FlyWithLua NG+
@@ -59,13 +59,14 @@ INSTALLATION
             durch Windows geschützt“: „Weitere Informationen“ › „Trotzdem ausführen“
 5. Sprache wählen, Profile, Plugins, Skripte und Optionen prüfen, Entscheidungen ansehen,
    dann „Installieren“.
-6. Beim Laden eines Flugzeugs wechseln XL und Stream Deck + selbst auf dessen Profil.
+6. Beim Laden eines Flugzeugs wechseln alle Stream Decks selbst auf dessen Profil.
 
 Der Installer legt das Paket als „X-Plane 12/Resources/plugins/P_Profile“ ab (für Updates).
 Selbst geänderte Dateien und Profile behält er (die neue Fassung liegt daneben als „.p_neu“),
 eigene Stream-Deck-Profile fasst er nie an. Alles, was er ersetzt oder entfernt, sichert er
-vorher nach Dokumente/P_Profile_Sicherungen. Ein erneuter Aufruf installiert nach oder ändert
-die Auswahl.
+vorher in den Ordner, der auf der Startseite unter „Sicherungen“ steht (Vorschlag:
+Dokumente/P_Profile_Sicherungen, frei wählbar). Ein erneuter Aufruf installiert nach oder
+ändert die Auswahl.
 
 UMSTIEG VON VERSION 4
 Das Update kommt wie gewohnt über den SkunkCrafts Updater. Der Installer übernimmt die bisherige
