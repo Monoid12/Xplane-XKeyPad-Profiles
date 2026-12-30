@@ -1,9 +1,9 @@
-P_ Profiles for X-Plane 12 – version 5.4
+P_ Profiles for X-Plane 12 – version 5.5
 Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
 
-74 aircraft, 192 profiles (64 each for Stream Deck XL, + and + XL)
+75 aircraft, 195 profiles (65 each for Stream Deck XL, + and + XL)
 
  Airliners
   Zibo / LevelUp 737-800 Zibo, 737-600, 737-700, 737-800, 737-900, 737-900ER (LevelUp)
@@ -36,9 +36,10 @@ Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in t
   CIS            Seneca II (3- and 2-blade)
   PAE            Bonanza G36, Bonanza A36 Analog/Glass
   Thranda        V35B Bonanza, C208 Caravan, Grand Caravan, Amphibian, GC Amphibian
+                 Pilatus PC-12
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v5.4_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v5.5_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+

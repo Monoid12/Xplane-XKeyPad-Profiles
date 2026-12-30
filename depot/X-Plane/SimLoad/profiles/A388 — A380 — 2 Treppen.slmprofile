@@ -3192,5 +3192,53 @@
    ],
    "staff": []
   }
+ },
+ "gpu": {
+  "mode": "slm",
+  "connect": [
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_1",
+    "value": 1
+   },
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_2",
+    "value": 1
+   },
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_3",
+    "value": 1
+   },
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_4",
+    "value": 1
+   }
+  ],
+  "disconnect": [
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_1",
+    "value": 0
+   },
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_2",
+    "value": 0
+   },
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_3",
+    "value": 0
+   },
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_4",
+    "value": 0
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "fbw/A32NX_EXT_PWR_AVAIL_1",
+    "op": ">=",
+    "value": 1
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

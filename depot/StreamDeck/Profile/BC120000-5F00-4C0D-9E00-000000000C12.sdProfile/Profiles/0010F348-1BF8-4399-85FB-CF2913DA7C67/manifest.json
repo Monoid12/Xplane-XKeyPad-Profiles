@@ -1,0 +1,85 @@
+{
+ "Controllers": [
+  {
+   "Actions": {
+    "1,0": {
+     "ActionID": "177a32b9-2df0-4658-9c90-a48734162cd2",
+     "Encoder": {},
+     "LinkedTitle": false,
+     "Name": "X-KeyPad Key",
+     "Plugin": {
+      "Name": "X-KeyPad",
+      "UUID": "com.stickandrudderstudios.x-keypad",
+      "Version": "1.7.0.6"
+     },
+     "Resources": null,
+     "Settings": {
+      "KeyName": "PC DOORS CABIN DOOR"
+     },
+     "State": 0,
+     "States": [
+      {
+       "FontFamily": "",
+       "FontSize": 18,
+       "FontStyle": "",
+       "FontUnderline": false,
+       "OutlineThickness": 2,
+       "ShowTitle": true,
+       "TitleAlignment": "middle",
+       "TitleColor": "#EBEEF2"
+      }
+     ],
+     "UUID": "com.stickandrudderstudios.x-keypad.launch"
+    },
+    "3,0": {
+     "ActionID": "56cb259f-0847-42d9-9764-557761338357",
+     "Encoder": {},
+     "LinkedTitle": false,
+     "Name": "X-KeyPad Key",
+     "Plugin": {
+      "Name": "X-KeyPad",
+      "UUID": "com.stickandrudderstudios.x-keypad",
+      "Version": "1.7.0.6"
+     },
+     "Resources": null,
+     "Settings": {
+      "KeyName": "PC DOORS CARGO DOOR"
+     },
+     "State": 0,
+     "States": [
+      {
+       "FontFamily": "",
+       "FontSize": 18,
+       "FontStyle": "",
+       "FontUnderline": false,
+       "OutlineThickness": 2,
+       "ShowTitle": true,
+       "TitleAlignment": "middle",
+       "TitleColor": "#EBEEF2"
+      }
+     ],
+     "UUID": "com.stickandrudderstudios.x-keypad.launch"
+    },
+    "7,0": {
+     "ActionID": "26778f34-039f-4aa7-8133-3fbeb13c276c",
+     "LinkedTitle": false,
+     "Name": "Parent Folder",
+     "Resources": null,
+     "Settings": {},
+     "State": 0,
+     "States": [
+      {
+       "Image": "Images/start.png",
+       "ShowTitle": false,
+       "Title": ""
+      }
+     ],
+     "UUID": "com.elgato.streamdeck.profile.backtoparent"
+    }
+   },
+   "Type": "Keypad"
+  }
+ ],
+ "Icon": "",
+ "Name": ""
+}

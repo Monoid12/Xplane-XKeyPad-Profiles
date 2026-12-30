@@ -3,6 +3,7 @@
 --   Datarefs (Int) P_F8/fgp/spd_1 … spd_5, hdg_…, alt_…, vs_…   Bildnummer je Ziffernplatz, von links nach rechts
 --   Die Bildnummern liefert X-KeyPad (X-KeyPad-LUA_Falcon8X.json) in SRS/X-KeyPad/lua/p_f8_bilder:
 --   0–9 Ziffer, 10 Minus, 11 leer; +12 = dasselbe mit Punkt rechts.
+-- Steht der Wähler MAN/FMS am FGP auf FMS, bleibt die Anzeige SPEED leer wie das Fenster im Cockpit.
 -- Die Falcon führt die gewählten Werte in den X-Plane-Datarefs sim/cockpit2/autopilot/… Das Skript liest sie nur.
 -- X-KeyPad wird nach dem Anlegen einmal nachgeladen, damit die Konfiguration die eigenen Datarefs findet.
 -- Erkannt wird das Flugzeug am .acf-Namen; in anderen Flugzeugen ist das Skript untätig.
@@ -15,6 +16,7 @@ if string.lower(AIRCRAFT_FILENAME) == "falcon8x.acf" then
     local w = { spd = dataref_table(AP .. "airspeed_dial_kts_mach"), mach = dataref_table(AP .. "airspeed_is_mach"),
                 hdg = dataref_table(AP .. "heading_dial_deg_mag_pilot"), alt = dataref_table(AP .. "altitude_dial_ft"),
                 vs = dataref_table(AP .. "vvi_dial_fpm") }
+    local WAEHLER = "aerobask/otto/knob_at_man_fms"       -- 0 MAN, 1 FMS; das Flugzeug legt ihn erst beim Laden an
     local platz, gezeigt = {}, {}
     for f in pairs(RUECK) do
         platz[f] = {}
@@ -28,7 +30,9 @@ if string.lower(AIRCRAFT_FILENAME) == "falcon8x.acf" then
 
     local function texte()                                -- Inhalt der vier Anzeigen
         local spd
-        if w.mach[0] > 0.5 then
+        if w.fms and w.fms[0] > 0.5 then
+            spd = ""                                                              -- FMS führt die Fahrt
+        elseif w.mach[0] > 0.5 then
             spd = string.gsub(string.format("%.3f", w.spd[0]), "^0", "")          -- .870
         else
             spd = string.format("%d", math.floor(w.spd[0] + 0.5))
@@ -59,6 +63,7 @@ if string.lower(AIRCRAFT_FILENAME) == "falcon8x.acf" then
             if XPLMFindDataRef(BILDER) == nil then return end
             bilder = dataref_table(BILDER)
         end
+        if w.fms == nil and XPLMFindDataRef(WAEHLER) ~= nil then w.fms = dataref_table(WAEHLER) end
         local neu = bilder[0] ~= erstes
         erstes = bilder[0]
         for f, text in pairs(texte()) do

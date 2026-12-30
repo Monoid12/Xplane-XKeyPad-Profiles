@@ -3192,5 +3192,27 @@
    ],
    "staff": []
   }
+ },
+ "gpu": {
+  "mode": "slm",
+  "connect": [
+   {
+    "cmd": "laminar/B747/electrical/connect_power"
+   }
+  ],
+  "disconnect": [
+   {
+    "cmd": "laminar/B747/electrical/connect_power"
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "laminar/B747/electrical/ext_pwr1_avail",
+    "op": ">=",
+    "value": 1
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

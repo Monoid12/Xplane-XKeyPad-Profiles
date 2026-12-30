@@ -1,0 +1,171 @@
+{
+ "Controllers": [
+  {
+   "Actions": {
+    "0,0": {
+     "ActionID": "1b81ea8b-696c-414f-927f-e6023b3cb691",
+     "Actions": [
+      {
+       "Actions": [
+        {
+         "ActionID": "6c1239dd-1bcb-49d1-a276-a90fc81d529d",
+         "LinkedTitle": true,
+         "Name": "Switch Profile",
+         "Plugin": {
+          "Name": "Switch Profile",
+          "UUID": "com.elgato.streamdeck.profile.rotate",
+          "Version": "1.0"
+         },
+         "Resources": null,
+         "Settings": {
+          "DeviceUUID": "@(1)[4057/143/P0PROFILXL000]",
+          "PageIndex": 4,
+          "ProfileUUID": "bc120000-5f00-4c0d-9e00-000000000c12"
+         },
+         "State": 0,
+         "States": [
+          {}
+         ],
+         "UUID": "com.elgato.streamdeck.profile.rotate"
+        },
+        {
+         "ActionID": "f61f1b93-562b-49af-941d-84e9d1958e9d",
+         "LinkedTitle": true,
+         "Name": "Switch Profile",
+         "Plugin": {
+          "Name": "Switch Profile",
+          "UUID": "com.elgato.streamdeck.profile.rotate",
+          "Version": "1.0"
+         },
+         "Resources": null,
+         "Settings": {
+          "DeviceUUID": "@(1)[4057/132/P0PROFILPLUS0]",
+          "PageIndex": 6,
+          "ProfileUUID": "bc120000-5f00-4c0d-9e00-0000000b1c12"
+         },
+         "State": 0,
+         "States": [
+          {}
+         ],
+         "UUID": "com.elgato.streamdeck.profile.rotate"
+        }
+       ]
+      },
+      {
+       "Actions": []
+      }
+     ],
+     "LinkedTitle": false,
+     "Name": "Multi Action",
+     "Plugin": {
+      "Name": "Multi Action",
+      "UUID": "com.elgato.streamdeck.multiactions",
+      "Version": "1.0"
+     },
+     "Resources": null,
+     "Settings": {},
+     "State": 0,
+     "States": [
+      {
+       "Image": "Images/w_pfd.png",
+       "ShowTitle": false,
+       "Title": ""
+      }
+     ],
+     "UUID": "com.elgato.streamdeck.multiactions.routine"
+    },
+    "1,0": {
+     "ActionID": "17c8c677-873b-4c7f-986d-584be2601588",
+     "Actions": [
+      {
+       "Actions": [
+        {
+         "ActionID": "1a46e0b7-5bd9-41f4-a071-d2bc134ec784",
+         "LinkedTitle": true,
+         "Name": "Switch Profile",
+         "Plugin": {
+          "Name": "Switch Profile",
+          "UUID": "com.elgato.streamdeck.profile.rotate",
+          "Version": "1.0"
+         },
+         "Resources": null,
+         "Settings": {
+          "DeviceUUID": "@(1)[4057/143/P0PROFILXL000]",
+          "PageIndex": 5,
+          "ProfileUUID": "bc120000-5f00-4c0d-9e00-000000000c12"
+         },
+         "State": 0,
+         "States": [
+          {}
+         ],
+         "UUID": "com.elgato.streamdeck.profile.rotate"
+        },
+        {
+         "ActionID": "fa4fe33d-fb23-40be-949c-be8e6773af2a",
+         "LinkedTitle": true,
+         "Name": "Switch Profile",
+         "Plugin": {
+          "Name": "Switch Profile",
+          "UUID": "com.elgato.streamdeck.profile.rotate",
+          "Version": "1.0"
+         },
+         "Resources": null,
+         "Settings": {
+          "DeviceUUID": "@(1)[4057/132/P0PROFILPLUS0]",
+          "PageIndex": 6,
+          "ProfileUUID": "bc120000-5f00-4c0d-9e00-0000000b1c12"
+         },
+         "State": 0,
+         "States": [
+          {}
+         ],
+         "UUID": "com.elgato.streamdeck.profile.rotate"
+        }
+       ]
+      },
+      {
+       "Actions": []
+      }
+     ],
+     "LinkedTitle": false,
+     "Name": "Multi Action",
+     "Plugin": {
+      "Name": "Multi Action",
+      "UUID": "com.elgato.streamdeck.multiactions",
+      "Version": "1.0"
+     },
+     "Resources": null,
+     "Settings": {},
+     "State": 0,
+     "States": [
+      {
+       "Image": "Images/w_mfd.png",
+       "ShowTitle": false,
+       "Title": ""
+      }
+     ],
+     "UUID": "com.elgato.streamdeck.multiactions.routine"
+    },
+    "7,0": {
+     "ActionID": "8efd9689-c999-4d4f-aae0-d5b1ac94b6c7",
+     "LinkedTitle": false,
+     "Name": "Parent Folder",
+     "Resources": null,
+     "Settings": {},
+     "State": 0,
+     "States": [
+      {
+       "Image": "Images/start.png",
+       "ShowTitle": false,
+       "Title": ""
+      }
+     ],
+     "UUID": "com.elgato.streamdeck.profile.backtoparent"
+    }
+   },
+   "Type": "Keypad"
+  }
+ ],
+ "Icon": "",
+ "Name": ""
+}
