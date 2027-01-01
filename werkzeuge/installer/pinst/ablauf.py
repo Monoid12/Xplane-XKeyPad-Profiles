@@ -203,6 +203,8 @@ class Sitzung:
         for k, _o, _p, _n in self.paket.plugins:
             vorh = st["plugins"].get(k, False)
             gemerkt = (alt.get("plugins") or {}).get(k)
+            if k == "xc" and not gemerkt and "xc" in (alt.get("plugins_fehlten") or []):
+                gemerkt = None                                # X-Camera fehlte damals, war also nicht abgewählt: nachgerüstet = vorbelegt
             plugins[k] = st["plugins_da"].get(k, False) if gemerkt is None else (gemerkt and vorh)
         lua = set(alt.get("lua") or [])
         for datei, _de, _en, fuer in self.paket.lua:
@@ -559,6 +561,7 @@ class Sitzung:
         # Register, Helfer
         self.reg.daten["version"] = pk.version
         self.reg.daten["wahl"] = {"profile": sorted(wahl["profile"]), "plugins": wahl["plugins"],
+                                  "plugins_fehlten": sorted(k for k, da in self.stand["plugins_da"].items() if not da),
                                   "lua": sorted(wahl["lua"]), "aero": wahl["aero"], "discord": wahl["discord"],
                                   "profilwechsel": wahl["profilwechsel"], "helfer": wahl["helfer"]}
         self.reg.speichern()

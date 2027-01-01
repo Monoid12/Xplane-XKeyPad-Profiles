@@ -403,6 +403,8 @@ class Fenster:
                 zusatz = T(" (nur macOS)", " (macOS only)")
             else:
                 zusatz = "" if vorh else T(" (nicht installiert)", " (not installed)")
+            if k == "xc":                                        # Haken gilt für Tasten und Sichten
+                zusatz = T(" (Tasten und Kamerasichten)", " (keys and camera views)") + zusatz
             cb = ttk.Checkbutton(r, text=name + zusatz,
                                  variable=v, style="F.TCheckbutton")
             cb.pack(anchor="w")
