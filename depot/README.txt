@@ -1,4 +1,4 @@
-P_ Profiles for X-Plane 12 – version 5.5
+P_ Profiles for X-Plane 12 – version 5.6
 Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in the cockpit
 © 2026 Michael Damhorst · CC BY-NC-SA 4.0
 (Deutsch: siehe LIESMICH.txt)
@@ -39,7 +39,7 @@ Stream Deck profiles (Stream Deck XL, + and + XL) with X-KeyPad – keys as in t
                  Pilatus PC-12
   RSG            DA40 NG
 
-Full manual with every page and every key: Handbook_P_Profiles_v5.5_EN.pdf
+Full manual with every page and every key: Handbook_P_Profiles_v5.6_EN.pdf
 
 REQUIREMENTS
   Required: X-Plane 12, Stream Deck software (7.1 or later), X-KeyPad (registered), FlyWithLua NG+

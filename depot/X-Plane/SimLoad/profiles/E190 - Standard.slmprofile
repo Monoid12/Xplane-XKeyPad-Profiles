@@ -30,6 +30,11 @@
    "at": {
     "x": -1.659999966621399,
     "z": 5.170000076293945
+   },
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/doors/front_main",
+    "state_dref": "XCrafts/doors/front_main",
+    "state_open_min": 0.98
    }
   },
   {
@@ -42,6 +47,11 @@
    "at": {
     "x": -1.600000023841858,
     "z": 27.969999313354492
+   },
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/doors/back_main",
+    "state_dref": "XCrafts/doors/back_main",
+    "state_open_min": 0.98
    }
   },
   {
@@ -54,6 +64,11 @@
    "at": {
     "x": 0.699999988079071,
     "z": 7.389999866485596
+   },
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/doors/front_cargo",
+    "state_dref": "XCrafts/doors/front_cargo",
+    "state_open_min": 0.98
    }
   },
   {
@@ -66,6 +81,11 @@
    "at": {
     "x": 0.699999988079071,
     "z": 25.100000381469727
+   },
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/doors/back_cargo",
+    "state_dref": "XCrafts/doors/back_cargo",
+    "state_open_min": 0.98
    }
   },
   {
@@ -100,7 +120,12 @@
    "tag": "R1",
    "mirror_of": "L1",
    "x": 1.659999966621399,
-   "z": 5.170000076293945
+   "z": 5.170000076293945,
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/doors/front_service",
+    "state_dref": "XCrafts/doors/front_service",
+    "state_open_min": 0.98
+   }
   },
   {
    "id": "R2",
@@ -110,7 +135,12 @@
    "tag": "R2",
    "mirror_of": "DR2",
    "x": 1.600000023841858,
-   "z": 28.0
+   "z": 28.0,
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/doors/back_service",
+    "state_dref": "XCrafts/doors/back_service",
+    "state_open_min": 0.98
+   }
   }
  ],
  "configs": {
@@ -2238,5 +2268,27 @@
     }
    ]
   }
+ },
+ "gpu": {
+  "mode": "aircraft",
+  "connect": [
+   {
+    "cmd": "XCrafts/ERJ/OPS/GPU_toggle"
+   }
+  ],
+  "disconnect": [
+   {
+    "cmd": "XCrafts/ERJ/OPS/GPU_toggle"
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "XCrafts/other/GPU",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }

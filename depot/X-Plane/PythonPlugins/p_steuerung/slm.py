@@ -1067,14 +1067,29 @@ class Wege:
     def _profilpfad(datei):
         return os.path.join(kern.SLM_ORDNER, "profiles", datei)
 
+    @staticmethod
+    def _lesbar(pfad):
+        """Wahr, wenn die Datei ein vollständiges Profil enthält."""
+        try:
+            with open(pfad, encoding="utf-8") as f:
+                d = json.load(f)
+            return isinstance(d, dict) and bool(d.get("points")) and bool(d.get("configs"))
+        except (OSError, ValueError):
+            return False
+
     def _sicherungen_zurueck(self):
         """Liegt noch eine Sicherung (X-Plane brach zwischen Schreiben und Zurückspielen ab), zurückspielen."""
         if not os.path.isdir(WEGE_SICHERUNG):
             return
         for datei in os.listdir(WEGE_SICHERUNG):
             if datei.endswith(".slmprofile"):
+                quelle = os.path.join(WEGE_SICHERUNG, datei)
                 try:
-                    os.replace(os.path.join(WEGE_SICHERUNG, datei), self._profilpfad(datei))
+                    if not self._lesbar(quelle):            # beim Absturz unvollständig: das Profil bleibt, wie es ist
+                        os.remove(quelle)
+                        kern.meldung(f"Wege: Sicherung „{datei}“ ist unvollständig und wird nicht zurückgespielt", K)
+                        continue
+                    os.replace(quelle, self._profilpfad(datei))
                     kern.meldung(f"Wege: Profil „{datei}“ aus der Sicherung zurückgespielt", K)
                 except OSError as e:
                     kern.meldung(f"Wege: Sicherung „{datei}“ nicht zurückgespielt ({e})", K)
@@ -1156,7 +1171,9 @@ class Wege:
             if not e["ok"]:
                 return self.ergebnisse.put(("fertig", auftrag, None, e["text"]))
             os.makedirs(WEGE_SICHERUNG, exist_ok=True)
-            shutil.copy2(pfad, os.path.join(WEGE_SICHERUNG, datei))
+            sicher = os.path.join(WEGE_SICHERUNG, datei)
+            shutil.copy2(pfad, sicher + ".neu")             # gilt erst, wenn sie vollständig auf der Platte liegt
+            os.replace(sicher + ".neu", sicher)
             tmp = pfad + ".p_wege"
             with open(tmp, "w", encoding="utf-8") as f:
                 json.dump(e["profil"], f, ensure_ascii=False, indent=1)

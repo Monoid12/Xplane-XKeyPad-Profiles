@@ -29,6 +29,11 @@
    "at": {
     "x": -1.340000033378601,
     "z": 4.900000095367432
+   },
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/passenger_door",
+    "state_dref": "XCrafts/doors/front_main",
+    "state_open_min": 0.98
    }
   },
   {
@@ -41,6 +46,11 @@
    "at": {
     "x": -0.800000011920929,
     "z": 18.979999542236328
+   },
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/cargo_door",
+    "state_dref": "XCrafts/doors/back_cargo",
+    "state_open_min": 0.98
    }
   },
   {
@@ -74,7 +84,12 @@
    "label": "Service door",
    "tag": "R1",
    "x": 1.3,
-   "z": 6.0
+   "z": 6.0,
+   "door": {
+    "toggle_cmd": "XCrafts/ERJ/service_door",
+    "state_dref": "XCrafts/doors/front_service",
+    "state_open_min": 0.98
+   }
   }
  ],
  "configs": {
@@ -1495,5 +1510,27 @@
     }
    ]
   }
+ },
+ "gpu": {
+  "mode": "aircraft",
+  "connect": [
+   {
+    "cmd": "XCrafts/ERJ/OPS/GPU_toggle"
+   }
+  ],
+  "disconnect": [
+   {
+    "cmd": "XCrafts/ERJ/OPS/GPU_toggle"
+   }
+  ],
+  "in_place": [
+   {
+    "dref": "XCrafts/other/GPU",
+    "op": "<=",
+    "value": 0
+   }
+  ],
+  "power_used": [],
+  "ready": []
  }
 }
