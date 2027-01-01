@@ -228,13 +228,12 @@
      "arrival": {
       "nodes": [
        {
-        "x": 12.0,
-        "z": 32.3
+        "x": 33.7,
+        "z": 7.3
        },
        {
-        "x": 12.2,
-        "z": 7.4,
-        "hdg": 90.0
+        "x": 16.5,
+        "z": 7.3
        }
       ],
       "segments": [
@@ -242,18 +241,39 @@
         "reverse": false
        },
        {
-        "reverse": true
+        "reverse": false
        }
       ]
      },
      "departure": {
       "nodes": [
        {
-        "x": 20.0,
-        "z": 32.3
+        "x": 17.7,
+        "z": 7.3
+       },
+       {
+        "x": 21.7,
+        "z": -0.7
+       },
+       {
+        "x": 25.7,
+        "z": 9.3
+       },
+       {
+        "x": 25.7,
+        "z": 73.4
        }
       ],
       "segments": [
+       {
+        "reverse": true
+       },
+       {
+        "reverse": true
+       },
+       {
+        "reverse": false
+       },
        {
         "reverse": false
        }

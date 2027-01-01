@@ -1,15 +1,15 @@
-CHANGELOG.txt|67297
-CHANGELOG_EN.txt|62861
-Handbook_P_Profiles_v5.6_EN.pdf|86882225
-Handbuch_P_Profile_v5.6.pdf|87100970
+CHANGELOG.txt|68411
+CHANGELOG_EN.txt|63943
+Handbook_P_Profiles_v5.6.1_EN.pdf|86886103
+Handbuch_P_Profile_v5.6.1.pdf|87105096
 Installieren_Windows.bat|152
 Installieren_Windows.ps1|816
 LIESMICH.txt|4643
 LIZENZ.txt|1624
 LIZENZ_Tabler_Icons.txt|1073
 README.txt|4447
-VERSION|4
-bekannt.json|108046
+VERSION|6
+bekannt.json|108802
 Installer/P_Profile_Installer_macOS.zip|20153747
 Installer/Windows/P_Profile_Installer.exe|2211934
 Installer/Windows/_internal/VCRUNTIME140.dll|119192
@@ -1138,13 +1138,13 @@ StreamDeck/Einzelimport/P_DH8D_XL.streamDeckProfile|199483
 StreamDeck/Einzelimport/P_E170X_Plus.streamDeckProfile|7526
 StreamDeck/Einzelimport/P_E170X_PlusXL.streamDeckProfile|238157
 StreamDeck/Einzelimport/P_E170X_XL.streamDeckProfile|200623
-StreamDeck/Einzelimport/P_E175F_Plus.streamDeckProfile|5185
+StreamDeck/Einzelimport/P_E175F_Plus.streamDeckProfile|5187
 StreamDeck/Einzelimport/P_E175F_PlusXL.streamDeckProfile|226182
 StreamDeck/Einzelimport/P_E175F_XL.streamDeckProfile|200264
 StreamDeck/Einzelimport/P_E175X_Plus.streamDeckProfile|7519
-StreamDeck/Einzelimport/P_E175X_PlusXL.streamDeckProfile|238087
-StreamDeck/Einzelimport/P_E175X_XL.streamDeckProfile|200563
-StreamDeck/Einzelimport/P_E190F_Plus.streamDeckProfile|5181
+StreamDeck/Einzelimport/P_E175X_PlusXL.streamDeckProfile|238096
+StreamDeck/Einzelimport/P_E175X_XL.streamDeckProfile|200570
+StreamDeck/Einzelimport/P_E190F_Plus.streamDeckProfile|5182
 StreamDeck/Einzelimport/P_E190F_PlusXL.streamDeckProfile|226183
 StreamDeck/Einzelimport/P_E190F_XL.streamDeckProfile|200280
 StreamDeck/Einzelimport/P_E190X_Plus.streamDeckProfile|7517
@@ -11568,11 +11568,11 @@ X-Plane/Aircraft/Embraer E-Jets Family/X-Camera_E175.csv|7760
 X-Plane/Aircraft/Embraer E-Jets Family/X-Camera_E190.csv|8286
 X-Plane/Aircraft/Embraer E-Jets Family/X-Camera_E195.csv|7966
 X-Plane/Aircraft/Embraer E-Jets Family/X-Camera_Lineage.csv|7989
-X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E170.json|4548161
-X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E175.json|4544613
-X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E190.json|4548161
-X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E195.json|4544613
-X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_Lineage.json|5167615
+X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E170.json|4566146
+X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E175.json|4562598
+X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E190.json|4566146
+X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_E195.json|4562598
+X-Plane/Aircraft/Embraer E-Jets Family/X-KeyPad-SD_Lineage.json|5185572
 X-Plane/Aircraft/Embraer ERJ Family/X-Camera_E135.csv|8256
 X-Plane/Aircraft/Embraer ERJ Family/X-Camera_E140.csv|8265
 X-Plane/Aircraft/Embraer ERJ Family/X-Camera_E145.csv|8267
@@ -11748,7 +11748,7 @@ X-Plane/SimLoad/profiles/A359 — A350-900 — 2 Treppen.slmprofile|49318
 X-Plane/SimLoad/profiles/A359 — A350-900.slmprofile|45867
 X-Plane/SimLoad/profiles/A388 — A380 — 2 Treppen.slmprofile|48249
 X-Plane/SimLoad/profiles/A388 — A380.slmprofile|44860
-X-Plane/SimLoad/profiles/AT76 — DWSim ATR 72-600.slmprofile|23200
+X-Plane/SimLoad/profiles/AT76 — DWSim ATR 72-600.slmprofile|23184
 X-Plane/SimLoad/profiles/B350 — Airfoillabs King Air 350.slmprofile|2671
 X-Plane/SimLoad/profiles/B461 — JF BAe 146-100 — 2 Treppen.slmprofile|42940
 X-Plane/SimLoad/profiles/B461 — JF BAe 146-100.slmprofile|39348
@@ -11842,27 +11842,27 @@ X-Plane/SimLoad/profiles/C208 — Thranda C208B Grand Caravan.slmprofile|2676
 X-Plane/SimLoad/profiles/C525 — TorqueSim CitationJet 525.slmprofile|2725
 X-Plane/SimLoad/profiles/C750 — Laminar Citation X.slmprofile|12003
 X-Plane/SimLoad/profiles/DA40 — RSG DA40NG.slmprofile|2668
-X-Plane/SimLoad/profiles/DH8D — FlyJSim Q4XP.slmprofile|22229
-X-Plane/SimLoad/profiles/E135 - Standard.slmprofile|22582
-X-Plane/SimLoad/profiles/E140 — ERJ-140.slmprofile|22450
-X-Plane/SimLoad/profiles/E145 — ERJ-145.slmprofile|22450
-X-Plane/SimLoad/profiles/E170  - Standard.slmprofile|33574
-X-Plane/SimLoad/profiles/E170 - Standard — 2 Treppen.slmprofile|37683
-X-Plane/SimLoad/profiles/E170 - Standard.slmprofile|34110
-X-Plane/SimLoad/profiles/E175 — FPS E175 — 2 Treppen.slmprofile|36295
-X-Plane/SimLoad/profiles/E175 — FPS E175.slmprofile|32866
-X-Plane/SimLoad/profiles/E175 — Standard — 2 Treppen.slmprofile|37882
-X-Plane/SimLoad/profiles/E175 — Standard.slmprofile|34306
-X-Plane/SimLoad/profiles/E190 - Standard — 2 Treppen.slmprofile|37847
-X-Plane/SimLoad/profiles/E190 - Standard — FPS — 2 Treppen.slmprofile|37016
-X-Plane/SimLoad/profiles/E190 - Standard — FPS.slmprofile|33438
-X-Plane/SimLoad/profiles/E190 - Standard.slmprofile|34275
-X-Plane/SimLoad/profiles/E195 - Standard — 2 Treppen.slmprofile|37843
-X-Plane/SimLoad/profiles/E195 - Standard.slmprofile|34268
-X-Plane/SimLoad/profiles/E19L - Standard — Kopie.slmprofile|16359
-X-Plane/SimLoad/profiles/E19L - Standard.slmprofile|16942
-X-Plane/SimLoad/profiles/E35L — Legacy 600.slmprofile|22432
-X-Plane/SimLoad/profiles/E45X — ERJ-145XR.slmprofile|22452
+X-Plane/SimLoad/profiles/DH8D — FlyJSim Q4XP.slmprofile|22521
+X-Plane/SimLoad/profiles/E135 - Standard.slmprofile|22870
+X-Plane/SimLoad/profiles/E140 — ERJ-140.slmprofile|22733
+X-Plane/SimLoad/profiles/E145 — ERJ-145.slmprofile|22733
+X-Plane/SimLoad/profiles/E170  - Standard.slmprofile|33860
+X-Plane/SimLoad/profiles/E170 - Standard — 2 Treppen.slmprofile|37969
+X-Plane/SimLoad/profiles/E170 - Standard.slmprofile|34396
+X-Plane/SimLoad/profiles/E175 — FPS E175 — 2 Treppen.slmprofile|36572
+X-Plane/SimLoad/profiles/E175 — FPS E175.slmprofile|33143
+X-Plane/SimLoad/profiles/E175 — Standard — 2 Treppen.slmprofile|38402
+X-Plane/SimLoad/profiles/E175 — Standard.slmprofile|34583
+X-Plane/SimLoad/profiles/E190 - Standard — 2 Treppen.slmprofile|38129
+X-Plane/SimLoad/profiles/E190 - Standard — FPS — 2 Treppen.slmprofile|37296
+X-Plane/SimLoad/profiles/E190 - Standard — FPS.slmprofile|33718
+X-Plane/SimLoad/profiles/E190 - Standard.slmprofile|34557
+X-Plane/SimLoad/profiles/E195 - Standard — 2 Treppen.slmprofile|38123
+X-Plane/SimLoad/profiles/E195 - Standard.slmprofile|34548
+X-Plane/SimLoad/profiles/E19L - Standard — Kopie.slmprofile|16634
+X-Plane/SimLoad/profiles/E19L - Standard.slmprofile|17217
+X-Plane/SimLoad/profiles/E35L — Legacy 600.slmprofile|22718
+X-Plane/SimLoad/profiles/E45X — ERJ-145XR.slmprofile|22735
 X-Plane/SimLoad/profiles/E55P — Aerobask Phenom 300.slmprofile|8711
 X-Plane/SimLoad/profiles/Falcon 8X.slmprofile|11666
 X-Plane/SimLoad/profiles/GLF5 — AKD G550.slmprofile|12050
@@ -11879,4 +11879,4 @@ X-Plane/SimLoad/profiles/P28U — JustFlight PA28 Turbo Arrow.slmprofile|2680
 X-Plane/SimLoad/profiles/PA34 — CIS Seneca II.slmprofile|2672
 X-Plane/SimLoad/profiles/PC12 — Thranda Pilatus PC-12.slmprofile|2676
 xPilot/P_XPilot.dll|14336
-skunkcrafts_changelog.txt|58611
+skunkcrafts_changelog.txt|59609

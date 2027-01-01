@@ -348,7 +348,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE LIGHTS EMER LTS zur\u00fcck",
+            "Name": "XE LIGHTS EMER LTS zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/light/emerg_switch",
@@ -597,7 +597,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>3-0.5,2,if(x>2-0.5,1,if(x>1-0.5,0,x)))",
-            "Name": "XE EFIS BRG 1 zur\u00fcck",
+            "Name": "XE EFIS BRG 1 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/BRG1",
@@ -673,7 +673,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>3-0.5,2,if(x>2-0.5,1,if(x>1-0.5,0,x)))",
-            "Name": "XE EFIS BRG 2 zur\u00fcck",
+            "Name": "XE EFIS BRG 2 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/BRG2",
@@ -1171,7 +1171,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE ELEC AC BUS TIES zur\u00fcck",
+            "Name": "XE ELEC AC BUS TIES zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/electrical/ac_bus_tie_switch",
@@ -1893,7 +1893,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD ELEC PUMP 1 zur\u00fcck",
+            "Name": "XE HYD ELEC PUMP 1 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/Hydraulics1",
@@ -1969,7 +1969,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD ELEC PUMP 2 zur\u00fcck",
+            "Name": "XE HYD ELEC PUMP 2 zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/ERJ/Hydraulics2",
@@ -2083,7 +2083,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD PUMP 3B zur\u00fcck",
+            "Name": "XE HYD PUMP 3B zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/hydraulic/sys3_elec_pump_b_switch",
@@ -2159,7 +2159,7 @@
             "Comments": "",
             "Dual Trigger": false,
             "Expression": "if(x>2-0.5,1,if(x>1-0.5,0,x))",
-            "Name": "XE HYD PTU zur\u00fcck",
+            "Name": "XE HYD PTU zurück",
             "Result Dataref": {
                 "Dataref Index": 0,
                 "Dataref Name": "XCrafts/hydraulic/PTU_switch",
@@ -8981,6 +8981,22 @@
             "Path": "",
             "Svg": "",
             "UUID": "PE_DOORS_GPU_1.png_033f06deb1a9a4e9ded22024b1188932"
+        },
+        "554": {
+            "Base64": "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",
+            "Dynamic Lookup": false,
+            "Name": "PE_GP_LNAV_2.png",
+            "Path": "",
+            "Svg": "",
+            "UUID": "PE_GP_LNAV_2.png_8b4f3aaa02fde6b659613316235eb0a3"
+        },
+        "555": {
+            "Base64": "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",
+            "Dynamic Lookup": false,
+            "Name": "PE_GP_VNAV_2.png",
+            "Path": "",
+            "Svg": "",
+            "UUID": "PE_GP_VNAV_2.png_54b6db20ec359e2028288668d90e2393"
         }
     },
     "Json Version": 2,
@@ -9551,7 +9567,7 @@
         },
         "4": {
             "Key": {
-                "Comments": "P_LINX LIGHTS 4,0: Fl\u00e4chenbeleuchtung",
+                "Comments": "P_LINX LIGHTS 4,0: Flächenbeleuchtung",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -10115,7 +10131,7 @@
         },
         "8": {
             "Key": {
-                "Comments": "P_LINX LIGHTS 3,1: Wert 0/3 (Klickfl\u00e4che)",
+                "Comments": "P_LINX LIGHTS 3,1: Wert 0/3 (Klickfläche)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -10679,7 +10695,7 @@
         },
         "12": {
             "Key": {
-                "Comments": "P_LINX LIGHTS 2,2: W\u00e4hler 0\u20132; Stellungsnamen im Rundgang",
+                "Comments": "P_LINX LIGHTS 2,2: Wähler 0–2; Stellungsnamen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -10774,7 +10790,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE LIGHTS EMER LTS zur\u00fcck"
+                                    "Name": "XE LIGHTS EMER LTS zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -11452,7 +11468,7 @@
         },
         "18": {
             "Key": {
-                "Comments": "P_LINX RADIO 0,1: Audiopanel: COM 1 h\u00f6ren",
+                "Comments": "P_LINX RADIO 0,1: Audiopanel: COM 1 hören",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -12811,7 +12827,7 @@
         },
         "28": {
             "Key": {
-                "Comments": "P_LINX XPDR 5,3: Code-Eingabe \u00fcber Ziffernblock",
+                "Comments": "P_LINX XPDR 5,3: Code-Eingabe über Ziffernblock",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13686,7 +13702,7 @@
         },
         "32": {
             "Key": {
-                "Comments": "P_LINX GP 2,0: Gierd\u00e4mpfer",
+                "Comments": "P_LINX GP 2,0: Gierdämpfer",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -13968,7 +13984,7 @@
         },
         "34": {
             "Key": {
-                "Comments": "P_LINX GP 1,1: Meldung \u201eLNAV UNAVAIL FDIR OFF\u201c \u2013 Modus im Flug pr\u00fcfen",
+                "Comments": "P_LINX GP 1,1: Meldung „LNAV UNAVAIL FDIR OFF“ – Modus im Flug prüfen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -14011,6 +14027,29 @@
                         "Logic Test": {
                             "Comment": "",
                             "Compare Value": "1",
+                            "Logic Test Type": "Equal",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    },
+                    "2": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "PE_GP_LNAV_2.png",
+                            "Path": "",
+                            "UUID": "PE_GP_LNAV_2.png_8b4f3aaa02fde6b659613316235eb0a3"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "2",
                             "Logic Test Type": "Equal",
                             "Negate": false,
                             "Override Data Source": false
@@ -14063,7 +14102,7 @@
                     "Use Expression": true,
                     "Formula": {
                         "Comments": "",
-                        "Expression": "if(x>0.010,1,0)",
+                        "Expression": "if(x>1.5,1,if(x+a>0.5,2,0))",
                         "Format": "",
                         "Global": false,
                         "ID": "194aae88b44556c49a50dfe0cb773bf6",
@@ -14086,6 +14125,22 @@
                                     "Scale Factor": 1
                                 },
                                 "Name": "x"
+                            },
+                            "1": {
+                                "Dataref": {
+                                    "Dataref Index": 0,
+                                    "Dataref Name": "XCrafts/ERJ/LNAV_armed",
+                                    "Drag Factor": 0.0,
+                                    "Formula ID": "",
+                                    "Increment Amount": "",
+                                    "Increment Mode": "None",
+                                    "Max": "",
+                                    "Min": "",
+                                    "Multiply By": "",
+                                    "Radio Value": 0.0,
+                                    "Scale Factor": 1
+                                },
+                                "Name": "a"
                             }
                         }
                     }
@@ -14250,7 +14305,7 @@
         },
         "36": {
             "Key": {
-                "Comments": "P_LINX GP 3,1: Meldung \u201eVNAV UNAVAIL - NO FPLAN\u201c",
+                "Comments": "P_LINX GP 3,1: Meldung „VNAV UNAVAIL - NO FPLAN“",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -14293,6 +14348,29 @@
                         "Logic Test": {
                             "Comment": "",
                             "Compare Value": "1",
+                            "Logic Test Type": "Equal",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    },
+                    "2": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "PE_GP_VNAV_2.png",
+                            "Path": "",
+                            "UUID": "PE_GP_VNAV_2.png_54b6db20ec359e2028288668d90e2393"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "2",
                             "Logic Test Type": "Equal",
                             "Negate": false,
                             "Override Data Source": false
@@ -14345,7 +14423,7 @@
                     "Use Expression": true,
                     "Formula": {
                         "Comments": "",
-                        "Expression": "if(x>0.010,1,0)",
+                        "Expression": "if(x>0.010,1,if(a>0.5,2,0))",
                         "Format": "",
                         "Global": false,
                         "ID": "473baa821e51395a57c596d6c0907108",
@@ -14368,6 +14446,22 @@
                                     "Scale Factor": 1
                                 },
                                 "Name": "x"
+                            },
+                            "1": {
+                                "Dataref": {
+                                    "Dataref Index": 0,
+                                    "Dataref Name": "XCrafts/ERJ/VNAV_armed",
+                                    "Drag Factor": 0.0,
+                                    "Formula ID": "",
+                                    "Increment Amount": "",
+                                    "Increment Mode": "None",
+                                    "Max": "",
+                                    "Min": "",
+                                    "Multiply By": "",
+                                    "Radio Value": 0.0,
+                                    "Scale Factor": 1
+                                },
+                                "Name": "a"
                             }
                         }
                     }
@@ -14391,7 +14485,7 @@
         },
         "37": {
             "Key": {
-                "Comments": "P_LINX GP 4,1: Flight Level Change (Meldung \u201eFLCH UNAVAIL FDIR OFF\u201c)",
+                "Comments": "P_LINX GP 4,1: Flight Level Change (Meldung „FLCH UNAVAIL FDIR OFF“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -14532,7 +14626,7 @@
         },
         "38": {
             "Key": {
-                "Comments": "P_LINX GP 5,1: Meldung \u201eVS UNAVAIL FDIR OFF\u201c",
+                "Comments": "P_LINX GP 5,1: Meldung „VS UNAVAIL FDIR OFF“",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -14673,7 +14767,7 @@
         },
         "39": {
             "Key": {
-                "Comments": "P_LINX GP 6,1: H\u00f6he halten (Meldung \u201eUNABLE ALT HOLD - FDIR\u201c)",
+                "Comments": "P_LINX GP 6,1: Höhe halten (Meldung „UNABLE ALT HOLD - FDIR“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -15186,7 +15280,7 @@
         },
         "43": {
             "Key": {
-                "Comments": "P_LINX GP 4,2: Querneigung: Wert 3 (15\u00b0) / 6 (30\u00b0)",
+                "Comments": "P_LINX GP 4,2: Querneigung: Wert 3 (15°) / 6 (30°)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -15417,7 +15511,7 @@
         },
         "45": {
             "Key": {
-                "Comments": "P_LINX GP 6,2: Flugbahnwinkel (Meldung \u201eFPA UNAVAIL FDIR OFF\u201c)",
+                "Comments": "P_LINX GP 6,2: Flugbahnwinkel (Meldung „FPA UNAVAIL FDIR OFF“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16251,7 +16345,7 @@
         },
         "52": {
             "Key": {
-                "Comments": "P_LINX GP 5,3: Fahrtvorgabe FMS/manuell (Meldung \u201eUNABLE FMS SPEEDS\u201c)",
+                "Comments": "P_LINX GP 5,3: Fahrtvorgabe FMS/manuell (Meldung „UNABLE FMS SPEEDS“)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16341,7 +16435,7 @@
         },
         "53": {
             "Key": {
-                "Comments": "P_LINX EFIS 1,0: HSI-Quelle VOR1/LOC1 \u2194 VOR2/LOC2 (HSI_source_select_pilot folgt)",
+                "Comments": "P_LINX EFIS 1,0: HSI-Quelle VOR1/LOC1 ↔ VOR2/LOC2 (HSI_source_select_pilot folgt)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16521,7 +16615,7 @@
         },
         "55": {
             "Key": {
-                "Comments": "P_LINX EFIS 3,0: Nadel 1: W\u00e4hler 0\u20133, Namen im Rundgang",
+                "Comments": "P_LINX EFIS 3,0: Nadel 1: Wähler 0–3, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -16639,7 +16733,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE EFIS BRG 1 zur\u00fcck"
+                                    "Name": "XE EFIS BRG 1 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -16832,7 +16926,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE EFIS BRG 2 zur\u00fcck"
+                                    "Name": "XE EFIS BRG 2 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -17189,7 +17283,7 @@
         },
         "59": {
             "Key": {
-                "Comments": "P_LINX EFIS 2,1: HSI Vollkreis/Bogen (HSI_mode 0\u21921\u21922)",
+                "Comments": "P_LINX EFIS 2,1: HSI Vollkreis/Bogen (HSI_mode 0→1→2)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -17279,7 +17373,7 @@
         },
         "60": {
             "Key": {
-                "Comments": "P_LINX EFIS 3,1: Anflug-Vorschau VOR1/LOC1 \u2194 VOR2/LOC2",
+                "Comments": "P_LINX EFIS 3,1: Anflug-Vorschau VOR1/LOC1 ↔ VOR2/LOC2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -17459,7 +17553,7 @@
         },
         "62": {
             "Key": {
-                "Comments": "P_LINX EFIS 2,2: Minimums Radio/Baro (Zuordnung der Namen pr\u00fcfen)",
+                "Comments": "P_LINX EFIS 2,2: Minimums Radio/Baro (Zuordnung der Namen prüfen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -17741,7 +17835,7 @@
         },
         "64": {
             "Key": {
-                "Comments": "P_LINX EFIS 4,2: H\u00f6he in Metern",
+                "Comments": "P_LINX EFIS 4,2: Höhe in Metern",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -18332,7 +18426,7 @@
         },
         "70": {
             "Key": {
-                "Comments": "P_LINX PEDESTAL 0,0: kurz DOWN, lang UP \u2013 nur im Flug",
+                "Comments": "P_LINX PEDESTAL 0,0: kurz DOWN, lang UP – nur im Flug",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -19043,7 +19137,7 @@
         },
         "75": {
             "Key": {
-                "Comments": "P_LINX PEDESTAL 2,2: kurz h\u00f6her, lang tiefer (Werte 0/1/3/4/5 gemessen)",
+                "Comments": "P_LINX PEDESTAL 2,2: kurz höher, lang tiefer (Werte 0/1/3/4/5 gemessen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20522,7 +20616,7 @@
         },
         "87": {
             "Key": {
-                "Comments": "P_LINX DOORS 1,0: vordere Einstiegst\u00fcr links",
+                "Comments": "P_LINX DOORS 1,0: vordere Einstiegstür links",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20663,7 +20757,7 @@
         },
         "88": {
             "Key": {
-                "Comments": "P_LINX DOORS 3,0: vordere Servicet\u00fcr rechts",
+                "Comments": "P_LINX DOORS 3,0: vordere Servicetür rechts",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20804,7 +20898,7 @@
         },
         "89": {
             "Key": {
-                "Comments": "P_LINX DOORS 1,2: hintere T\u00fcr links",
+                "Comments": "P_LINX DOORS 1,2: hintere Tür links",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -20945,7 +21039,7 @@
         },
         "90": {
             "Key": {
-                "Comments": "P_LINX DOORS 3,2: hintere Servicet\u00fcr rechts",
+                "Comments": "P_LINX DOORS 3,2: hintere Servicetür rechts",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21368,7 +21462,7 @@
         },
         "93": {
             "Key": {
-                "Comments": "P_LINX DOORS 0,1: Cockpitt\u00fcr",
+                "Comments": "P_LINX DOORS 0,1: Cockpittür",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21509,7 +21603,7 @@
         },
         "94": {
             "Key": {
-                "Comments": "P_LINX DOORS 2,1: Bodenstromger\u00e4t",
+                "Comments": "P_LINX DOORS 2,1: Bodenstromgerät",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21745,7 +21839,7 @@
                     "Use Expression": true,
                     "Formula": {
                         "Comments": "",
-                        "Expression": "if(x<0.5,0,1)",
+                        "Expression": "if(x<0.5,1,0)",
                         "Format": "",
                         "Global": false,
                         "ID": "65c3ed251979c8a4e9bb2fa40ac3c35c",
@@ -21756,7 +21850,7 @@
                             "0": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "XCrafts/doors/ENGINE_CVRS_ON",
+                                    "Dataref Name": "XCrafts/other/remove_before_flight",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",
@@ -21791,7 +21885,7 @@
         },
         "96": {
             "Key": {
-                "Comments": "P_LINX DOORS 4,1: Bodenger\u00e4te",
+                "Comments": "P_LINX DOORS 4,1: Bodengeräte",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -21886,7 +21980,7 @@
                     "Use Expression": true,
                     "Formula": {
                         "Comments": "",
-                        "Expression": "if(x<0.5,0,1)",
+                        "Expression": "if(x<0.5,1,0)",
                         "Format": "",
                         "Global": false,
                         "ID": "4883411d9d71cc9f6a57132d2cd9dd18",
@@ -21897,7 +21991,7 @@
                             "0": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "XCrafts/doors/GROUND_EQ_ON",
+                                    "Dataref Name": "XCrafts/other/ground_objects",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",
@@ -21932,7 +22026,7 @@
         },
         "97": {
             "Key": {
-                "Comments": "P_LINX DOORS 0,3: Cockpitfenster Kapit\u00e4n",
+                "Comments": "P_LINX DOORS 0,3: Cockpitfenster Kapitän",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22304,7 +22398,7 @@
         },
         "100": {
             "Key": {
-                "Comments": "P_LINX DOORS 5,0: Kabinent\u00fcr 1",
+                "Comments": "P_LINX DOORS 5,0: Kabinentür 1",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22394,7 +22488,7 @@
         },
         "101": {
             "Key": {
-                "Comments": "P_LINX DOORS 5,1: Kabinent\u00fcr 2",
+                "Comments": "P_LINX DOORS 5,1: Kabinentür 2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22484,7 +22578,7 @@
         },
         "102": {
             "Key": {
-                "Comments": "P_LINX DOORS 5,2: Kabinent\u00fcr 3",
+                "Comments": "P_LINX DOORS 5,2: Kabinentür 3",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22574,7 +22668,7 @@
         },
         "103": {
             "Key": {
-                "Comments": "P_LINX DOORS 6,0: Kabinent\u00fcr 4",
+                "Comments": "P_LINX DOORS 6,0: Kabinentür 4",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -22664,7 +22758,7 @@
         },
         "104": {
             "Key": {
-                "Comments": "P_LINX DOORS 6,1: Kabinent\u00fcr 5",
+                "Comments": "P_LINX DOORS 6,1: Kabinentür 5",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -23624,7 +23718,7 @@
         },
         "111": {
             "Key": {
-                "Comments": "P_LINX ELEC 2,1: W\u00e4hler 0\u20132, Namen im Rundgang",
+                "Comments": "P_LINX ELEC 2,1: Wähler 0–2, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -23719,7 +23813,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE ELEC AC BUS TIES zur\u00fcck"
+                                    "Name": "XE ELEC AC BUS TIES zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -24358,7 +24452,7 @@
         },
         "116": {
             "Key": {
-                "Comments": "P_LINX FUEL 0,0: W\u00e4hler 0\u20132 (1\u21942 gemessen)",
+                "Comments": "P_LINX FUEL 0,0: Wähler 0–2 (1↔2 gemessen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -24698,7 +24792,7 @@
         },
         "118": {
             "Key": {
-                "Comments": "P_LINX FUEL 2,0: W\u00e4hler 0\u20132 (2\u21921 gemessen), Namen im Rundgang",
+                "Comments": "P_LINX FUEL 2,0: Wähler 0–2 (2→1 gemessen), Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -24868,7 +24962,7 @@
         },
         "119": {
             "Key": {
-                "Comments": "P_LINX FUEL 0,1: W\u00e4hler 0\u20132, Grundstellung 1 (1\u21922\u21921 gemessen)",
+                "Comments": "P_LINX FUEL 0,1: Wähler 0–2, Grundstellung 1 (1→2→1 gemessen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -25038,7 +25132,7 @@
         },
         "120": {
             "Key": {
-                "Comments": "P_LINX FUEL 1,1: Transferw\u00e4hler (Bereich und Namen im Rundgang)",
+                "Comments": "P_LINX FUEL 1,1: Transferwähler (Bereich und Namen im Rundgang)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -26195,7 +26289,7 @@
         },
         "128": {
             "Key": {
-                "Comments": "P_LINX AIR 0,2: Druckregelung \u22121/0, Namen im Rundgang",
+                "Comments": "P_LINX AIR 0,2: Druckregelung −1/0, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -26336,7 +26430,7 @@
         },
         "129": {
             "Key": {
-                "Comments": "P_LINX AIR 1,2: manuelle Kabinenh\u00f6he: kurz hoch, lang runter",
+                "Comments": "P_LINX AIR 1,2: manuelle Kabinenhöhe: kurz hoch, lang runter",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -26432,7 +26526,7 @@
         },
         "130": {
             "Key": {
-                "Comments": "P_LINX AIR 2,2: Druck ablassen \u2013 nur langer Druck (Deckel)",
+                "Comments": "P_LINX AIR 2,2: Druck ablassen – nur langer Druck (Deckel)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -26714,7 +26808,7 @@
         },
         "132": {
             "Key": {
-                "Comments": "P_LINX ICE 1,0: Fl\u00e4chen- und Leitwerksenteisung",
+                "Comments": "P_LINX ICE 1,0: Flächen- und Leitwerksenteisung",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -26996,7 +27090,7 @@
         },
         "134": {
             "Key": {
-                "Comments": "P_LINX ICE 3,0: Triebwerksverkleidung 1 (Zuordnung im Cockpit pr\u00fcfen)",
+                "Comments": "P_LINX ICE 3,0: Triebwerksverkleidung 1 (Zuordnung im Cockpit prüfen)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -27946,7 +28040,7 @@
         },
         "140": {
             "Key": {
-                "Comments": "P_LINX ENGINES 0,0: Startw\u00e4hler eine Stufe rechts (Richtung START) \u2013 nur langer Druck",
+                "Comments": "P_LINX ENGINES 0,0: Startwähler eine Stufe rechts (Richtung START) – nur langer Druck",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -28021,20 +28115,66 @@
                 "Conditional Commands": {
                     "0": {
                         "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Continuous",
+                                    "Name": "XCrafts/Starter_Eng_1_up_CW"
+                                }
+                            },
                             "Speech Set": null,
                             "Static Speech": ""
                         },
                         "Logic Test": {
                             "Comment": "",
-                            "Compare Value": "",
-                            "Logic Test Type": "Always True",
+                            "Compare Value": "0",
+                            "Logic Test Type": "Equal",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    },
+                    "1": {
+                        "Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "1",
+                            "Logic Test Type": "Equal",
                             "Negate": false,
                             "Override Data Source": false
                         },
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
+                                    "Name": "XCrafts/Starter_Eng_1_up_CW"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    },
+                    "2": {
+                        "Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "2",
+                            "Logic Test Type": "Equal",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Continuous",
                                     "Name": "XCrafts/Starter_Eng_1_up_CW"
                                 }
                             },
@@ -28185,20 +28325,66 @@
                 "Conditional Commands": {
                     "0": {
                         "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Continuous",
+                                    "Name": "XCrafts/Starter_Eng_2_up_CW"
+                                }
+                            },
                             "Speech Set": null,
                             "Static Speech": ""
                         },
                         "Logic Test": {
                             "Comment": "",
-                            "Compare Value": "",
-                            "Logic Test Type": "Always True",
+                            "Compare Value": "0",
+                            "Logic Test Type": "Equal",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    },
+                    "1": {
+                        "Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "1",
+                            "Logic Test Type": "Equal",
                             "Negate": false,
                             "Override Data Source": false
                         },
                         "Long Press Command Set": {
                             "Commands": {
                                 "0": {
-                                    "Mode": "Single",
+                                    "Mode": "Continuous",
+                                    "Name": "XCrafts/Starter_Eng_2_up_CW"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    },
+                    "2": {
+                        "Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "2",
+                            "Logic Test Type": "Equal",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Continuous",
                                     "Name": "XCrafts/Starter_Eng_2_up_CW"
                                 }
                             },
@@ -28274,7 +28460,7 @@
         },
         "142": {
             "Key": {
-                "Comments": "P_LINX ENGINES 2,0: Startw\u00e4hler eine Stufe links (Richtung STOP) \u2013 nur langer Druck",
+                "Comments": "P_LINX ENGINES 2,0: Startwähler eine Stufe links (Richtung STOP) – nur langer Druck",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -28602,7 +28788,7 @@
         },
         "144": {
             "Key": {
-                "Comments": "P_LINX ENGINES 0,1: Z\u00fcndung 0/1",
+                "Comments": "P_LINX ENGINES 0,1: Zündung 0/1",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -28884,7 +29070,7 @@
         },
         "146": {
             "Key": {
-                "Comments": "P_LINX ENGINES 0,3: L\u00f6schen \u2013 nur langer Druck, nie live",
+                "Comments": "P_LINX ENGINES 0,3: Löschen – nur langer Druck, nie live",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29166,7 +29352,7 @@
         },
         "148": {
             "Key": {
-                "Comments": "P_LINX APU 0,0: OFF: kurz ON; ON: kurz OFF, lang gedr\u00fcckt START halten",
+                "Comments": "P_LINX APU 0,0: OFF: kurz ON; ON: kurz OFF, lang gedrückt START halten",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -29907,7 +30093,7 @@
         },
         "153": {
             "Key": {
-                "Comments": "P_LINX HYD 0,0: W\u00e4hler 0\u20132, Namen im Rundgang",
+                "Comments": "P_LINX HYD 0,0: Wähler 0–2, Namen im Rundgang",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -30002,7 +30188,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD ELEC PUMP 1 zur\u00fcck"
+                                    "Name": "XE HYD ELEC PUMP 1 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -30172,7 +30358,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD ELEC PUMP 2 zur\u00fcck"
+                                    "Name": "XE HYD ELEC PUMP 2 zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -30247,7 +30433,7 @@
         },
         "155": {
             "Key": {
-                "Comments": "P_LINX HYD 2,0: W\u00e4hler 0/1",
+                "Comments": "P_LINX HYD 2,0: Wähler 0/1",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -30388,7 +30574,7 @@
         },
         "156": {
             "Key": {
-                "Comments": "P_LINX HYD 3,0: W\u00e4hler 0\u20132",
+                "Comments": "P_LINX HYD 3,0: Wähler 0–2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -30483,7 +30669,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD PUMP 3B zur\u00fcck"
+                                    "Name": "XE HYD PUMP 3B zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -30558,7 +30744,7 @@
         },
         "157": {
             "Key": {
-                "Comments": "P_LINX HYD 4,0: W\u00e4hler 0\u20132",
+                "Comments": "P_LINX HYD 4,0: Wähler 0–2",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -30653,7 +30839,7 @@
                             "Commands": {
                                 "0": {
                                     "Mode": "Expressive",
-                                    "Name": "XE HYD PTU zur\u00fcck"
+                                    "Name": "XE HYD PTU zurück"
                                 }
                             },
                             "Speech Set": null,
@@ -31241,7 +31427,7 @@
         },
         "162": {
             "Key": {
-                "Comments": "P_LINX DISPLAYS 3,1: Zuordnung Kapit\u00e4n/Copilot pr\u00fcfen",
+                "Comments": "P_LINX DISPLAYS 3,1: Zuordnung Kapitän/Copilot prüfen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -31382,7 +31568,7 @@
         },
         "163": {
             "Key": {
-                "Comments": "P_LINX DISPLAYS 4,1: Zuordnung Kapit\u00e4n/Copilot pr\u00fcfen",
+                "Comments": "P_LINX DISPLAYS 4,1: Zuordnung Kapitän/Copilot prüfen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -31703,7 +31889,7 @@
         },
         "166": {
             "Key": {
-                "Comments": "P_LINX DISPLAYS 2,2: Tablet Kapit\u00e4n im Cockpit zeigen",
+                "Comments": "P_LINX DISPLAYS 2,2: Tablet Kapitän im Cockpit zeigen",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -36023,7 +36209,7 @@
         },
         "197": {
             "Key": {
-                "Comments": "P_LINX CABIN 5,3: Bordk\u00fcche vorn",
+                "Comments": "P_LINX CABIN 5,3: Bordküche vorn",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -36164,7 +36350,7 @@
         },
         "198": {
             "Key": {
-                "Comments": "P_LINX CABIN 6,3: Bordk\u00fcche hinten",
+                "Comments": "P_LINX CABIN 6,3: Bordküche hinten",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -42847,7 +43033,7 @@
         },
         "264": {
             "Key": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -42937,7 +43123,7 @@
         },
         "265": {
             "Key": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Conditional Backgrounds": {
                     "0": {
                         "Background Image Mode": 1,
@@ -48546,64 +48732,6 @@
                                                         "Dataref": {
                                                             "Dataref Index": 0,
                                                             "Dataref Name": "",
-                                                            "Drag Factor": 0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0,
-                                                            "Scale Factor": 1
-                                                        },
-                                                        "Use Expression": false
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": "",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "",
-                                                    "Type": "Text",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "3": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
                                                             "Drag Factor": 0.0,
                                                             "Formula ID": "",
                                                             "Increment Amount": "",
@@ -48652,6 +48780,64 @@
                                                     "Text": "",
                                                     "Type": "Numeric Data",
                                                     "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "3": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
                                                 }
                                             },
                                             "Use Bargraph": false
@@ -48817,64 +49003,6 @@
                                                         "Dataref": {
                                                             "Dataref Index": 0,
                                                             "Dataref Name": "",
-                                                            "Drag Factor": 0,
-                                                            "Formula ID": "",
-                                                            "Increment Amount": "",
-                                                            "Increment Mode": "None",
-                                                            "Max": "",
-                                                            "Min": "",
-                                                            "Multiply By": "",
-                                                            "Radio Value": 0,
-                                                            "Scale Factor": 1
-                                                        },
-                                                        "Use Expression": false
-                                                    },
-                                                    "Force Color": false,
-                                                    "Format": "",
-                                                    "Multiplier": 1.0,
-                                                    "Substring End Index": 0,
-                                                    "Substring Start Index": 0,
-                                                    "Text": "",
-                                                    "Type": "Text",
-                                                    "Use As Integer": false
-                                                }
-                                            },
-                                            "Use Bargraph": false
-                                        },
-                                        "3": {
-                                            "Bargraph": {
-                                                "Color": {
-                                                    "Blue": 0,
-                                                    "Green": 0,
-                                                    "Red": 0
-                                                },
-                                                "Dataref": {
-                                                    "Dataref": {
-                                                        "Dataref Index": 0,
-                                                        "Dataref Name": "",
-                                                        "Drag Factor": 0.0,
-                                                        "Formula ID": "",
-                                                        "Increment Amount": "",
-                                                        "Increment Mode": "None",
-                                                        "Max": "",
-                                                        "Min": "",
-                                                        "Multiply By": "",
-                                                        "Radio Value": 0.0,
-                                                        "Scale Factor": 1
-                                                    },
-                                                    "Use Expression": false
-                                                },
-                                                "Rounded Corners": false
-                                            },
-                                            "Font Color Index": 0,
-                                            "Force Color Index": false,
-                                            "Segments": {
-                                                "0": {
-                                                    "Custom String Index": 0,
-                                                    "Dataref": {
-                                                        "Dataref": {
-                                                            "Dataref Index": 0,
-                                                            "Dataref Name": "",
                                                             "Drag Factor": 0.0,
                                                             "Formula ID": "",
                                                             "Increment Amount": "",
@@ -48926,6 +49054,64 @@
                                                 }
                                             },
                                             "Use Bargraph": false
+                                        },
+                                        "3": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
                                         }
                                     },
                                     "Logic Test": {
@@ -48939,11 +49125,41 @@
                             },
                             "Layouts": {
                                 "0": {
-                                    "BASE64": "ewogICJpZCI6ICJwLmI3NzcubGF5b3V0LndlcnQiLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjMDZGM0ZGIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJsaW5lMyIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDQyLAogICAgICAgIDIwMCwKICAgICAgICA1MAogICAgICBdLAogICAgICAiZm9udCI6IHsKICAgICAgICAic2l6ZSI6IDQ0LAogICAgICAgICJ3ZWlnaHQiOiA2MDAKICAgICAgfSwKICAgICAgImNvbG9yIjogIiNGRjg5REQiLAogICAgICAiYWxpZ25tZW50IjogImNlbnRlciIsCiAgICAgICJ6T3JkZXIiOiAzCiAgICB9LAogICAgewogICAgICAia2V5IjogImljb24iLAogICAgICAidHlwZSI6ICJwaXhtYXAiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDAsCiAgICAgICAgMjAwLAogICAgICAgIDEwMAogICAgICBdLAogICAgICAiek9yZGVyIjogMQogICAgfQogIF0KfQ==",
+                                    "BASE64": "ewogICJpZCI6ICJwLnhlamV0LmxheW91dC5zcGVlZC5tYW4iLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjMDZGM0ZGIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "BASE64": "ewogICJpZCI6ICJwLnhlamV0LmxheW91dC5zcGVlZC5tYW4iLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjMDZGM0ZGIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "2": {
+                                    "BASE64": "ewogICJpZCI6ICJwLnhlamV0LmxheW91dC5zcGVlZC5mbXMiLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRkY4OUREIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "2",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "3": {
+                                    "BASE64": "ewogICJpZCI6ICJwLnhlamV0LmxheW91dC5zcGVlZC5mbXMiLAogICJpdGVtcyI6IFsKICAgIHsKICAgICAgImtleSI6ICJsaW5lMCIsCiAgICAgICJ0eXBlIjogInRleHQiLAogICAgICAicmVjdCI6IFsKICAgICAgICAwLAogICAgICAgIDgsCiAgICAgICAgMjAwLAogICAgICAgIDI2CiAgICAgIF0sCiAgICAgICJmb250IjogewogICAgICAgICJzaXplIjogMjQsCiAgICAgICAgIndlaWdodCI6IDYwMAogICAgICB9LAogICAgICAiY29sb3IiOiAiI0VCRUVGMiIsCiAgICAgICJhbGlnbm1lbnQiOiAiY2VudGVyIiwKICAgICAgInpPcmRlciI6IDMKICAgIH0sCiAgICB7CiAgICAgICJrZXkiOiAibGluZTIiLAogICAgICAidHlwZSI6ICJ0ZXh0IiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICA0MiwKICAgICAgICAyMDAsCiAgICAgICAgNTAKICAgICAgXSwKICAgICAgImZvbnQiOiB7CiAgICAgICAgInNpemUiOiA0NCwKICAgICAgICAid2VpZ2h0IjogNjAwCiAgICAgIH0sCiAgICAgICJjb2xvciI6ICIjRkY4OUREIiwKICAgICAgImFsaWdubWVudCI6ICJjZW50ZXIiLAogICAgICAiek9yZGVyIjogMwogICAgfSwKICAgIHsKICAgICAgImtleSI6ICJpY29uIiwKICAgICAgInR5cGUiOiAicGl4bWFwIiwKICAgICAgInJlY3QiOiBbCiAgICAgICAgMCwKICAgICAgICAwLAogICAgICAgIDIwMCwKICAgICAgICAxMDAKICAgICAgXSwKICAgICAgInpPcmRlciI6IDEKICAgIH0KICBdCn0=",
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "3",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -56490,7 +56706,7 @@
         },
         "18": {
             "Encoder": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Name": "P COM1 VOL",
                 "Prefix": "",
                 "Reset Time": 0,
@@ -57057,7 +57273,7 @@
         },
         "19": {
             "Encoder": {
-                "Comments": "P_ COM-1-Lautst\u00e4rke (com1_lautstaerke.py)",
+                "Comments": "P_ COM-1-Lautstärke (com1_lautstaerke.py)",
                 "Name": "P COM2 VOL",
                 "Prefix": "",
                 "Reset Time": 0,

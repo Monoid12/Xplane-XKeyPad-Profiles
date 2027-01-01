@@ -1,6 +1,21 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 5.6.1 – 01.01.2027
+  - X-Crafts E170, E175, E190, E195 und Lineage 1000, Regler SPEED – Stream Deck +: Mit 5.6 blieb die
+    Anzeige leer und zeigte nur „X-KeyPad“. Jetzt stehen dort wieder FMS oder MAN und der Wert, bei FMS
+    magenta, bei MAN cyan. Nach dem Update die Stream-Deck-Software einmal neu starten.
+  - X-Crafts E170, E175, E190, E195 und Lineage 1000, Tasten ENG COVERS und GND EQUIP: Sie zeigten ON und
+    OFF vertauscht, das ist korrigiert.
+  - SimLoad-Profile für E-Jets (X-Crafts, FPS), Lineage 1000, ERJ-Familie, Legacy 600, ATR 72-600 und Q4XP:
+    Am Außenstand fuhr ein Förderband durch den Rumpf. Es fährt jetzt an die Ladetür heran und rückwärts
+    wieder weg.
+  - X-Crafts E170, E175, E190, E195 und Lineage 1000, Tasten START 1 und START 2: Der Anlasser lief nicht
+    an, weil der Wähler nicht gehalten wurde. Kurz drücken stellt von STOP auf RUN, in RUN lang gedrückt
+    halten startet das Triebwerk.
+  - X-Crafts E170, E175, E190, E195 und Lineage 1000, Tasten LNAV und VNAV: Sie zeigen jetzt auch ARM, wenn
+    der Modus vorgewählt ist.
+
 Version 5.6 – 01.01.2027
   - X-Crafts E170, E175, E190, E195 und Lineage 1000 – Stream Deck +: Der Regler ALT hat zwei Schrittweiten:
     Tippen schaltet zwischen 100 ft und 1000 ft um (den ALT-Modus schaltet weiter die Taste ALT). Tippen auf

@@ -1,6 +1,21 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 5.6.1 – 1 January 2027
+  - X-Crafts E170, E175, E190, E195 and Lineage 1000, SPEED dial – Stream Deck +: With 5.6 the display
+    stayed empty and only read “X-KeyPad”. It now shows FMS or MAN and the value again, magenta with FMS,
+    cyan with MAN. Restart the Stream Deck software once after the update.
+  - X-Crafts E170, E175, E190, E195 and Lineage 1000, ENG COVERS and GND EQUIP keys: they showed ON and OFF
+    the wrong way round, now corrected.
+  - SimLoad profiles for the E-Jets (X-Crafts, FPS), Lineage 1000, ERJ family, Legacy 600, ATR 72-600 and
+    Q4XP: on remote stands a belt loader drove through the fuselage. It now drives up to the cargo door and
+    backs away again.
+  - X-Crafts E170, E175, E190, E195 and Lineage 1000, START 1 and START 2 keys: the starter did not engage
+    because the selector was not held. A short press moves it from STOP to RUN, holding the key in RUN
+    starts the engine.
+  - X-Crafts E170, E175, E190, E195 and Lineage 1000, LNAV and VNAV keys: they now also show ARM while the
+    mode is armed.
+
 Version 5.6 – 1 January 2027
   - X-Crafts E170, E175, E190, E195 and Lineage 1000 – Stream Deck +: the ALT dial has two step sizes: tap to
     switch between 100 ft and 1000 ft (the ALT key still selects ALT mode). Tap SPEED to switch between FMS and
