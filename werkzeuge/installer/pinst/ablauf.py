@@ -10,6 +10,8 @@ Fall, der sagt, was mit dem Ziel geschieht:
   fremd        Ziel ist eine fremde Datei (z. B. eigene X-KeyPad-Konfiguration): Konfiguration → Original dauerhaft
                aufheben, ersetzen (Vorgabe ja); Kamera-Sichten, SimLoad-Profile → Frage, Vorgabe behalten;
                Kamera-Datei, die nur X-Cameras selbst angelegte Pilotensicht enthält → wie Konfiguration (Vorgabe ja)
+  (Kamera-Dateien mit Sichten der P_Profile werden ohne Frage Sicht für Sicht zusammengeführt, siehe kamera.py:
+  eigene und selbst nachgestellte Sichten bleiben bei jeder Aktualisierung und auch beim Deinstallieren erhalten)
   weg          eigene Datei/eigenes Profil, das nicht mehr gebraucht wird (abgewählt, nicht mehr im Paket) und
                unverändert ist → in die Sicherung verschieben bzw. Original zurück
   weg_geaendert   wie weg, aber vom Nutzer geändert → Frage
@@ -26,7 +28,7 @@ from . import orte, versionen, werte, streamdeck as sd
 from .paket import Paket
 from .register import Register, Sicherung, original_pfad, entfernen, inhalt
 from .texte import T
-from . import helfer
+from . import helfer, kamera as kam
 
 P_KENNUNG = "Einheitlicher Tastensatz STD"     # steht in jeder P_-X-KeyPad-Konfiguration
 UEBERSPRINGEN = {"liveries", "objects", "plugins", "cockpit_objects", "sounds", "airfoils", "weapons", "fmod",
@@ -283,6 +285,13 @@ class Sitzung:
         if daten is None:
             with open(quelle, "rb") as f:
                 daten = f.read()
+        zusammen = None
+        if bereich == "kamera" and os.path.exists(ziel):
+            with open(ziel, "rb") as f:
+                alt = f.read()
+            bekannt = self._sichten_bekannt(ziel) | kam.kennungen(daten)
+            if kam.von_uns(alt, bekannt) and not _nur_startsicht(ziel):
+                daten, zusammen = kam.zusammenfuehren(daten, alt, bekannt)
         h = werte.daten_hash(daten, ziel, self.paket.alle_praefixe())
         if bereich == "konfig" and self._privat(ziel):
             s = Schritt(bereich, "privat", ziel, text)
@@ -292,6 +301,11 @@ class Sitzung:
         fall = self._fall_datei(ziel, h, schluessel, bereich)
         if fall == "gleich" and bereich == "konfig" and werte.datei_hash(ziel) != werte.daten_hash(daten, ziel):
             fall = "ersetzen"                                 # gleiche Fassung, aber andere Plugin-Wahl
+        if zusammen is not None and fall != "gleich":
+            fall = "ersetzen"                                 # nichts geht verloren, deshalb keine Frage
+            self.reg.dateien.get(ziel, {}).pop("fremd_behalten", None)
+            if zusammen:
+                text += T(f" (eigene Sichten bleiben: {zusammen})", f" (your own views are kept: {zusammen})")
         s = Schritt(bereich, fall, ziel, text, quelle=quelle, daten=daten, schluessel=schluessel, h=h)
         if fall == "geaendert":
             s.frage, s.tun = True, False
@@ -434,6 +448,10 @@ class Sitzung:
             for schl, liste in self.paket.bekannt["dateien"].items():
                 self._nach_name.setdefault(schl.rsplit("/", 1)[-1], set()).update(liste)
         return self._nach_name.get(os.path.basename(ziel), set())
+
+    def _sichten_bekannt(self, ziel):
+        """Kennungen aller je ausgelieferten Sichten für eine Kameradatei (über den Dateinamen)."""
+        return set(self.paket.bekannt.get("sichten", {}).get(os.path.basename(ziel), ()))
 
     def _plan_streamdeck(self, wahl, aus):
         pk = self.paket
@@ -626,12 +644,25 @@ class Sitzung:
         """Eigene Datei entfernen: Original zurück (art ersetzt) oder in die Sicherung verschieben."""
         e = self.reg.dateien.get(ziel) or {}
         orig = e.get("original")
+        rest = None                                           # eigene Kamerasichten überleben das Entfernen
+        if os.path.basename(ziel).startswith("X-Camera_") and ziel.endswith(".csv"):
+            with open(ziel, "rb") as f:
+                alt = f.read()
+            grund = None
+            if e.get("art") == "ersetzt" and orig and os.path.exists(orig):
+                with open(orig, "rb") as f:
+                    grund = f.read()
+            bekannt = self._sichten_bekannt(ziel)
+            if kam.von_uns(alt, bekannt):
+                rest = kam.nur_eigene(alt, bekannt, grund)
         if e.get("art") == "ersetzt" and orig and os.path.exists(orig):
             self.sicherung.sichern(ziel)
             os.makedirs(os.path.dirname(ziel), exist_ok=True)
             shutil.copy2(orig, ziel)
         else:
             self.sicherung.sichern(ziel, verschieben=True)
+        if rest:
+            self._schreiben(ziel, rest)
         self.reg.datei_vergessen(ziel)
 
     def _sd_ausfuehren(self, plan, wahl, log, n, behalten):
