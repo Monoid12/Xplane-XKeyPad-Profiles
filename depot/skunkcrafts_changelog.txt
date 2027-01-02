@@ -1,3 +1,15 @@
+6.0
+- Your own camera views on the Stream Deck, all aircraft: The CAMERA page has eight free keys for your own X-Camera views. Create the view in X-Camera, assign view ID 41 to 48, name it and save: the key shows the name and selects the view. Views 1–15 stay as they are. Instructions in the handbook, section 4.7.
+- New: Cessna 172 SP Skyhawk (Laminar Research): a dedicated profile for the Skyhawk that comes with X-Plane 12: round gauges, G1000 and seaplane. With GNS 530 and 430, PFD and MFD of the G1000, autopilot, ADF, camera views 1–15 and SimLoad profiles for the landplanes.
+- Your own camera views survive updates: The installer now merges the camera files view by view. Your own views and views you adjusted stay, all others get the new version.
+- Camera views readjusted: The views of the FMC, overhead, pedestal and displays show the controls larger and unobstructed: FlightFactor 757 and A350, Zibo 737-800, LevelUp 737NG, Felis 747-200 and 747-200F, Challenger 650, Gulfstream G550, BAe 146, Concorde, King Air 350 and PA-28. Where two FMCs sit side by side, the FMC view shows both from above. Where one of these aircraft has a circuit breaker panel on the ceiling, OVERHEAD 1 shows the switches and OVERHEAD 2 the circuit breakers.
+- Concorde, flight engineer: Six new camera keys on the CAMERA page: FE FRONT, FE FUEL, FE ELEC, FE LOWER, FE UPPER 1 and FE UPPER 2.
+- PA-28 and King Air 350, CAMERA page: On the PA-28, view 6 is now called SWITCH PANEL and shows the switch row; the empty ceiling view is gone. The King Air 350 has one overhead view instead of two.
+- BARO in inHg or hPa – Stream Deck +: Tap the BARO dial to change the unit, the display follows. New on the C152, C172 NG, PA-28, Seneca II, Bonanza A36, G36 and V35B, PC-12, King Air 350, Phenom 300, CitationJet 525, Citation X, Gulfstream G550 and G650, BAe 146, 737-200, ERJ family and Concorde.
+- Airfoillabs C172 NG Digital: The keys and dials now belong to the G1000 cockpit. Until now they were those of the analog version: many keys had no effect, and X-KeyPad showed a window with error messages while loading.
+- Handbook, Stream Deck + XL: Every aircraft chapter now also shows the pages of the Stream Deck + XL. Nearly identical aircraft share one chapter: LevelUp 737NG and Zibo 737-800, and FlightFactor 757 and 767.
+- Arrows on the keys: On the aircraft with the G1000 (PAN) and on the Gulfstreams (DC PAGE), an empty box was shown instead of the left or right arrow. The arrow now appears.
+
 5.6.1
 - X-Crafts E170, E175, E190, E195 and Lineage 1000, SPEED dial – Stream Deck +: With 5.6 the display stayed empty and only read “X-KeyPad”. It now shows FMS or MAN and the value again, magenta with FMS, cyan with MAN. Restart the Stream Deck software once after the update.
 - X-Crafts E170, E175, E190, E195 and Lineage 1000, ENG COVERS and GND EQUIP keys: they showed ON and OFF the wrong way round, now corrected.

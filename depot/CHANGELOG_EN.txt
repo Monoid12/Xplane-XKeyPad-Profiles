@@ -1,6 +1,37 @@
 P_ Profiles for X-Plane 12 – changelog
 (Deutsch: siehe CHANGELOG.txt)
 
+Version 6.0 – January 2027
+  - Your own camera views on the Stream Deck, all aircraft: The CAMERA page has eight free keys for your
+    own X-Camera views. Create the view in X-Camera, assign view ID 41 to 48, name it and save: the key
+    shows the name and selects the view. Views 1–15 stay as they are. Instructions in the handbook,
+    section 4.7.
+  - New: Cessna 172 SP Skyhawk (Laminar Research): a dedicated profile for the Skyhawk that comes with
+    X-Plane 12: round gauges, G1000 and seaplane. With GNS 530 and 430, PFD and MFD of the G1000,
+    autopilot, ADF, camera views 1–15 and SimLoad profiles for the landplanes.
+  - Your own camera views survive updates: The installer now merges the camera files view by view. Your
+    own views and views you adjusted stay, all others get the new version.
+  - Camera views readjusted: The views of the FMC, overhead, pedestal and displays show the controls
+    larger and unobstructed: FlightFactor 757 and A350, Zibo 737-800, LevelUp 737NG, Felis 747-200 and
+    747-200F, Challenger 650, Gulfstream G550, BAe 146, Concorde, King Air 350 and PA-28. Where two FMCs
+    sit side by side, the FMC view shows both from above. Where one of these aircraft has a circuit
+    breaker panel on the ceiling, OVERHEAD 1 shows the switches and OVERHEAD 2 the circuit breakers.
+  - Concorde, flight engineer: Six new camera keys on the CAMERA page: FE FRONT, FE FUEL, FE ELEC, FE
+    LOWER, FE UPPER 1 and FE UPPER 2.
+  - PA-28 and King Air 350, CAMERA page: On the PA-28, view 6 is now called SWITCH PANEL and shows the
+    switch row; the empty ceiling view is gone. The King Air 350 has one overhead view instead of two.
+  - BARO in inHg or hPa – Stream Deck +: Tap the BARO dial to change the unit, the display follows. New
+    on the C152, C172 NG, PA-28, Seneca II, Bonanza A36, G36 and V35B, PC-12, King Air 350, Phenom 300,
+    CitationJet 525, Citation X, Gulfstream G550 and G650, BAe 146, 737-200, ERJ family and Concorde.
+  - Airfoillabs C172 NG Digital: The keys and dials now belong to the G1000 cockpit. Until now they were
+    those of the analog version: many keys had no effect, and X-KeyPad showed a window with error
+    messages while loading.
+  - Handbook, Stream Deck + XL: Every aircraft chapter now also shows the pages of the Stream Deck + XL.
+    Nearly identical aircraft share one chapter: LevelUp 737NG and Zibo 737-800, and FlightFactor 757
+    and 767.
+  - Arrows on the keys: On the aircraft with the G1000 (PAN) and on the Gulfstreams (DC PAGE), an empty
+    box was shown instead of the left or right arrow. The arrow now appears.
+
 Version 5.6.1 – 1 January 2027
   - X-Crafts E170, E175, E190, E195 and Lineage 1000, SPEED dial – Stream Deck +: With 5.6 the display
     stayed empty and only read “X-KeyPad”. It now shows FMS or MAN and the value again, magenta with FMS,
@@ -183,7 +214,8 @@ Version 5.3 – 26 December 2026
     at the same time and calculates the remaining minutes more precisely.
   - SimLoad profiles: belts, container loaders and catering trucks now stand at the doors – measured on the 3D model in
     length, distance and height (ToLiss A319 to A346, FF A320, A300, A350, A380, 757, 767, 777, 747-200, 747-8I, MD-88,
-    Embraer FPS; derived only: cargo doors A350, heights 777-200, 747-200, 747-8I). The water truck of the widebodies stands on the left behind the wing instead of at the tail.
+    Embraer FPS; derived only: cargo doors A350, heights 777-200, 747-200, 747-8I). The water truck of
+    the widebodies stands on the left behind the wing instead of at the tail.
   - SimLoad profiles: second fuel truck on the left for A330, A340, A350, A380, 747 and 777 (visual only, the fuelling
     time stays the same; not the A330-200F, the 747-200F and 747-8F freighters already had it).
   - SimLoad doors: ToLiss, FlightFactor 777 and Rotate MD-88 now open their doors for the turnaround.
@@ -231,7 +263,8 @@ Version 5.0 – 23 December 2026
   - New: LevelUp 737-900 and 737-900ER (P_B739L, P_B739ERL): own profiles for XL and Plus, laid out like the LevelUp
     737-800; the 900ER additionally has MID EXIT L and R on the DOORS page. X-Camera views 1–15 as on the other 737s.
   - New: plugin P_Settings for XPPython3 (menu Plugins › P_Settings, settings window with the tabs SimLoad,
-    SimLoad profiles, Stream Deck, X-KeyPad and Scripts; English or German). It operates SimLoad Manager via its web interface, provides
+    SimLoad profiles, Stream Deck, X-KeyPad and Scripts; English or German). It operates SimLoad Manager
+    via its web interface, provides
     the door commands for SimLoad (ATR 72, 737-200, Zibo/LevelUp 737, 747-200F, 747-8F, C208, Dash 8-400, MD-11,
     MD-11F) and reports the loaded aircraft for the profile switch. It replaces P_SLM_Steuerung.lua,
     P_B742F_SLM_Tueren.lua and P_MD11F_SLM_Tueren.lua; the installer removes them.
@@ -599,7 +632,8 @@ Version 3.10 – 29 November 2026
     left of CAMERA is reserved for aircraft-specific folders (747-200: FLT ENG, otherwise empty).
 
 Version 3.9 – 28 November 2026
-  - FlightFactor 757 and 767 (757-200, 757-300, 757 C-32, 757-RF, 767-200ER, 767-300ER, 767-F, 767-SF and 767-400ER): the autopilot keys now show their lamp like on
+  - FlightFactor 757 and 767 (757-200, 757-300, 757 C-32, 757-RF, 767-200ER, 767-300ER, 767-F, 767-SF
+    and 767-400ER): the autopilot keys now show their lamp like on
     the MCP – LNAV, VNAV, FL CH, HDG HOLD, V/S, ALT HOLD, LOC, APP, THR, SPD and A/P L/C/R light up green when the
     mode is selected (XL and Stream Deck+).
   - FlightFactor 757 and 767: EICAS COMPUTER shows the positions correctly (L/AUTO/R, before AUTO/L/R).
@@ -631,7 +665,8 @@ Version 3.7.2 – 22 November 2026
     inHg/hPa.
 
 Version 3.7.1 – 22 November 2026
-  - Stream Deck+, aircraft with GNS or G1000 pages (A36, C172, C208, CJ525, DA40NG, G36, King Air 350, PA28, Phenom 300, Seneca, V35B): the GNS, PFD and MFD selection
+  - Stream Deck+, aircraft with GNS or G1000 pages (A36, C172, C208, CJ525, DA40NG, G36, King Air 350,
+    PA28, Phenom 300, Seneca, V35B): the GNS, PFD and MFD selection
     keys on the XL open the matching page on the Stream Deck+ (before, e.g. the radio page).
   - COM 2 on the Stream Deck+ now also for C152, C172, C208, CJ525 and V35B (new page COM 2) and for DA40NG, G36
     and Phenom 300 (new page COM 1/2).

@@ -1,6 +1,40 @@
 P_-Profile für X-Plane 12 – Änderungsprotokoll / P_ Profiles – changelog
 (English: see CHANGELOG_EN.txt)
 
+Version 6.0 – Januar 2027
+  - Eigene Kamerasichten auf dem Stream Deck, alle Flugzeuge: Die Seite CAMERA hat acht freie Tasten für
+    eigene X-Camera-Sichten. Sicht in X-Camera anlegen, View ID 41 bis 48 zuweisen, benennen und
+    speichern: Die Taste zeigt den Namen und wählt die Sicht. Die Sichten 1–15 bleiben unverändert.
+    Anleitung im Handbuch, Abschnitt 4.7.
+  - Neu: Cessna 172 SP Skyhawk (Laminar Research): eigenes Profil für die Skyhawk, die X-Plane 12
+    mitbringt: Rundinstrumente, G1000 und Schwimmerversion. Mit GNS 530 und 430, PFD und MFD des G1000,
+    Autopilot, ADF, Kamerasichten 1–15 und SimLoad-Profilen für die Radversionen.
+  - Eigene Kamerasichten bleiben beim Update: Der Installer führt die Kameradateien jetzt Sicht für
+    Sicht zusammen. Eigene Sichten und selbst verstellte Sichten bleiben, alle anderen bekommen den
+    neuen Stand.
+  - Kamerasichten neu eingestellt: Die Sichten auf FMC, Overhead, Pedestal und Bildschirme zeigen die
+    Bedienteile größer und unverdeckt: FlightFactor 757 und A350, Zibo 737-800, LevelUp 737NG, Felis
+    747-200 und 747-200F, Challenger 650, Gulfstream G550, BAe 146, Concorde, King Air 350 und PA-28. Wo
+    es zwei FMCs nebeneinander gibt, zeigt die Sicht FMC beide von oben. Hat eines dieser Flugzeuge eine
+    Sicherungstafel an der Decke, zeigt OVERHEAD 1 die Schalter und OVERHEAD 2 die Sicherungen.
+  - Concorde, Flugingenieur: Sechs neue Kameratasten auf der Seite CAMERA: FE FRONT, FE FUEL, FE ELEC,
+    FE LOWER, FE UPPER 1 und FE UPPER 2.
+  - PA-28 und King Air 350, Seite CAMERA: Bei der PA-28 heißt Sicht 6 jetzt SWITCH PANEL und zeigt die
+    Schalterleiste; die leere Deckensicht ist entfallen. Die King Air 350 hat eine Overhead-Sicht statt
+    zwei.
+  - BARO in inHg oder hPa – Stream Deck +: Tippen auf den Regler BARO wechselt die Einheit, die Anzeige
+    folgt. Neu bei C152, C172 NG, PA-28, Seneca II, Bonanza A36, G36 und V35B, PC-12, King Air 350,
+    Phenom 300, CitationJet 525, Citation X, Gulfstream G550 und G650, BAe 146, 737-200, ERJ-Familie und
+    Concorde.
+  - Airfoillabs C172 NG Digital: Die Tasten und Regler gehören jetzt zum G1000-Cockpit. Bisher waren es
+    die der Analog-Version: Viele Tasten blieben ohne Wirkung, und X-KeyPad zeigte beim Laden ein
+    Fenster mit Fehlermeldungen.
+  - Handbuch, Stream Deck + XL: Jedes Flugzeugkapitel zeigt jetzt auch die Seiten des Stream Deck + XL.
+    Fast gleiche Flugzeuge teilen sich ein Kapitel: LevelUp 737NG und Zibo 737-800 sowie FlightFactor
+    757 und 767.
+  - Pfeile auf den Tasten: Bei den Flugzeugen mit G1000 (PAN) und den Gulfstreams (DC PAGE) stand statt
+    des Pfeils nach links oder rechts ein leeres Kästchen. Jetzt erscheint der Pfeil.
+
 Version 5.6.1 – 01.01.2027
   - X-Crafts E170, E175, E190, E195 und Lineage 1000, Regler SPEED – Stream Deck +: Mit 5.6 blieb die
     Anzeige leer und zeigte nur „X-KeyPad“. Jetzt stehen dort wieder FMS oder MAN und der Wert, bei FMS
@@ -95,7 +129,8 @@ Version 5.3.6 – 28.12.2026
     Bisher kam der Mitarbeiter erst, wenn ein Triebwerk lief, also während des Pushbacks.
   - SimLoad, Fahrwege (P_Settings): Fahrzeuge warten jetzt kurz, wenn ihnen ein anderes in die Quere käme. In der
     Nachrechnung von 468 Aufstellungen berühren sie sich gut 80 % kürzer. An kleinen Flugzeugen mit eng liegenden Türen
-    können sich Gepäckzüge weiter überlappen. Schlägt die Berechnung fehl, gelten die Wege wie bisher. Ausgeschaltet bleiben die Profile unverändert.
+    können sich Gepäckzüge weiter überlappen. Schlägt die Berechnung fehl, gelten die Wege wie bisher.
+    Ausgeschaltet bleiben die Profile unverändert.
 
 Version 5.3.5 – 28.12.2026
   - X-Crafts E175 und E195: X-KeyPad zeigte „Unable to find command: XCrafts/SA/SA_toggle“, und das Stream Deck
@@ -189,7 +224,8 @@ Version 5.3 – 26.12.2026
     und rechnet die Restminuten genauer.
   - SimLoad-Profile: Gepäckbänder, Container-Lader und Catering stehen jetzt an den Türen – gemessen am 3D-Modell in
     Länge, Abstand und Höhe (ToLiss A319 bis A346, FF A320, A300, A350, A380, 757, 767, 777, 747-200, 747-8I, MD-88,
-    Embraer FPS; nur abgeleitet: Frachttore A350, Höhen 777-200, 747-200, 747-8I). Der Wasserwagen der Großraumflugzeuge steht links hinter der Tragfläche statt am Heck.
+    Embraer FPS; nur abgeleitet: Frachttore A350, Höhen 777-200, 747-200, 747-8I). Der Wasserwagen der
+    Großraumflugzeuge steht links hinter der Tragfläche statt am Heck.
   - SimLoad-Profile: zweiter Tankwagen links bei A330, A340, A350, A380, 747 und 777 (nur Optik, die Tankzeit bleibt;
     nicht A330-200F, die Frachter 747-200F und 747-8F hatten ihn schon).
   - SimLoad-Türen: ToLiss, FlightFactor 777 und Rotate MD-88 öffnen ihre Türen jetzt zur Abfertigung.
@@ -238,7 +274,8 @@ Version 5.0 – 23.12.2026
     737-800; die 900ER hat auf der Seite DOORS zusätzlich MID EXIT L und R. X-Camera-Sichten 1–15 wie bei den
     übrigen 737.
   - Neu: Plugin P_Settings für XPPython3 (Menü Plugins › P_Settings, Einstellungsfenster mit den Reitern SimLoad,
-    SimLoad-Profile, Stream Deck, X-KeyPad und Skripte; Englisch oder Deutsch umschaltbar). Es bedient den SimLoad Manager über dessen Web-Schnittstelle,
+    SimLoad-Profile, Stream Deck, X-KeyPad und Skripte; Englisch oder Deutsch umschaltbar). Es bedient
+    den SimLoad Manager über dessen Web-Schnittstelle,
     stellt die Türbefehle für SimLoad bereit (ATR 72, 737-200, Zibo/LevelUp 737, 747-200F, 747-8F, C208, Dash 8-400,
     MD-11, MD-11F) und meldet das geladene Flugzeug für den Profilwechsel. Es ersetzt P_SLM_Steuerung.lua,
     P_B742F_SLM_Tueren.lua und P_MD11F_SLM_Tueren.lua; der Installer entfernt sie.
@@ -608,7 +645,8 @@ Version 3.10 – 29.11.2026
     neben CAMERA ist für flugzeugeigene Ordner reserviert (747-200: FLT ENG, sonst frei).
 
 Version 3.9 – 28.11.2026
-  - FlightFactor 757 und 767 (757-200, 757-300, 757 C-32, 757-RF, 767-200ER, 767-300ER, 767-F, 767-SF und 767-400ER): Die Autopilot-Tasten zeigen jetzt ihre Lampe
+  - FlightFactor 757 und 767 (757-200, 757-300, 757 C-32, 757-RF, 767-200ER, 767-300ER, 767-F, 767-SF
+    und 767-400ER): Die Autopilot-Tasten zeigen jetzt ihre Lampe
     wie am MCP – LNAV, VNAV, FL CH, HDG HOLD, V/S, ALT HOLD, LOC, APP, THR, SPD und A/P L/C/R leuchten grün, wenn
     der Modus gewählt ist (XL und Stream Deck+).
   - FlightFactor 757 und 767: EICAS COMPUTER zeigt die Stellungen richtig (L/AUTO/R, vorher AUTO/L/R).
@@ -640,7 +678,8 @@ Version 3.7.2 – 22.11.2026
     wechselt inHg/hPa.
 
 Version 3.7.1 – 22.11.2026
-  - Stream Deck+, Flugzeuge mit GNS- bzw. G1000-Seiten (A36, C172, C208, CJ525, DA40NG, G36, King Air 350, PA28, Phenom 300, Seneca, V35B): Die Wähltasten GNS, PFD
+  - Stream Deck+, Flugzeuge mit GNS- bzw. G1000-Seiten (A36, C172, C208, CJ525, DA40NG, G36, King Air
+    350, PA28, Phenom 300, Seneca, V35B): Die Wähltasten GNS, PFD
     und MFD am XL schlagen am Stream Deck+ die passende Seite auf (vorher z. B. die Funk-Seite).
   - COM 2 am Stream Deck+ jetzt auch bei C152, C172, C208, CJ525 und V35B (neue Seite COM 2) sowie bei
     DA40NG, G36 und Phenom 300 (neue Seite COM 1/2).

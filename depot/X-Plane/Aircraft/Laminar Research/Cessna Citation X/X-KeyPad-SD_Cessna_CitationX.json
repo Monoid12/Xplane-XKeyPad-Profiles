@@ -304,6 +304,44 @@
                     "Name": "x"
                 }
             }
+        },
+        "8": {
+            "Allow Number Buffer Input": false,
+            "Comments": "",
+            "Dual Trigger": false,
+            "Expression": "if(x<0.5,1,0)",
+            "Name": "CX BARO tippen 1",
+            "Result Dataref": {
+                "Dataref Index": 0,
+                "Dataref Name": "sim/physics/metric_press",
+                "Drag Factor": 0.0,
+                "Formula ID": "",
+                "Increment Amount": "",
+                "Increment Mode": "None",
+                "Max": "",
+                "Min": "",
+                "Multiply By": "",
+                "Radio Value": 0.0,
+                "Scale Factor": 1
+            },
+            "Variables": {
+                "0": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "sim/physics/metric_press",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Name": "x"
+                }
+            }
         }
     },
     "Images": {
@@ -4098,6 +4136,14 @@
             "Path": "",
             "Svg": "",
             "UUID": "STD_SLM_Wege_2_dunkel.png_6730c041efac039cdc38fe1aac827a05"
+        },
+        "474": {
+            "Base64": "iVBORw0KGgoAAAANSUhEUgAAAJAAAACQCAIAAABoJHXvAAAIUElEQVR4nO2cb0xTWRbAL++1tKJI7Ri7mlKKJpWAyx8TNYEJkAFnk2UJsy7JbGLpOBGUzTALDvNFo4kZ2MyMYmRA3Awzs1AFzfKFKVUXo2QgIdEsRkZllBi1C4uQArbWAnb7d5N29+2z4GuLrtzDnN8H8u7teaekv977zrvvvUatWfsLgsCBWep/AIkMFAYMFAYMFAYMFAYMFAYMFAYMFAYMFAYMEVleMAwTFRUV+BsVFRXo9Pl8hBCv1+t2uwlwAAuTSCQ63QcFBQXr16+Pjo4WiUQME2LC8Pl8ExMTRqOxuflrh8NBABIFdC1xxYoVbW3tSUlJi9v9/v37JSXamZkZAg2ox7Dy8vJF2yKEaDSa8vI/EIBAFbZr1+9eMUNRUREBCMhj2Lp16+RyOde8d+/enTt3wtkxNTWVG5dyuVyhUJjNZgIKkMLS0tL5TaPRqNe3hrPjnj0f8ifSHTt2dHV1EVCAEcayrFgslkgkW7b88uDBg/yXfvppKMwkQ0MvDMRPPqm2Wq1DQ0NOp9PhcHg8HkI9VFeJUqn0/fd/X1hYqNFoWJZdMGZkZKSg4NeBM62QMAxjMHRt3LhxwVdtNtvDhw8vXbrY2dlJbdFPr7Dk5OS6uhMJCQnCYfv37+vv7w8/bU5OblNTE3dOvSCjo6Mff1zx4MEDQh+UVokJCQnffPNtSFt1dccjskUI6evrPXnypHCMSqXS688olUpCH5QK++yzGplMJhBgNpsrKj5qaWlZRPLvvvu2svKPT548EYiRyWSff/4FoQ8ap8T09Iz29nZ+z+DgzZGREZfL5fF45+bmBgb+fu3aNZfL9SrvIhaLs7LeTklJlslkYj+JiRvT0tL4MVqtdnDwJqEJGqvEd9/dyW82NTWdPt302t/F5XL19v7Q2/sDv7OqqqqsbB/XzMrKpE0YjVPiW2+t5Tebm7+ONMOqVasUCoXwpLogp06d4jdDHkTfPDSOsKBF9/CviSiVSp3ug+zsbKVSGagDLRbLwMBAR8dfr1+/Hk4Gt9vt8Xi4U4joaAmhDBqFCdfcCyISiaqrP929e3fQ6ZpcLv+Vn76+3iNHjggXGgH4wl528reE0DglRsrq1atbWlp1Op3A55uTk3vmzFmFQhEym9fr5bYZJuKvzv8b8MJYlm1oaNy6dWvISLVa3dh4SiwWC4dRflUavDCttmTbtm38nmfPnnV3d587197f3x+0PJiSkrJ3717hhGGuci0VNB7DwkcikZSWlvJ7WltbGhsbuZXAxMTE06f/rFKpuIA9ez7U6/XPnz8PJz+F8mCPsMzMTP6FMb2+9fjx4/x1W5PJpNOV2O12ric2NjYr6+0w89PnC7iw7du3c9s2m62hoWF+zNTUlF6v5/dkZLxwOS3MAoQSYAuLj//fXDc4ePNl10T6+nr5TeFVXavVym1PTU0RyoAtTCQShXP2Njc397K95nPixAmn00kIefz4cUvLXwhlwC46Jicnue3U1DSGYRacxJKTk/lNm80mkPPq1Ss7d+Zv2LBheHg4YI4qYI+wO7x7b9asWZOXlz8/hmGYsrIyfs/w8LBw2unp6du3b1NoC7ywnp6r/DOtmpqa1NRUfgDLsocOHdJoNnM9Pp/vypUrBCywp0SLxdLZ2VlcXBxoxsbGtrefMxqNfX29drtdqVQWFxenpGzh73Lp0sWJiYmgPCKRaPPmpMlJM4VVxrISRgiprz+Zm5u7du1/rsgwDFPkZ8Fgi8VSV1cX1Lly5cq2tjaNZrPH46mtreno6CAUA3tKJP4qvKLio9nZ2ZCRDofjwIEqfp0SYP/+8sCcybJsVdWBRVwreJOAF0b8pYdWu9tkMgnEjI2NlZRob9y4Mf+luLg4/rZUKiUUsxyEEf/TKLt2/fbLL78YHR0NeslkMh07dqyw8Dd3794NJxWF18CW1TGMw+l0nvGjVqv9T4xJPB73+Pj4o0ePSCRQPiUuH2Ec//BDlinLUJgwUqk0JyeHf9uIShXPD8jPz5+ZmfV6PV4/JpNp/jS7hNAoLOiGQ6VSOTY29loyx8XFnT3btmnTJoGY2to/8Zter/fw4cMGw/eEDmgsOoKWjr76qkH4Iw6foqKiSFPNX9laWmgcYd3df6uuruaqtaSkpK4u4yLy/PjjYGVl5fT0NNfDMIupAKmqG2kcYWazubU1rAf0hElPz6iu/pTfYzB8H2nR6Ha76+tDPDzxcx9h/mmwXq1W5+XlvWIe1YsFhdVqfe+9ooyMjJiYGK5812q1mZlZXExtbc309BPXfxkb++f4+DihBkqFeTyeqqrK0tLSsrJ9MTExi85z4cKF+ZmD1jveeeeFr8Xly5ctFguhFUqFBcqz5ubm8+fPZ2fnqNUJLCsK/LZNyF9P4bh161ZPT0+k7/uKD8X8fIUFsNvtFy8Gj5LXjQ+QMBqLjjeMw/EvfhPv/KWd0dERbnt2dhaF0Y7BYAjcG+J0Oo8ePUrohsZHZpeE+Pj4p0+f8u8RphMUBgwsOoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwoCBwggs/g3Pg6eLo0PAFwAAAABJRU5ErkJggg==",
+            "Dynamic Lookup": false,
+            "Name": "STD_CAM_Eigen.png",
+            "Path": "",
+            "Svg": "",
+            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
         }
     },
     "Json Version": 2,
@@ -35668,6 +35714,1782 @@
                 }
             },
             "Key Index": 252
+        },
+        "245": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_41"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_42",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_42",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 1",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 253
+        },
+        "246": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_42"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_43",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_43",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 2",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 254
+        },
+        "247": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_43"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_44",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_44",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 3",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 255
+        },
+        "248": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_44"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_45",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_45",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 4",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 256
+        },
+        "249": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_45"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_46",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_46",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 5",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 257
+        },
+        "250": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_46"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_47",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_47",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 6",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 258
+        },
+        "251": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_47"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_48",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_48",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 7",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 259
+        },
+        "252": {
+            "Key": {
+                "Comments": "Einheitlicher Tastensatz STD",
+                "Conditional Backgrounds": {
+                    "0": {
+                        "Background Image Mode": 1,
+                        "Flashing Color": {
+                            "0": {
+                                "Blue": 0,
+                                "Green": 0,
+                                "Red": 0
+                            }
+                        },
+                        "Image Reference": {
+                            "Dynamic Lookup": false,
+                            "Name": "STD_CAM_Eigen.png",
+                            "Path": "",
+                            "UUID": "STD_CAM_Eigen.png_6b1ee41bd64e237a984e558701ca3ae2"
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Conditional Commands": {
+                    "0": {
+                        "Command Set": {
+                            "Commands": {
+                                "0": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Enable_X-Camera"
+                                },
+                                "1": {
+                                    "Mode": "Single",
+                                    "Name": "SRS/X-Camera/Select_View_ID_48"
+                                }
+                            },
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        },
+                        "Long Press Command Set": {
+                            "Speech Set": null,
+                            "Static Speech": ""
+                        }
+                    }
+                },
+                "Conditional Lines": {
+                    "0": {
+                        "Lines": {
+                            "0": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_49",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 10,
+                                        "Substring Start Index": 0,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            },
+                            "1": {
+                                "Bargraph": {
+                                    "Color": {
+                                        "Blue": 0,
+                                        "Green": 0,
+                                        "Red": 0
+                                    },
+                                    "Dataref": {
+                                        "Dataref": {
+                                            "Dataref Index": 0,
+                                            "Dataref Name": "",
+                                            "Drag Factor": 0.0,
+                                            "Formula ID": "",
+                                            "Increment Amount": "",
+                                            "Increment Mode": "None",
+                                            "Max": "",
+                                            "Min": "",
+                                            "Multiply By": "",
+                                            "Radio Value": 0.0,
+                                            "Scale Factor": 1
+                                        },
+                                        "Use Expression": false
+                                    },
+                                    "Rounded Corners": false
+                                },
+                                "Font Color Index": 0,
+                                "Force Color Index": false,
+                                "Segments": {
+                                    "0": {
+                                        "Custom String Index": 0,
+                                        "Dataref": {
+                                            "Dataref": {
+                                                "Dataref Index": 0,
+                                                "Dataref Name": "SRS/X-KeyPad/custom_string_49",
+                                                "Drag Factor": 0.0,
+                                                "Formula ID": "",
+                                                "Increment Amount": "",
+                                                "Increment Mode": "None",
+                                                "Max": "",
+                                                "Min": "",
+                                                "Multiply By": "",
+                                                "Radio Value": 0.0,
+                                                "Scale Factor": 1
+                                            },
+                                            "Use Expression": false
+                                        },
+                                        "Force Color": false,
+                                        "Format": "",
+                                        "Multiplier": 1.0,
+                                        "Substring End Index": 21,
+                                        "Substring Start Index": 11,
+                                        "Text": "",
+                                        "Type": "Substring",
+                                        "Use As Integer": true
+                                    }
+                                },
+                                "Use Bargraph": false
+                            }
+                        },
+                        "Logic Test": {
+                            "Comment": "",
+                            "Compare Value": "",
+                            "Logic Test Type": "Always True",
+                            "Negate": false,
+                            "Override Data Source": false
+                        }
+                    }
+                },
+                "Logic Dataref": {
+                    "Dataref": {
+                        "Dataref Index": 0,
+                        "Dataref Name": "",
+                        "Drag Factor": 0.0,
+                        "Formula ID": "",
+                        "Increment Amount": "",
+                        "Increment Mode": "None",
+                        "Max": "",
+                        "Min": "",
+                        "Multiply By": "",
+                        "Radio Value": 0.0,
+                        "Scale Factor": 1
+                    },
+                    "Use Expression": false
+                },
+                "Name": "STD CAM Eigen 8",
+                "Numeric Dataref": {
+                    "Dataref Index": 0,
+                    "Dataref Name": "",
+                    "Drag Factor": 0.0,
+                    "Formula ID": "",
+                    "Increment Amount": "",
+                    "Increment Mode": "None",
+                    "Max": "",
+                    "Min": "",
+                    "Multiply By": "",
+                    "Radio Value": 0.0,
+                    "Scale Factor": 1,
+                    "Speech Set": null
+                },
+                "Prefix": "",
+                "Tag": ""
+            },
+            "Key Index": 260
         }
     },
     "Last Saved Date": "",
@@ -37982,7 +39804,7 @@
                         "Encoder Logic Dataref": {
                             "Dataref": {
                                 "Dataref Index": 0,
-                                "Dataref Name": "",
+                                "Dataref Name": "sim/physics/metric_press",
                                 "Drag Factor": 0.0,
                                 "Formula ID": "",
                                 "Increment Amount": "",
@@ -38001,7 +39823,31 @@
                         "Tap Touch": {
                             "Comments": "",
                             "Conditional Backgrounds": null,
-                            "Conditional Commands": null,
+                            "Conditional Commands": {
+                                "0": {
+                                    "Command Set": {
+                                        "Commands": {
+                                            "0": {
+                                                "Mode": "Expressive",
+                                                "Name": "CX BARO tippen 1"
+                                            }
+                                        },
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "",
+                                        "Logic Test Type": "Always True",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    },
+                                    "Long Press Command Set": {
+                                        "Speech Set": null,
+                                        "Static Speech": ""
+                                    }
+                                }
+                            },
                             "Conditional Lines": {
                                 "0": {
                                     "Lines": {
@@ -38056,7 +39902,7 @@
                                                     "Multiplier": 1.0,
                                                     "Substring End Index": 0,
                                                     "Substring Start Index": 0,
-                                                    "Text": "BARO",
+                                                    "Text": "BARO IN",
                                                     "Type": "Text",
                                                     "Use As Integer": false
                                                 }
@@ -38210,8 +40056,221 @@
                                     },
                                     "Logic Test": {
                                         "Comment": "",
-                                        "Compare Value": "",
-                                        "Logic Test Type": "Always True",
+                                        "Compare Value": "0",
+                                        "Logic Test Type": "Equal",
+                                        "Negate": false,
+                                        "Override Data Source": false
+                                    }
+                                },
+                                "1": {
+                                    "Lines": {
+                                        "0": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "BARO HPA",
+                                                    "Type": "Text",
+                                                    "Use As Integer": false
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "1": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": false
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Text",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        },
+                                        "2": {
+                                            "Bargraph": {
+                                                "Color": {
+                                                    "Blue": 0,
+                                                    "Green": 0,
+                                                    "Red": 0
+                                                },
+                                                "Dataref": {
+                                                    "Dataref": {
+                                                        "Dataref Index": 0,
+                                                        "Dataref Name": "",
+                                                        "Drag Factor": 0.0,
+                                                        "Formula ID": "",
+                                                        "Increment Amount": "",
+                                                        "Increment Mode": "None",
+                                                        "Max": "",
+                                                        "Min": "",
+                                                        "Multiply By": "",
+                                                        "Radio Value": 0.0,
+                                                        "Scale Factor": 1
+                                                    },
+                                                    "Use Expression": false
+                                                },
+                                                "Rounded Corners": false
+                                            },
+                                            "Font Color Index": 0,
+                                            "Force Color Index": false,
+                                            "Segments": {
+                                                "0": {
+                                                    "Custom String Index": 0,
+                                                    "Dataref": {
+                                                        "Dataref": {
+                                                            "Dataref Index": 0,
+                                                            "Dataref Name": "",
+                                                            "Drag Factor": 0.0,
+                                                            "Formula ID": "",
+                                                            "Increment Amount": "",
+                                                            "Increment Mode": "None",
+                                                            "Max": "",
+                                                            "Min": "",
+                                                            "Multiply By": "",
+                                                            "Radio Value": 0.0,
+                                                            "Scale Factor": 1
+                                                        },
+                                                        "Use Expression": true,
+                                                        "Formula": {
+                                                            "Comments": "",
+                                                            "Expression": "round(x*33.8639)",
+                                                            "Format": "",
+                                                            "Global": false,
+                                                            "ID": "a775ea3c7cec2002f5dc9f7e461c6dc0",
+                                                            "Locked": false,
+                                                            "Name": "",
+                                                            "Use As Integer": true,
+                                                            "Variables": {
+                                                                "0": {
+                                                                    "Dataref": {
+                                                                        "Dataref Index": 0,
+                                                                        "Dataref Name": "sim/cockpit2/gauges/actuators/barometer_setting_in_hg_pilot",
+                                                                        "Drag Factor": 0.0,
+                                                                        "Formula ID": "",
+                                                                        "Increment Amount": "",
+                                                                        "Increment Mode": "None",
+                                                                        "Max": "",
+                                                                        "Min": "",
+                                                                        "Multiply By": "",
+                                                                        "Radio Value": 0.0,
+                                                                        "Scale Factor": 1
+                                                                    },
+                                                                    "Name": "x"
+                                                                }
+                                                            }
+                                                        }
+                                                    },
+                                                    "Force Color": false,
+                                                    "Format": "",
+                                                    "Multiplier": 1.0,
+                                                    "Substring End Index": 0,
+                                                    "Substring Start Index": 0,
+                                                    "Text": "",
+                                                    "Type": "Numeric Data",
+                                                    "Use As Integer": true
+                                                }
+                                            },
+                                            "Use Bargraph": false
+                                        }
+                                    },
+                                    "Logic Test": {
+                                        "Comment": "",
+                                        "Compare Value": "1",
+                                        "Logic Test Type": "Equal",
                                         "Negate": false,
                                         "Override Data Source": false
                                     }
@@ -38232,7 +40291,7 @@
                             "Logic Dataref": {
                                 "Dataref": {
                                     "Dataref Index": 0,
-                                    "Dataref Name": "",
+                                    "Dataref Name": "sim/physics/metric_press",
                                     "Drag Factor": 0.0,
                                     "Formula ID": "",
                                     "Increment Amount": "",
